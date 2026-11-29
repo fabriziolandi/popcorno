@@ -54,6 +54,8 @@ nessun budget, e vuole solo programmare: niente video, niente pubblicità a paga
 
 **Conseguenza sul piano**: la qualità viene prima della quantità. Il branch `pagine-cinema` (pagine città più ricche)
 va unito presto. Le pagine per titolo partono con un numero piccolo (~1.000) e crescono solo se Google le indicizza.
+Decisione del proprietario (29/11): si resta a 1.000; verso il 15-20/12 si guarda Search Console e, se le
+`/dove-vedere/` vengono indicizzate, si sale a 3.000 (`DOVE_VEDERE_LIMITE`) e poi a 5.000.
 
 ## Punto 2: pagine per canale (scelte di Claude, correggibili)
 - Indirizzo: `/stasera-in-tv/<canale>/` (es. `/stasera-in-tv/rai-1/`), una per ogni canale in `data/tv.json`.
