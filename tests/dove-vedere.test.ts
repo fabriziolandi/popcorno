@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -9,9 +9,10 @@ import { afterAll, describe, expect, it } from "vitest";
 // /dove-vedere/<slug>-film-<id>/ e /dove-vedere/<slug>-serie-<id>/, dai cataloghi, dalla guida TV e dai cinema.
 const py = process.platform === "win32" ? "python" : "python3";
 
-function sito(dati: Record<string, unknown>, env: Record<string, string> = {}) {
+function sito(dati: Record<string, unknown>, env: Record<string, string> = {}, testo: Record<string, string> = {}) {
   const d = mkdtempSync(join(tmpdir(), "dove-vedere-"));
   cpSync("public/data/meta.json", join(d, "data/meta.json"));
+  for (const [p, v] of Object.entries(testo)) writeFileSync(join(d, p), v);
   for (const [p, v] of Object.entries(dati))
     execFileSync(py, ["-c",
       `import json,os,sys;p=sys.argv[1];os.makedirs(os.path.dirname(p),exist_ok=True);json.dump(json.loads(sys.argv[2]),open(p,'w',encoding='utf-8'))`,
@@ -150,5 +151,85 @@ describe("pagine dove vedere", () => {
           expect(existsSync(join(base, "dove-vedere", m[1], "index.html")), `${f} -> ${m[1]}`).toBe(true);
     }
     expect(leggi(d2, "cosa-vedere-su-netflix")).not.toContain("/dove-vedere/arrival-film-329865/");
+  });
+});
+
+// Indirizzi stabili: data/dove-vedere.json (nel workflow public/data/dove-vedere.json, salvato nel repository)
+// tiene le pagine gia' pubblicate (chiave m<id>/t<id> -> slug e dati minimi). Una pagina pubblicata non sparisce mai.
+describe("indirizzi stabili delle pagine dove vedere", () => {
+  const elenco = (base: string) => JSON.parse(readFileSync(join(base, "data", "dove-vedere.json"), "utf8"));
+  const pubblicate = {
+    m693134: { s: "vecchio-titolo-dune", t: "Vecchio Dune", y: "2024", g: ["Fantascienza"], dal: "2026-11-01" },
+    m777: { s: "film-sparito", t: "Film Sparito", y: "2001", g: ["Fantascienza"], p: "/sparito.jpg", dal: "2026-11-01" },
+  };
+  const schede = { ...(dati["data/cinema/_schede.json"] as object), m777: { d: "Trama in cache del film sparito.", cast: ["Attore Sparito"], agg: "2026-11-01" } };
+  const d3 = sito({ ...dati, "data/dove-vedere.json": pubblicate, "data/cinema/_schede.json": schede }, { DOVE_VEDERE_LIMITE: "2" });
+  const d4 = sito(dati, { DOVE_VEDERE_NUOVE: "0" });
+  afterAll(() => { for (const x of [d3, d4]) rmSync(x, { recursive: true, force: true }); });
+
+  it("la prima esecuzione salva l'elenco delle pagine pubblicate", () => {
+    const e = elenco(d);
+    expect(Object.keys(e).sort()).toEqual(["m329865", "m555", "m693134", "t693134", "t94722"]);
+    expect(e.m693134).toMatchObject({ s: "dune-parte-due", t: "Dune - Parte due", y: "2024" });
+    expect(e.m693134.dal).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it("un titolo pubblicato tiene il suo indirizzo anche se cambia nome, e conta per primo nel limite", () => {
+    expect(pagine(d3).sort()).toEqual(["film-sparito-film-777", "vecchio-titolo-dune-film-693134"]);
+    const html = leggi(d3, "dove-vedere/vecchio-titolo-dune-film-693134");
+    expect(html).toContain("<h1>Dove vedere Dune - Parte due</h1>");
+    expect(html).not.toContain("noindex");
+    expect(leggi(d3, "cosa-vedere-su-netflix")).toContain('href="/dove-vedere/vecchio-titolo-dune-film-693134/"');
+    const e = elenco(d3);
+    expect(e.m693134).toMatchObject({ s: "vecchio-titolo-dune", t: "Dune - Parte due", dal: "2026-11-01" });
+    expect(e.m777).toMatchObject({ s: "film-sparito", t: "Film Sparito" });
+    expect(Object.keys(e).sort()).toEqual(["m693134", "m777"]);
+  });
+
+  it("senza più dati: pagina minima, noindex, fuori dalla sitemap, con trama in cache e titoli simili", () => {
+    const html = leggi(d3, "dove-vedere/film-sparito-film-777");
+    expect(html).toContain('<meta name="robots" content="noindex, follow">');
+    expect(html).toContain("<h1>Dove vedere Film Sparito</h1>");
+    expect(html).toContain("Al momento non lo troviamo in streaming né al cinema");
+    expect(html).toContain("Trama in cache del film sparito.");
+    expect(html).toContain("Attore Sparito");
+    expect(html).toContain('href="/dove-vedere/"');
+    expect(html).toContain('href="/dove-vedere/vecchio-titolo-dune-film-693134/"');
+    const sm = readFileSync(join(d3, "sitemap.xml"), "utf8");
+    expect(sm).not.toContain("film-sparito");
+    expect(sm).toContain("<loc>https://popcorno.it/dove-vedere/vecchio-titolo-dune-film-693134/</loc>");
+    expect(leggi(d3, "dove-vedere")).not.toContain("film-sparito");
+  });
+
+  it("con DOVE_VEDERE_NUOVE=0 (pubblicazione da push) non aggiunge titoli", () => {
+    expect(pagine(d4)).toEqual([]);
+    expect(elenco(d4)).toEqual({});
+  });
+
+  it("un elenco illeggibile ferma il generatore invece di ripartire da zero", () => {
+    expect(() => sito(dati, {}, { "data/dove-vedere.json": "{rotto" })).toThrow();
+  });
+});
+
+describe("schede TMDB da rileggere", () => {
+  const leggere = (chiavi: string[], cache: object, n: number) => JSON.parse(execFileSync(py, ["-c",
+    "import json,sys;sys.path.insert(0,'scripts');import dove_vedere as dv;" +
+    "print(json.dumps(dv.da_leggere(json.loads(sys.argv[1]),json.loads(sys.argv[2]),'2026-11-29',int(sys.argv[3]))))",
+    JSON.stringify(chiavi), JSON.stringify(cache), String(n)], { encoding: "utf8" }));
+  const cache = { m1: { agg: "2026-11-20" }, m2: { agg: "2026-09-01" }, m3: {}, m4: { agg: "2026-10-01" }, m5: { agg: "2026-10-30" } };
+
+  it("prima le mancanti, poi le più vecchie di 30 giorni, nel limite", () => {
+    expect(leggere(["m1", "m2", "m3", "m4", "m5", "m6", "m7"], cache, 10)).toEqual(["m6", "m7", "m3", "m2", "m4"]);
+    expect(leggere(["m1", "m2", "m3", "m4", "m5", "m6", "m7"], cache, 3)).toEqual(["m6", "m7", "m3"]);
+    expect(leggere(["m1", "m5"], cache, 10)).toEqual([]);
+  });
+});
+
+describe("workflow e pagine dove vedere", () => {
+  const wf = readFileSync(".github/workflows/aggiorna.yml", "utf8").replace(/\r\n/g, "\n");
+  it("le pagine si fanno prima del salvataggio, che tiene l'elenco delle pagine pubblicate", () => {
+    expect(wf.indexOf("run: python3 scripts/pagine.py public")).toBeLessThan(wf.indexOf("name: Salva la guida TV"));
+    expect(wf).toMatch(/git add [^\n]*public\/data\/dove-vedere\.json/);
+    expect(wf).toContain("DOVE_VEDERE_NUOVE: ${{ github.event_name == 'push' && '0' || '1' }}");
   });
 });
