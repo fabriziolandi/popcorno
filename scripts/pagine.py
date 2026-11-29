@@ -3,12 +3,14 @@
 
 Uso: python3 scripts/pagine.py [cartella_sito]   (nel workflow: public)
 Legge data/tv.json, data/meta.json, data/cinema/*.json della cartella del sito e i nomi
-dei canali da src/lib/sources.ts; scrive stasera-in-tv/, film-stasera-in-tv/, sport-stasera-in-tv/,
+dei canali da src/lib/sources.ts; scrive stasera-in-tv/, stasera-in-tv/<canale>/ (una per canale con il numero
+sul telecomando; noindex nei giorni senza programmi), film-stasera-in-tv/, sport-stasera-in-tv/,
 serie-tv-stasera/, cinema/ e cinema/<citta>/ (una pagina per ogni citta' di scripts/citta.json,
 anche senza orari, con trame e locandine da data/oggi.json o da TMDB se c'e' TMDB_KEY),
 film-al-cinema/ e film-al-cinema/<film>/ (dove vedere ogni film in sala), streaming/ e per ogni piattaforma di STREAMING cosa-vedere-su-<p>/,
-film-da-vedere-su-<p>/, serie-tv-da-vedere-su-<p>/ (da data/catalogo/*.json e data/trame/*.json)
-e rigenera sitemap.xml.
+film-da-vedere-su-<p>/, serie-tv-da-vedere-su-<p>/ (da data/catalogo/*.json e data/trame/*.json),
+dove-vedere/ e dove-vedere/<titolo>/ (scripts/dove_vedere.py) e rigenera sitemap.xml.
+Ogni pagina carica PostHog (solo pagine viste) dal relay del sito, come l'app.
 Le pagine si rifanno a ogni esecuzione del workflow: stesso indirizzo, contenuto del giorno.
 """
 import html, json, os, re, sys, datetime, unicodedata
@@ -43,7 +45,45 @@ for k, body in re.findall(r'(\w+):\{([^}]*)\}', blocco):
     if n:
         SRC[k] = {"n": n.group(1), "lcn": int(l.group(1)) if l else 999, "now": 'via:"now"' in body}
 
+# Statistiche (PostHog) anche sulle pagine statiche: chiave, relay e chiavi di localStorage dall'app
+# (src/lib/analytics.ts, src/lib/posthog-proxy.ts), cosi' restano sempre uguali.
+_lib = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "lib")
+_an = open(os.path.join(_lib, "analytics.ts"), encoding="utf-8").read()
+_ts = lambda testo, nome: re.search(nome + r'\s*[=:]\s*"([^"]+)"', testo).group(1)
+POSTHOG_KEY = _ts(_an, "POSTHOG_KEY")
+OPT_OUT_KEY = _ts(_an, "OPT_OUT_KEY")
+INTERNAL_KEY = _ts(_an, "INTERNAL_KEY")
+RELAY_PATH = _ts(open(os.path.join(_lib, "posthog-proxy.ts"), encoding="utf-8").read(), "RELAY_PATH")
+# Solo pagina vista e uscita: niente clic registrati, registrazione delle sessioni, sondaggi, esperimenti.
+POSTHOG_OPZIONI = {"api_host": RELAY_PATH, "ui_host": "https://eu.posthog.com", "defaults": _ts(_an, "defaults"),
+                   "person_profiles": "always", "autocapture": False, "capture_pageview": True,
+                   "capture_pageleave": True, "capture_exceptions": False, "disable_session_recording": True,
+                   "disable_surveys": True, "disable_web_experiments": True}
+# Snippet ufficiale di posthog-js: scarica <api_host>/static/array.js, cioe' /relay/static/array.js (dal nostro
+# dominio, il Worker lo prende da PostHog EU). Le chiamate fatte prima restano in coda.
+_SNIPPET = r"""!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);"""
+# Come l'app: con "niente statistiche" non si carica nulla; il segno "interno" (?interno=1 / ?interno=0, o
+# salvato nel browser, o in locale) va nel profilo come $internal_or_test_user. PostHog parte a pagina
+# caricata, dopo 1,5 secondi e in un momento libero: non rallenta la pagina.
+POSTHOG_JS = ("(function(){var w=window,s;try{s=w.localStorage}catch(e){}"
+              "function g(k){try{return s?s.getItem(k):null}catch(e){return null}}"
+              f"if(g({json.dumps(OPT_OUT_KEY)})===\"1\")return;"
+              "function interno(){var v=null,h=w.location.hostname;try{v=new URLSearchParams(w.location.search).get(\"interno\")}catch(e){}"
+              f"try{{if(v===\"1\")s.setItem({json.dumps(INTERNAL_KEY)},\"1\");else if(v===\"0\")s.removeItem({json.dumps(INTERNAL_KEY)})}}catch(e){{}}"
+              "if(h===\"localhost\"||h===\"127.0.0.1\"||v===\"1\")return true;if(v===\"0\")return false;"
+              f"return g({json.dumps(INTERNAL_KEY)})===\"1\"?true:null}}"
+              "function via(){" + _SNIPPET +
+              f"var o={json.dumps(POSTHOG_OPZIONI)};"
+              "o.loaded=function(ph){var m=interno();if(m!==null)try{ph.setPersonProperties({$internal_or_test_user:m})}catch(e){}};"
+              f"w.posthog.init({json.dumps(POSTHOG_KEY)},o)}}"
+              "function dopo(){setTimeout(function(){w.requestIdleCallback?w.requestIdleCallback(via,{timeout:4000}):via()},1500)}"
+              "document.readyState===\"complete\"?dopo():w.addEventListener(\"load\",dopo,{once:true})})();")
+
 TIPI = {"film": "Film", "serie": "Serie TV", "show": "Programma", "sport": "Sport"}
+# Pagine "dove vedere [titolo]" (scripts/dove_vedere.py): si sceglie prima delle altre pagine, che ci portano
+DV = None
+link_dove = lambda tipo, i: DV.link(tipo, i) if DV else ""
+FILM_AL_CINEMA = {}   # titolo normalizzato -> slug di /film-al-cinema/<slug>/
 
 # Generi TMDB -> nome italiano, dalla stessa tabella dell'app (GT in src/lib/genres.ts)
 _gen = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "lib", "genres.ts"), encoding="utf-8").read()
@@ -96,6 +136,7 @@ h2{font:700 21px/1.2 "Bricolage Grotesque",sans-serif;margin:28px 0 6px;color:va
 .it h3 a:hover{text-decoration:underline}
 .nuovo{font:700 11px Figtree,sans-serif;color:#2a1700;background:var(--onda,#ff4d6d);border-radius:999px;padding:2px 8px;vertical-align:3px;margin-left:6px}
 .muto{color:var(--muto);font-size:13px}
+.it.prima{background:var(--notte2);border:1.5px solid var(--luce);border-radius:16px;padding:14px;margin-top:8px}
 footer{margin-top:40px;font-size:13px;color:var(--muto)}
 footer a{color:var(--muto)}
 footer p{margin-bottom:8px}"""
@@ -121,9 +162,11 @@ def tabs(attiva):
     return "".join(out)
 
 
-def pagina(path, title, desc, h1, corpo, attiva, ld):
+def pagina(path, title, desc, h1, corpo, attiva, ld, indicizza=True):
+    """Scrive la pagina. indicizza=False: noindex (pagina senza contenuto oggi, fuori dalla sitemap)."""
     url = f"{BASE}/{path}/"
     ld_s = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    robots = "" if indicizza else '\n<meta name="robots" content="noindex, follow">'
     doc = f"""<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -131,7 +174,7 @@ def pagina(path, title, desc, h1, corpo, attiva, ld):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#151a44">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">
+<meta name="description" content="{esc(desc)}">{robots}
 <link rel="canonical" href="{url}">
 <link rel="icon" type="image/png" href="/icons/icon-180.png">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
@@ -159,6 +202,7 @@ def pagina(path, title, desc, h1, corpo, attiva, ld):
 <p>Guida TV da superguidatv.it, orari dei cinema da movieplayer.it. Locandine, trame e cataloghi da TMDB e JustWatch: questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB.</p>
 </footer>
 </div>
+<script>{POSTHOG_JS}</script>
 </body>
 </html>
 """
@@ -192,14 +236,203 @@ def scheda_tv(x):
     img = (f'<img src="https://image.tmdb.org/t/p/w92{esc(x["p"])}" alt="" loading="lazy" width="60" height="90">'
            if x.get("p") else f'<div class="ph">{esc(x.get("e", "📺"))}</div>')
     canale_txt = f"{esc(nome)}" + (f" ({num})" if num else "")
+    if x.get("s") in CANALI_TV:
+        canale_txt = f'<a href="/stasera-in-tv/{slug_canale(x["s"])}/">{canale_txt}</a>'
     return (f'<div class="it">{img}<div><h3>{esc(x["t"])}</h3>'
             f'<div class="rg"><b>{esc(x.get("time", ""))}</b> {canale_txt} · {esc(" · ".join(extra))}</div>'
             f'<p>{esc(x.get("d", ""))}</p></div></div>')
 
 
+# ---------- pagine per canale: /stasera-in-tv/<canale>/ ----------
+# Solo i canali con un numero sul telecomando (digitale terrestre e Sky), non i servizi come Sky / NOW o DAZN.
+# Ogni canale ha sempre la sua pagina (un indirizzo gia' indicizzato non diventa 404); nei giorni in cui la
+# guida non ha i suoi programmi la pagina e' noindex e resta fuori dalla sitemap.
+# L'indirizzo viene dal nome in src/lib/sources.ts ("Rai 1" -> rai-1): non va cambiato.
+CANALI_TV = sorted((k for k, s in SRC.items() if s["lcn"] < 999), key=lambda k: SRC[k]["lcn"])
+slug_canale = lambda k: slugify(SRC[k]["n"])
+MEDIASET = {"r4", "c5", "i1", "venti", "iris", "la5", "cine34", "focus", "topcrime", "boing", "cartoonito", "italia2"}
+
+
+def gruppo(k):
+    """Gruppo del canale, scritto per stare dopo "altri canali": "Stasera sugli altri canali Rai" / "... in chiaro"."""
+    if k.startswith("rai"):
+        return "Rai"
+    if k in MEDIASET:
+        return "Mediaset"
+    if SRC[k]["lcn"] >= 300:
+        return "Sky Cinema"
+    if SRC[k]["lcn"] >= 100:
+        return "Sky"
+    return "in chiaro"
+
+
+def minuti(x):
+    """Minuti dalla mezzanotte; prima delle 5 e' ancora la serata (00:15 viene dopo 23:00)."""
+    try:
+        h, m = map(int, x.get("time", "").split(":"))
+    except ValueError:
+        return 9999
+    return h * 60 + m + (24 * 60 if h < 5 else 0)
+
+
+def fuso_roma(d):
+    """Ora legale italiana: dall'ultima domenica di marzo all'ultima di ottobre."""
+    ultima_domenica = lambda mese: max(datetime.date(d.year, mese, g) for g in range(25, 32)
+                                       if datetime.date(d.year, mese, g).weekday() == 6)
+    return "+02:00" if ultima_domenica(3) <= d < ultima_domenica(10) else "+01:00"
+
+
+def inizio_iso(x):
+    m = minuti(x)
+    d = datetime.date.fromisoformat(oggi) + datetime.timedelta(days=m // (24 * 60))
+    m %= 24 * 60
+    return f"{d.isoformat()}T{m // 60:02d}:{m % 60:02d}:00{fuso_roma(d)}"
+
+
+def programmi_canali():
+    """canale -> programmi di stasera in ordine d'orario (anche quelli in onda su piu' canali, campo also)."""
+    out = {k: [] for k in CANALI_TV}
+    for x in tv:
+        for k in dict.fromkeys([x.get("s")] + (x.get("also") or [])):
+            if k in out:
+                out[k].append(x)
+    for v in out.values():
+        v.sort(key=minuti)
+    return out
+
+
+def prima_serata(voci):
+    """Il programma di prima serata: il primo che parte tra le 21:00 e le 22:15, altrimenti dalle 20:25."""
+    for da in (21 * 60, 20 * 60 + 25):
+        for x in voci:
+            if da <= minuti(x) <= 22 * 60 + 15:
+                return x
+    return voci[0]
+
+
+def tipo_txt(x):
+    tipo = TIPI.get(x.get("ty"), "")
+    return ", ".join(t.lower() for t in [tipo, x.get("g")] if t and not (t == x.get("g") and t == tipo))
+
+
+def scheda_canale(x, classe="it"):
+    """Un programma sulla pagina del canale: orario, tipo, genere, anno, voto (se abbastanza voti), trama."""
+    extra = [TIPI.get(x.get("ty"), "")]
+    if x.get("g") and x.get("g") != extra[0]:
+        extra.append(x["g"])
+    if x.get("y"):
+        extra.append(str(x["y"])[:4])
+    voto = f" <b>★ {x['v']:.1f}</b>" if x.get("v") and x.get("vc", 0) >= 20 else ""
+    img = (f'<img src="https://image.tmdb.org/t/p/w92{esc(x["p"])}" alt="{esc(x["t"])}" loading="lazy" width="60" height="90">'
+           if x.get("p") else f'<div class="ph">{esc(x.get("e", "📺"))}</div>')
+    return (f'<div class="{classe}">{img}<div><h3>{esc(x["t"])}</h3>'
+            f'<div class="rg"><b>{esc(x.get("time", ""))}</b> {esc(" · ".join(e for e in extra if e))}{voto}</div>'
+            f'<p>{esc(x.get("d", ""))}</p></div></div>')
+
+
+def ld_evento(x, nome, url):
+    """BroadcastEvent con l'opera trasmessa (Movie o TVSeries) solo per film e serie; solo i dati che abbiamo."""
+    ev = {"@type": "BroadcastEvent", "name": x["t"], "startDate": inizio_iso(x),
+          "publishedOn": {"@type": "BroadcastService", "name": nome, "url": url}}
+    if x.get("ty") == "sport":
+        ev["isLiveBroadcast"] = True
+    if x.get("ty") in ("film", "serie"):
+        w = {"@type": "Movie" if x["ty"] == "film" else "TVSeries", "name": x["t"]}
+        if x.get("p"):
+            w["image"] = f"https://image.tmdb.org/t/p/w342{x['p']}"
+        if x.get("tmdb") and x.get("d"):
+            w["description"] = x["d"]
+        if x.get("g"):
+            w["genre"] = x["g"]
+        if x.get("y"):
+            w["dateCreated"] = str(x["y"])[:4]
+        if x.get("tmdb"):
+            w["sameAs"] = f"https://www.themoviedb.org/{x['tmdb']}"
+        ev["workPerformed"] = w
+    return ev
+
+
+def dove_si_vede(k):
+    s = SRC[k]
+    if s.get("now"):
+        return f"canale {s['lcn']} di Sky, anche in streaming su NOW"
+    return f"canale {s['lcn']} del digitale terrestre"
+
+
+def pagine_canali(per_canale):
+    urls = []
+    con_programmi = [k for k in CANALI_TV if per_canale[k]]
+    link = lambda k, extra="": (f'<a href="/stasera-in-tv/{slug_canale(k)}/">{esc(SRC[k]["n"])}'
+                                + (f' <span>· {extra}</span>' if extra else "") + '</a>')
+    for k in CANALI_TV:
+        nome, voci, slug = SRC[k]["n"], per_canale[k], slug_canale(k)
+        path, url = f"stasera-in-tv/{slug}", f"{BASE}/stasera-in-tv/{slug}/"
+        h1 = f"{nome} stasera – {etichetta}"
+        title = f"{nome} stasera: programmi di oggi, {etichetta} | Popcorno"
+        altri = [c for c in con_programmi if c != k]
+        stesso = [c for c in altri if gruppo(c) == gruppo(k)]
+        resto = [c for c in altri if c not in stesso]
+        navi = ""
+        if stesso:
+            navi += (f'<h2>Stasera sugli altri canali {esc(gruppo(k))}</h2><div class="citta">'
+                     + "".join(link(c, f'{prima_serata(per_canale[c])["time"]} {esc(prima_serata(per_canale[c])["t"])}')
+                               for c in stesso) + '</div>')
+        if resto:
+            navi += f'<h2>{"Altri canali" if stesso else "Gli altri canali"}</h2><div class="citta">' + "".join(link(c) for c in resto) + '</div>'
+        navi += '<p class="lead" style="margin-top:20px"><a href="/stasera-in-tv/">← Stasera in TV su tutti i canali</a></p>'
+        briciole_c = briciole(("Popcorno", "/"), ("Stasera in TV", "/stasera-in-tv/"), (nome, f"/{path}/"))
+        if not voci:
+            desc = f"I programmi di {nome} stasera, {etichetta}: orari e trame della prima serata."
+            corpo = (f'<p class="lead">Stasera, {esc(etichetta)}, la nostra guida non ha i programmi di {esc(nome)} '
+                     f'({esc(dove_si_vede(k))}). Di solito tornano al prossimo aggiornamento.</p>'
+                     f'<a class="cta" href="/stasera-in-tv/">📺 Guarda cosa c\'è stasera in TV</a>' + navi)
+            ld = {"@context": "https://schema.org", "@graph": [
+                {"@type": "WebPage", "name": h1, "url": url, "inLanguage": "it", "dateModified": oggi}, briciole_c]}
+            pagina(path, title, desc, h1, corpo, "stasera-in-tv", ld, indicizza=False)
+            continue
+        ps = prima_serata(voci)
+        prima = [x for x in voci if minuti(x) < minuti(ps)]
+        dopo = [x for x in voci if minuti(x) > minuti(ps)]
+        frasi = [f"Stasera, {etichetta}, su {nome} ({dove_si_vede(k)}) la prima serata è alle {ps['time']} "
+                 f"con {ps['t']}" + (f" ({tipo_txt(ps)})" if tipo_txt(ps) else "") + "."]
+        if prima:
+            frasi.append("Prima, " + ", ".join(f"alle {x['time']} {x['t']}" for x in prima) + ".")
+        if dopo:
+            frasi.append("A seguire, " + ", ".join(f"alle {x['time']} {x['t']}" for x in dopo) + ".")
+        frasi.append(f"Aggiornato {agg}.")
+        desc = (f"Cosa c'è stasera su {nome} ({etichetta}): "
+                + ", ".join(f"alle {x['time']} {x['t']}" for x in voci)
+                + ". I programmi di oggi con orari e trame.")[:300]
+        corpo = (f'<p class="lead">{esc(" ".join(frasi))}</p>'
+                 f'<h2>In prima serata</h2>{scheda_canale(ps, "it prima")}'
+                 + (f'<h2>Il resto della serata su {esc(nome)}</h2>' + "".join(scheda_canale(x) for x in voci if x is not ps)
+                    if len(voci) > 1 else "")
+                 + '<a class="cta" href="/" style="margin-top:22px">🍿 Non sai cosa scegliere? Scegli per me</a>'
+                 + navi)
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "name": h1, "url": url, "inLanguage": "it", "dateModified": oggi,
+             "isPartOf": {"@type": "WebSite", "name": "Popcorno", "url": BASE + "/"}},
+            *[ld_evento(x, nome, url) for x in voci],
+            briciole_c]}
+        urls.append(pagina(path, title, desc, h1, corpo, "stasera-in-tv", ld))
+    return urls
+
+
+def indice_canali(per_canale):
+    """Sulla pagina Stasera in TV: un link per ogni canale con programmi, con la sua prima serata."""
+    voci = [k for k in CANALI_TV if per_canale[k]]
+    if not voci:
+        return ""
+    return ('<h2>Stasera canale per canale</h2><div class="citta">'
+            + "".join(f'<a href="/stasera-in-tv/{slug_canale(k)}/">{esc(SRC[k]["n"])} stasera <span>· '
+                      f'{prima_serata(per_canale[k])["time"]} {esc(prima_serata(per_canale[k])["t"])}</span></a>'
+                      for k in voci) + '</div>')
+
+
 def pagine_tv():
     urls = []
-    ordinati = sorted(tv, key=lambda x: (x.get("time", "99"), canale(x)[2]))
+    per_canale = programmi_canali()
+    ordinati = sorted(tv, key=lambda x: (minuti(x), canale(x)[2]))
     for slug, lab, tipo, h1, sottotitolo in TV_PAGINE:
         voci = [x for x in ordinati if tipo is None or x.get("ty") == tipo]
         nomi = [x["t"] for x in voci[:4]]
@@ -213,7 +446,8 @@ def pagine_tv():
             lista = "<p class=lead>Per stasera non ci sono programmi di questo tipo nella guida.</p>"
         corpo = (f'<p class="lead">{esc(sottotitolo)}, {esc(etichetta)}: orari, canali e trame. '
                  f'Aggiornato {esc(agg)}.</p>'
-                 f'<a class="cta" href="/">🍿 Non sai cosa scegliere? Scegli per me</a>{lista}')
+                 f'<a class="cta" href="/">🍿 Non sai cosa scegliere? Scegli per me</a>{lista}'
+                 + (indice_canali(per_canale) if slug == "stasera-in-tv" else ""))
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "name": h1_full, "url": f"{BASE}/{slug}/", "inLanguage": "it",
              "dateModified": oggi, "isPartOf": {"@type": "WebSite", "name": "Popcorno", "url": BASE + "/"}},
@@ -222,7 +456,7 @@ def pagine_tv():
                  "name": f'{x["t"]} – {canale(x)[0]} {x.get("time", "")}'} for i, x in enumerate(voci[:50])]},
             briciole(("Popcorno", "/"), (h1, f"/{slug}/"))]}
         urls.append(pagina(slug, title, desc, h1_full, corpo, slug, ld))
-    return urls
+    return urls + pagine_canali(per_canale)
 
 
 REGIONI = {
@@ -270,6 +504,18 @@ def data_it(iso):
         return ""
 
 
+CACHE_TMDB_V = 2
+RITENTA_GIORNI = 7
+
+
+def giorni_da(iso):
+    """Giorni tra la data iso e oggi; senza data valida, tanti (cioe' "da rifare")."""
+    try:
+        return (datetime.date.fromisoformat(oggi[:10]) - datetime.date.fromisoformat(str(iso)[:10])).days
+    except Exception:
+        return 10 ** 6
+
+
 def info_film_tmdb(titoli):
     """Titolo normalizzato -> scheda (trama, locandina, genere, durata, voto...).
     Prima i film in sala di TMDB gia' letti per l'app (data/oggi.json, campo "cinema"); per gli altri,
@@ -279,33 +525,51 @@ def info_film_tmdb(titoli):
         k = nrm(x.get("t"))
         if k and k not in info:
             info[k] = {"t": x.get("t"), "d": x.get("d") or "", "p": x.get("p") or "", "g": x.get("g") or "",
-                       "dur": x.get("dur") or 0, "v": x.get("v") or 0, "vc": x.get("vc") or 0,
+                       "dur": 0 if x.get("dur_stimata") else x.get("dur") or 0, "v": x.get("v") or 0, "vc": x.get("vc") or 0,
                        "y": x.get("y") or "", "uscita": x.get("uscita") or "", "nuovo": bool(x.get("nuovo")),
                        "kids": bool(x.get("kids")), "tmdb": x.get("tmdb") or ""}
-    cache = carica("data/cinema/_tmdb.json", {}) or {}
+    # Cache {"v": 2, "film": {titolo: {"s": scheda o None, "il": data}}}. Il formato vecchio (senza "v")
+    # si butta: le sue schede erano scelte senza preferire i film recenti (vedi scegli_tmdb).
+    # "Nessuna scheda" (anche per un errore di rete) si ritenta dopo RITENTA_GIORNI.
+    grezza = carica("data/cinema/_tmdb.json", {}) or {}
+    cache = grezza.get("film", {}) if grezza.get("v") == CACHE_TMDB_V else {}
     key = os.environ.get("TMDB_KEY", "")
     mancano = [t for t in titoli if nrm(t) not in info]
     nuovi = 0
     for t in mancano:
         k = nrm(t)
-        if k in cache:
-            if cache[k]:
-                info[k] = cache[k]
+        c = cache.get(k)
+        if c and (c.get("s") or giorni_da(c.get("il")) < RITENTA_GIORNI):
+            if c.get("s"):
+                info[k] = c["s"]
             continue
         if not key or nuovi >= 120:
             continue
         nuovi += 1
-        cache[k] = cerca_tmdb(t, key)
-        if cache[k]:
-            info[k] = cache[k]
+        cache[k] = {"s": cerca_tmdb(t, key), "il": oggi}
+        if cache[k]["s"]:
+            info[k] = cache[k]["s"]
     if nuovi:
         try:
             os.makedirs(P("data/cinema"), exist_ok=True)
             with open(P("data/cinema/_tmdb.json"), "w", encoding="utf-8") as f:
-                json.dump(cache, f, ensure_ascii=False)
+                json.dump({"v": CACHE_TMDB_V, "film": cache}, f, ensure_ascii=False)
         except Exception:
             pass
     return info
+
+
+def scegli_tmdb(titolo, res, anno_min):
+    """Il risultato TMDB per un film in sala, o None.
+    Solo titolo identico (italiano o originale): meglio nessuna scheda che quella di un altro film.
+    Tra gli identici prima quelli usciti da anno_min in poi (un film in sala e' recente: evita la vecchia
+    omonimia), poi il piu' votato."""
+    k = nrm(titolo)
+    ok = [r for r in res if k and k in (nrm(r.get("title")), nrm(r.get("original_title")))]
+    if not ok:
+        return None
+    recenti = [r for r in ok if (r.get("release_date") or "")[:4] >= str(anno_min)]
+    return max(recenti or ok, key=lambda r: (r.get("vote_count", 0), r.get("popularity", 0)))
 
 
 def cerca_tmdb(titolo, key):
@@ -318,13 +582,10 @@ def cerca_tmdb(titolo, key):
             return json.load(r)
 
     try:
-        k = nrm(titolo)
         res = get("/search/movie", query=titolo, region="IT").get("results", [])
-        # solo titolo identico (italiano o originale): meglio nessuna scheda che quella di un altro film
-        ok = [r for r in res if k in (nrm(r.get("title")), nrm(r.get("original_title")))]
-        if not ok:
+        r = scegli_tmdb(titolo, res, int(oggi[:4]) - 3)
+        if not r:
             return None
-        r = max(ok, key=lambda r: (r.get("vote_count", 0), r.get("popularity", 0)))
         d = get(f"/movie/{r['id']}")
         gid = [g["id"] for g in d.get("genres", [])]
         trama = (d.get("overview") or "").strip()
@@ -424,7 +685,9 @@ def introduzione(nome, d, film, info, ord_film):
     bimbi = [t for t, _ in ord_film if (info.get(nrm(t)) or {}).get("kids")][:2]
     if bimbi:
         frasi.append("Per andare al cinema con i bambini: " + " e ".join(bimbi) + ".")
-    orari = sorted(o for _, sale in film.items() for _, oo in sale for o in oo if re.match(r"^\d{1,2}[:.]\d{2}$", o))
+    # Gli spettacoli dopo mezzanotte (00:15) sono gli ultimi della giornata, non i primi.
+    orari = sorted((o for _, sale in film.items() for _, oo in sale for o in oo if re.match(r"^\d{1,2}[:.]\d{2}$", o)),
+                   key=lambda o: (lambda h, m: (h < 5, h, m))(*map(int, re.split(r"[:.]", o))))
     if orari:
         frasi.append(f"Il primo spettacolo è alle {orari[0].replace('.', ':')}, l'ultimo alle {orari[-1].replace('.', ':')}.")
     generi = {}
@@ -484,6 +747,7 @@ def pagine_cinema():
         usati.add(s)
         film_slug[k] = s
     link_film = lambda t: f"/film-al-cinema/{film_slug[nrm(t)]}/"
+    FILM_AL_CINEMA.update(film_slug)
 
     citta_ok, vuote = [], []
     for slug, (nome, d, film) in sorted(tutte.items(), key=lambda kv: kv[1][0]):
@@ -565,6 +829,9 @@ def pagine_cinema():
                  + (locandina(i, t, 185, 120, 180).replace('<img ', '<img style="width:120px;height:180px" ')
                     .replace('class="ph"', 'class="ph" style="width:120px;height:180px"'))
                  + f'<div>{info_txt}</div></div>')
+        dv = DV.link_tmdb(i.get("tmdb")) if DV and i else ""
+        if dv:
+            testa += f'<p class="lead" style="margin-top:12px"><a href="{dv}">Dove vedere {esc(t)}: streaming e TV →</a></p>'
         h1 = f"{t}: dove vederlo al cinema oggi"
         title = f"{t} al cinema oggi: orari in {len(cc)} {'città' if len(cc) > 1 else 'città'} | Popcorno"
         nomi = ", ".join(c[1] for c in sorted(cc, key=lambda c: -len(c[2]))[:5])
@@ -654,7 +921,9 @@ def scheda_cat(r):
     img = (f'<img src="https://image.tmdb.org/t/p/w92{esc(r[7])}" alt="{esc(r[2])}" loading="lazy" width="60" height="90">'
            if r[7] else f'<div class="ph">{"🎬" if r[1] == 0 else "📺"}</div>')
     d = trama(r)
-    return (f'<div class="it">{img}<div><h3>{esc(r[2])}</h3>'
+    dv = link_dove(r[1], r[0])
+    nome = f'<a href="{dv}">{esc(r[2])}</a>' if dv else esc(r[2])
+    return (f'<div class="it">{img}<div><h3>{nome}</h3>'
             f'<div class="rg">{voto}{esc(" · ".join(extra))}</div>'
             + (f'<p>{esc(d)}</p>' if d else "") + '</div></div>')
 
@@ -780,6 +1049,8 @@ def sitemap(urls):
 
 
 if __name__ == "__main__":
-    u = pagine_tv() + pagine_cinema() + pagine_streaming()
+    import dove_vedere
+    DV = dove_vedere.DoveVedere(sys.modules[__name__])
+    u = pagine_tv() + pagine_cinema() + pagine_streaming() + DV.pagine()
     sitemap(u)
     print(f"{len(u)} pagine, {len(tv)} programmi", file=sys.stderr)

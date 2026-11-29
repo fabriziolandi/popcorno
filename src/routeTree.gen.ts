@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacyIndexRouteImport } from './routes/privacy/index'
+import { Route as PropostaIndexRouteImport } from './routes/proposta/index'
 import { Route as RelaySplatRouteImport } from './routes/relay/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const PrivacyIndexRoute = PrivacyIndexRouteImport.update({
   path: '/privacy/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PropostaIndexRoute = PropostaIndexRouteImport.update({
+  id: '/proposta/',
+  path: '/proposta/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RelaySplatRoute = RelaySplatRouteImport.update({
   id: '/relay/$',
   path: '/relay/$',
@@ -33,30 +39,34 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/relay/$': typeof RelaySplatRoute
   '/privacy/': typeof PrivacyIndexRoute
+  '/proposta/': typeof PropostaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/relay/$': typeof RelaySplatRoute
   '/privacy': typeof PrivacyIndexRoute
+  '/proposta': typeof PropostaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/relay/$': typeof RelaySplatRoute
   '/privacy/': typeof PrivacyIndexRoute
+  '/proposta/': typeof PropostaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/relay/$' | '/privacy/'
+  fullPaths: '/' | '/relay/$' | '/privacy/' | '/proposta/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/relay/$' | '/privacy'
-  id: '__root__' | '/' | '/relay/$' | '/privacy/'
+  to: '/' | '/relay/$' | '/privacy' | '/proposta'
+  id: '__root__' | '/' | '/relay/$' | '/privacy/' | '/proposta/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   RelaySplatRoute: typeof RelaySplatRoute
   PrivacyIndexRoute: typeof PrivacyIndexRoute
+  PropostaIndexRoute: typeof PropostaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/proposta/': {
+      id: '/proposta/'
+      path: '/proposta'
+      fullPath: '/proposta/'
+      preLoaderRoute: typeof PropostaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/relay/$': {
       id: '/relay/$'
       path: '/relay/$'
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RelaySplatRoute: RelaySplatRoute,
   PrivacyIndexRoute: PrivacyIndexRoute,
+  PropostaIndexRoute: PropostaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

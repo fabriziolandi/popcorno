@@ -106,6 +106,17 @@ jobs:
         with:
           path: gh-redirect
 
+      # Rigenera anche public/sitemap.xml (nel repository, ma non salvato) e public/data/dove-vedere.json,
+      # l'elenco delle pagine "dove vedere" gia' pubblicate, che il passaggio dopo salva: cosi' gli
+      # indirizzi restano tra un'esecuzione e l'altra. Le pubblicazioni da push non lo salvano,
+      # quindi non aggiungono titoli (DOVE_VEDERE_NUOVE=0): rifanno solo le pagine gia' in elenco.
+      - name: Pagine per Google (TV di stasera, cinema per citta', dove vedere)
+        continue-on-error: true
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+          DOVE_VEDERE_NUOVE: ${{ github.event_name == 'push' && '0' || '1' }}
+        run: python3 scripts/pagine.py public
+
       - name: Salva la guida TV (solo i file piccoli)
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         env:
@@ -113,17 +124,10 @@ jobs:
         run: |
           git config user.name "popcorno-bot"
           git config user.email "popcorno-bot@users.noreply.github.com"
-          git add public/data/tv.json public/data/meta.json
+          git add public/data/tv.json public/data/meta.json public/data/dove-vedere.json
           git diff --cached --quiet || git commit -m "Guida TV $(TZ=Europe/Rome date '+%d/%m %H:%M')"
           repo="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git pull --rebase --autostash "$repo" main && git push "$repo" HEAD:main
-
-      # Dopo il salvataggio della guida: rigenera public/sitemap.xml, che e' nel repository.
-      - name: Pagine per Google (TV di stasera e cinema per citta')
-        continue-on-error: true
-        env:
-          TMDB_KEY: ${{ secrets.TMDB_KEY }}
-        run: python3 scripts/pagine.py public
 
       - run: npm ci
       - name: Test

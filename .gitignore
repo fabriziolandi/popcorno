@@ -14,6 +14,7 @@ public/streaming/
 public/cosa-vedere-su-*/
 public/film-da-vedere-su-*/
 public/serie-tv-da-vedere-su-*/
+public/dove-vedere/
 __pycache__/
 
 # Segreti: password del database e chiavi Supabase

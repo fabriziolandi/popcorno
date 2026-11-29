@@ -125,6 +125,52 @@ describe("pagina privacy", () => {
   });
 });
 
+describe("pagina d'arrivo dei link condivisi", () => {
+  const get = async (path: string) => {
+    const { default: server } = await import(
+      /* @vite-ignore */ new URL("../dist/server/index.js", import.meta.url).href
+    );
+    return server.fetch(new Request("http://localhost" + path));
+  };
+  const q = "?t=Il+gladiatore&ty=film&s=rai1&ora=21%3A30&il=2026-11-29&id=movie%2F98&p=%2Fty8TGRuvJLPUmAR1H1nRIsgwvim.jpg&gen=Azione&da=condivisione&via=whatsapp";
+
+  it("/proposta/ risponde 200 con noindex, Open Graph e locandina, e mostra la proposta", async () => {
+    const res = await get("/proposta/" + q);
+    const html = await res.text();
+    expect(res.status).toBe(200);
+    expect(html).toContain('<meta name="robots" content="noindex"/>');
+    expect(html).toContain('<meta property="og:title" content="Stasera guardiamo «Il gladiatore»"/>');
+    expect(html).toContain('<meta property="og:image" content="https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg"/>');
+    expect(html).toContain("<h1>Il gladiatore</h1>");
+    expect(html).toContain('href="/?da=condivisione"');
+    expect(html).not.toMatch(/<link rel="stylesheet"/);
+    expect(html).not.toContain('rel="canonical"');
+  });
+
+  it("/proposta (senza barra) rimanda a /proposta/ tenendo la proposta", async () => {
+    const res = await get("/proposta" + q);
+    expect(res.status).toBeGreaterThanOrEqual(300);
+    expect(res.status).toBeLessThan(400);
+    expect(res.headers.get("location")).toBe("/proposta/" + q);
+  });
+
+  it("i titoli restano come nel link (niente JSON.parse dei parametri)", async () => {
+    expect(await (await get("/proposta/?t=null&ty=film")).text()).toContain("<h1>null</h1>");
+    expect(await (await get("/proposta/?t=1e3&ty=film")).text()).toContain("<h1>1e3</h1>");
+  });
+
+  it("la scheda con i pulsanti di condivisione non esce dal server (navigator si guarda solo nel browser)", async () => {
+    expect(await (await get("/")).text()).not.toContain("a-share");
+  });
+
+  it("un link senza proposta mostra solo l'invito al quiz", async () => {
+    const res = await get("/proposta/?t=");
+    const html = await res.text();
+    expect(res.status).toBe(200);
+    expect(html).toContain("Cosa guardiamo stasera?");
+  });
+});
+
 describe("service worker", () => {
   it("/sw.js è servito come JavaScript dalla build", async () => {
     const { default: server } = await import(

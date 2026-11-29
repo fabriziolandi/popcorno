@@ -10,6 +10,11 @@ describe("intestazioni di sicurezza", () => {
     expect(SECURITY_HEADERS["X-Content-Type-Options"]).toBe("nosniff");
   });
 
+  it("non bloccano script: le pagine di scripts/pagine.py caricano PostHog con uno script nella pagina e da /relay/", () => {
+    const csp = SECURITY_HEADERS["Content-Security-Policy"];
+    expect(csp).not.toMatch(/script-src|default-src/);
+  });
+
   it("public/_headers ha le stesse righe, per tutti i file statici", () => {
     const lines = readFileSync("public/_headers", "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
     expect(lines[0]).toBe("/*");

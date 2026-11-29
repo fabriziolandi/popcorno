@@ -93,11 +93,16 @@ export async function loadCatalogs(st: Stasera): Promise<Item[]> {
 // Trama da data/trame/<id%100>.json; se manca, "Film del 2021." / "Serie." come oggi.
 export async function loadPlot(it: Item): Promise<string> {
   if(!it.tmdb) return it.d || "";
-  const [kind,id]=it.tmdb.split("/"); const k=(kind==="tv"?"t":"m")+id, b=(+id)%100;
+  return (await loadPlotText(it.tmdb))||(it.ty==="film"?"Film":"Serie")+(it.y?" del "+it.y:"")+".";
+}
+
+// Solo la trama vera dai file di /data/trame/ ("" se non c'è), senza il segnaposto di loadPlot.
+export async function loadPlotText(tmdb: string): Promise<string> {
+  const [kind,id]=tmdb.split("/"); const k=(kind==="tv"?"t":"m")+id, b=(+id)%100;
   try{
     if(!plotCache[b]){ const r=await fetch(`/data/trame/${b}.json?${version}`); if(!r.ok) throw new Error(String(r.status)); plotCache[b]=await r.json(); }
   }catch{ plotCache[b]={}; }
-  return plotCache[b][k]||(it.ty==="film"?"Film":"Serie")+(it.y?" del "+it.y:"")+".";
+  return plotCache[b][k]||"";
 }
 
 // ---------- ORARI DEI CINEMA (movieplayer.it, aggiornati ogni mattina) ----------
