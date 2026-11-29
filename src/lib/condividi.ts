@@ -18,7 +18,7 @@ export type Proposta = {
   // percorso della locandina su image.tmdb.org
   p?: string;
   gen?: string;
-  // trama breve, solo per i titoli senza id TMDB
+  // trama breve, quando il titolo ne ha una (i file di /data/trame/ hanno solo i titoli dei cataloghi)
   d?: string;
 };
 
@@ -49,7 +49,7 @@ export function propostaDa(it: Item, st: Stasera, giorno: string): Proposta {
   if (it.tmdb) pr.id = it.tmdb;
   if (it.p) pr.p = it.p;
   if (it.g) pr.gen = it.g;
-  if (!it.tmdb && it.d) pr.d = corta(it.d, MAX_D);
+  if (it.d) pr.d = corta(it.d, MAX_D);
   return leggiProposta(pr as unknown as Record<string, unknown>) ?? { t: it.t.slice(0, MAX_T) };
 }
 
@@ -109,10 +109,17 @@ const giornoPrima = (g: string) => {
   d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
 };
-const data = (g: string) => new Date(g + "T12:00:00Z").toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" });
 
 // Come la guida TV, la serata va fino alle 5 del mattino dopo.
 const FINE_SERATA = 5 * 60;
+
+// Il giorno della serata in corso: alle 00:30 è ancora quella di ieri.
+export function serataRoma(d: Date): string {
+  const p = parti(d);
+  return p.min < FINE_SERATA ? giornoPrima(p.giorno) : p.giorno;
+}
+const data = (g: string) => new Date(g + "T12:00:00Z").toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "UTC" });
+
 // Per quanto si dice "in onda ora" dopo l'inizio (la durata non è nel link).
 const IN_ONDA = 120;
 
@@ -131,7 +138,7 @@ export function quando(pr: Proposta, now: Date): Quando {
   const ora = pr.ora + " su " + nome;
   const p = parti(now);
   // Prima delle 5 si è ancora nella serata del giorno prima.
-  const sera = p.min < FINE_SERATA ? giornoPrima(p.giorno) : p.giorno;
+  const sera = serataRoma(now);
   const adesso = p.min + (p.min < FINE_SERATA ? 24 * 60 : 0);
   const il = pr.il || sera;
   if (il > sera) return { testo: "Il " + data(il) + " alle " + ora, passato: false };

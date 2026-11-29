@@ -154,6 +154,15 @@ describe("pagina d'arrivo dei link condivisi", () => {
     expect(res.headers.get("location")).toBe("/proposta/" + q);
   });
 
+  it("i titoli restano come nel link (niente JSON.parse dei parametri)", async () => {
+    expect(await (await get("/proposta/?t=null&ty=film")).text()).toContain("<h1>null</h1>");
+    expect(await (await get("/proposta/?t=1e3&ty=film")).text()).toContain("<h1>1e3</h1>");
+  });
+
+  it("la scheda con i pulsanti di condivisione non esce dal server (navigator si guarda solo nel browser)", async () => {
+    expect(await (await get("/")).text()).not.toContain("a-share");
+  });
+
   it("un link senza proposta mostra solo l'invito al quiz", async () => {
     const res = await get("/proposta/?t=");
     const html = await res.text();

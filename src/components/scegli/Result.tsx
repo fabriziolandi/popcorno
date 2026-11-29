@@ -151,7 +151,8 @@ export function Result({ res, pal, act }: { res: Res; pal: Palinsesto | null; ac
             href={"https://www.youtube.com/results?search_query=" + encodeURIComponent(it.t + (it.y ? " " + it.y : "") + " trailer italiano")}>▶ Trailer</a>
         )}
         <button className="act" id="a-share" onClick={() => act.share(it, "whatsapp")}>💬 WhatsApp</button>
-        {/* Condivisione del telefono dove c'è, altrimenti copia del link. */}
+        {/* Condivisione del telefono dove c'è, altrimenti copia del link. Si può guardare navigator qui:
+            la scheda c'è solo dopo un gesto nel browser (res parte da null), mai nella pagina fatta sul server. */}
         {typeof navigator !== "undefined" && typeof navigator.share === "function"
           ? <button className="act" id="a-share-more" onClick={() => act.share(it, "nativa")}>↗ Altre app</button>
           : <button className="act" id="a-share-more" onClick={() => act.share(it, "copia")}>🔗 Copia link</button>}

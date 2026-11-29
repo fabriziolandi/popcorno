@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const track = vi.fn();
@@ -65,6 +65,26 @@ describe("pagina d'arrivo /proposta/", () => {
     const { container } = render(<PropostaPagina data={caricaProposta({ t: "" }, prima)} />);
     expect(container.querySelector("h1")!.textContent).toBe("Cosa guardiamo stasera?");
     expect(container.querySelector("a.btn")!.getAttribute("href")).toBe("/?da=condivisione");
+  });
+
+  it("mostra la trama del link, senza aspettare i file delle trame", () => {
+    const { container } = render(<PropostaPagina data={caricaProposta({ ...search, d: "Roma, 180 d.C." }, prima)} />);
+    expect(container.querySelector(".plot")!.textContent).toBe("Roma, 180 d.C.");
+  });
+
+  it("non mostra mai il segnaposto «Film.» o «Serie.» quando la trama non c'è", async () => {
+    // Un film in sala che non è in nessun catalogo: nessuna trama nei file di /data/trame/.
+    const { container } = render(<PropostaPagina data={caricaProposta({ t: "Wicked", ty: "cinema", s: "cinema", id: "movie/402431" }, prima)} />);
+    await waitFor(() => expect(fetch).toHaveBeenCalled());
+    await act(async () => {});
+    expect(container.querySelector(".plot")).toBeNull();
+    expect(container.textContent).not.toMatch(/Serie\.|Film\./);
+  });
+
+  it("senza trama nel link la legge dai file di /data/trame/", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ m1: "La trama vera." }))));
+    const { container } = render(<PropostaPagina data={caricaProposta({ t: "Uno", ty: "cinema", id: "movie/1" }, prima)} />);
+    await waitFor(() => expect(container.querySelector(".plot")?.textContent).toBe("La trama vera."));
   });
 
   it("registra l'arrivo da un link condiviso", () => {

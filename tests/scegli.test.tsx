@@ -9,7 +9,7 @@ import { pickNow } from "../src/lib/scoring";
 import { mySrc, OD as OD_ITEMS, SRC } from "../src/lib/sources";
 import { DEFAULT_STATE } from "../src/lib/state";
 import type { Item, Stasera } from "../src/lib/types";
-import { giornoRoma, linkProposta, propostaDa } from "../src/lib/condividi";
+import { linkProposta, propostaDa, serataRoma } from "../src/lib/condividi";
 import { track as trackUsage } from "../src/lib/analytics";
 // Gli eventi PostHog si leggono da qui (track è finto, il resto è vero).
 vi.mock("../src/lib/analytics", async (orig) => ({ ...(await orig<typeof import("../src/lib/analytics")>()), track: vi.fn() }));
@@ -227,7 +227,7 @@ describe("Mi sento fortunato", () => {
 describe("Condividi", () => {
   // Il link porta alla pagina d'arrivo /proposta/ con la proposta dentro (src/lib/condividi.ts).
   const link = (it: Item, st: Stasera, pal: { data: string }, via: string) =>
-    linkProposta(propostaDa(it, st, it.time ? pal.data : giornoRoma(new Date())), via, location.origin);
+    linkProposta(propostaDa(it, st, it.time ? pal.data : serataRoma(new Date())), via, location.origin);
   const dove = (it: Item, st: Stasera) => {
     const n = SRC[mySrc(it, st)[0]].n;
     return it.time ? `alle ${it.time} su ${n}` : `su ${n}`;
@@ -266,6 +266,28 @@ describe("Condividi", () => {
     }
   });
 
+  it("se la condivisione del telefono fallisce copia il link (niente popup bloccato)", async () => {
+    const share = vi.fn(async () => { throw new Error("NotAllowedError"); });
+    const writeText = vi.fn(async (_s: string) => {});
+    const open = vi.fn();
+    vi.stubGlobal("open", open);
+    const { list, st, pal } = await expected({});
+    Object.defineProperty(navigator, "share", { value: share, configurable: true });
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    try {
+      await mount();
+      await click("#go");
+      await click("#a-share-more");
+      const it = list[0].it;
+      await waitFor(() => expect(writeText).toHaveBeenCalledWith(`Stasera guardiamo «${it.t}» ${dove(it, st)}? 🍿\n` + link(it, st, pal, "copia")));
+      expect(open).not.toHaveBeenCalled();
+      await waitFor(() => expect(text("#toast")).toBe("Link copiato: incollalo dove vuoi"));
+    } finally {
+      delete (navigator as any).share;
+      delete (navigator as any).clipboard;
+    }
+  });
+
   it("senza navigator.share il secondo pulsante copia il link", async () => {
     const writeText = vi.fn(async (_s: string) => {});
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
@@ -279,7 +301,7 @@ describe("Condividi", () => {
       expect(writeText).toHaveBeenCalledWith(`Stasera guardiamo «${t}» al cinema a Milano? 🍿\n` + url);
       expect(url).not.toContain("Milano");
       expect(new URL(url).searchParams.get("via")).toBe("copia");
-      expect(new URL(url).searchParams.get("il")).toBe(giornoRoma(new Date()));
+      expect(new URL(url).searchParams.get("il")).toBe(serataRoma(new Date()));
       await waitFor(() => expect(text("#toast")).toBe("Link copiato: incollalo dove vuoi"));
       expect(trackUsage).toHaveBeenCalledWith("condividi", { titolo: t, tipo: "cinema", canale: "copia" });
     } finally {

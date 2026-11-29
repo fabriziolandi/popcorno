@@ -6,10 +6,9 @@ import { analytics, track } from "../../lib/analytics";
 import {
   CANALI, descrizione, leggiProposta, linkProposta, PAGINA, quando, type Canale, type Proposta, type Quando,
 } from "../../lib/condividi";
-import { loadPlot } from "../../lib/data";
+import { loadPlotText } from "../../lib/data";
 import { TYW } from "../../lib/genres";
 import { IMG } from "../../lib/images";
-import type { Item } from "../../lib/types";
 
 const SITO = "https://popcorno.it";
 // Il pulsante del quiz: la home sa che si arriva da un link condiviso (pagina vista in PostHog).
@@ -53,15 +52,16 @@ h1{font:800 28px/1.1 "Bricolage Grotesque",sans-serif;margin-bottom:8px;overflow
 @media (max-width:420px){.loc{width:96px}h1{font-size:24px}}
 `;
 
+// La trama del link; se manca, quella dei file di /data/trame/ (solo i titoli dei cataloghi).
+// Mai il segnaposto "Film." / "Serie." di loadPlot: senza trama non si mostra niente.
 function Trama({ pr }: { pr: Proposta }) {
   const [txt, setTxt] = useState(pr.d || "");
   useEffect(() => {
-    if (!pr.id) return;
+    if (pr.d || !pr.id) return;
     let alive = true;
-    const it = { t: pr.t, ty: pr.ty || "film", tmdb: pr.id, s: "", m: [], w: [], g: "" } as Item;
-    loadPlot(it).then((d) => { if (alive && d) setTxt(d); }).catch(() => {});
+    loadPlotText(pr.id).then((d) => { if (alive && d) setTxt(d); }).catch(() => {});
     return () => { alive = false; };
-  }, [pr.id, pr.t, pr.ty]);
+  }, [pr.id, pr.d]);
   return txt ? <p className="plot">{txt}</p> : null;
 }
 

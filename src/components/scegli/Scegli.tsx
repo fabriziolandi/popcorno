@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { track as trackUsage } from "../../lib/analytics";
 import { useApp, type Res } from "../../app-state";
-import { giornoRoma, linkProposta, propostaDa, testoProposta, type Canale } from "../../lib/condividi";
+import { linkProposta, propostaDa, serataRoma, testoProposta, type Canale } from "../../lib/condividi";
 import { allItems, loadCityShows, nrm, type CityShows, type Palinsesto } from "../../lib/data";
 import { lucky } from "../../lib/lucky";
 import { candidates, pickNow, varia } from "../../lib/scoring";
@@ -16,20 +16,21 @@ import { Result, type ResultActions } from "./Result";
 // I titoli in TV portano il giorno del palinsesto, così la pagina sa dire "era in onda" anche giorni dopo.
 export async function shareIt(it: Item, st: Stasera, canale: Canale, pal: Palinsesto | null, toast: (m: string) => void): Promise<void> {
   const text = testoProposta(it, st);
-  const pr = propostaDa(it, st, it.time && pal?.data ? pal.data : giornoRoma(new Date()));
-  const wa = () => window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + linkProposta(pr, "whatsapp", location.origin)), "_blank");
+  // Senza palinsesto si usa la serata in corso: alle 00:30 è ancora quella di ieri.
+  const pr = propostaDa(it, st, it.time && pal?.data ? pal.data : serataRoma(new Date()));
+  const copia = async () => {
+    try { await navigator.clipboard.writeText(text + "\n" + linkProposta(pr, "copia", location.origin)); toast("Link copiato: incollalo dove vuoi"); }
+    catch { toast("Non riesco a copiare il link: prova con WhatsApp"); }
+  };
   if (canale === "nativa") {
     try { if (navigator.share) { await navigator.share({ title: "Popcorno", text, url: linkProposta(pr, "nativa", location.origin) }); return; } }
     catch (e) { if (e && (e as Error).name === "AbortError") return; }
-    wa();
+    // Dopo un await il browser bloccherebbe window.open come popup: si copia il link.
+    await copia();
     return;
   }
-  if (canale === "copia") {
-    try { await navigator.clipboard.writeText(text + "\n" + linkProposta(pr, "copia", location.origin)); toast("Link copiato: incollalo dove vuoi"); }
-    catch { toast("Non riesco a copiare il link: prova con WhatsApp"); }
-    return;
-  }
-  wa();
+  if (canale === "copia") { await copia(); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + linkProposta(pr, "whatsapp", location.origin)), "_blank");
 }
 
 export function Scegli() {

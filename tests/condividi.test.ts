@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import {
-  descrizione, giornoRoma, leggiProposta, linkProposta, propostaDa, quando, testoProposta, type Proposta,
+  descrizione, giornoRoma, leggiProposta, serataRoma, linkProposta, propostaDa, quando, testoProposta, type Proposta,
 } from "../src/lib/condividi";
 import { DEFAULT_STATE } from "../src/lib/state";
 import type { Item, Stasera } from "../src/lib/types";
@@ -16,9 +16,9 @@ const roma = (s: string) => new Date(s + "+01:00");
 const parse = (url: string) => Object.fromEntries(new URL(url).searchParams);
 
 describe("proposta da condividere", () => {
-  it("prende solo titolo, tipo, dove, quando, id TMDB, locandina e genere", () => {
+  it("prende solo titolo, tipo, dove, quando, id TMDB, locandina, genere e trama", () => {
     const pr = propostaDa(film, st({ citta: "Milano", liked: ["X"] }), "2026-11-29");
-    expect(pr).toEqual({ t: "Il gladiatore", ty: "film", s: "rai1", ora: "21:30", il: "2026-11-29", id: "movie/98", p: "/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg", gen: "Azione" });
+    expect(pr).toEqual({ t: "Il gladiatore", ty: "film", s: "rai1", ora: "21:30", il: "2026-11-29", id: "movie/98", p: "/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg", gen: "Azione", d: "Roma, 180 d.C." });
   });
 
   it("in streaming non mette ora e giorno; al cinema mette il giorno ma non la città", () => {
@@ -30,12 +30,13 @@ describe("proposta da condividere", () => {
     expect(JSON.stringify(pr)).not.toContain("Milano");
   });
 
-  it("senza id TMDB porta con sé una trama breve", () => {
+  it("porta con sé una trama breve quando c'è, anche con l'id TMDB", () => {
     const tv: Item = { t: "Report", ty: "show", s: "rai3", m: [], w: [], g: "Inchiesta", time: "21:20", d: "Inchieste giornalistiche ".repeat(20) };
     const pr = propostaDa(tv, st(), "2026-11-29");
     expect(pr.d!.length).toBeLessThanOrEqual(141);
     expect(pr.d!.endsWith("…")).toBe(true);
-    expect(propostaDa(film, st(), "2026-11-29").d).toBeUndefined();
+    expect(propostaDa(film, st(), "2026-11-29").d).toBe("Roma, 180 d.C.");
+    expect(propostaDa({ ...film, d: "" }, st(), "2026-11-29").d).toBeUndefined();
   });
 
   it("il link porta a /proposta/ con da=condivisione e il canale, e si rilegge uguale", () => {
@@ -107,6 +108,12 @@ describe("quando, sulla pagina d'arrivo", () => {
   });
   it("il giorno italiano, anche a cavallo della mezzanotte UTC", () => {
     expect(giornoRoma(new Date("2026-11-29T23:30:00Z"))).toBe("2026-11-30");
+  });
+  it("la serata: prima delle 5 è ancora quella del giorno prima", () => {
+    expect(serataRoma(roma("2026-11-30T00:30:00"))).toBe("2026-11-29");
+    expect(serataRoma(roma("2026-11-30T04:59:00"))).toBe("2026-11-29");
+    expect(serataRoma(roma("2026-11-30T05:00:00"))).toBe("2026-11-30");
+    expect(serataRoma(roma("2026-12-01T00:10:00"))).toBe("2026-11-30");
   });
   it("descrizione per l'anteprima", () => {
     expect(descrizione({ ...tv, gen: "Azione" }, quando(tv, roma("2026-11-29T18:00:00"))))
