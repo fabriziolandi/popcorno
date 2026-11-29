@@ -503,6 +503,18 @@ def data_it(iso):
         return ""
 
 
+CACHE_TMDB_V = 2
+RITENTA_GIORNI = 7
+
+
+def giorni_da(iso):
+    """Giorni tra la data iso e oggi; senza data valida, tanti (cioe' "da rifare")."""
+    try:
+        return (datetime.date.fromisoformat(oggi[:10]) - datetime.date.fromisoformat(str(iso)[:10])).days
+    except Exception:
+        return 10 ** 6
+
+
 def info_film_tmdb(titoli):
     """Titolo normalizzato -> scheda (trama, locandina, genere, durata, voto...).
     Prima i film in sala di TMDB gia' letti per l'app (data/oggi.json, campo "cinema"); per gli altri,
@@ -515,27 +527,32 @@ def info_film_tmdb(titoli):
                        "dur": 0 if x.get("dur_stimata") else x.get("dur") or 0, "v": x.get("v") or 0, "vc": x.get("vc") or 0,
                        "y": x.get("y") or "", "uscita": x.get("uscita") or "", "nuovo": bool(x.get("nuovo")),
                        "kids": bool(x.get("kids")), "tmdb": x.get("tmdb") or ""}
-    cache = carica("data/cinema/_tmdb.json", {}) or {}
+    # Cache {"v": 2, "film": {titolo: {"s": scheda o None, "il": data}}}. Il formato vecchio (senza "v")
+    # si butta: le sue schede erano scelte senza preferire i film recenti (vedi scegli_tmdb).
+    # "Nessuna scheda" (anche per un errore di rete) si ritenta dopo RITENTA_GIORNI.
+    grezza = carica("data/cinema/_tmdb.json", {}) or {}
+    cache = grezza.get("film", {}) if grezza.get("v") == CACHE_TMDB_V else {}
     key = os.environ.get("TMDB_KEY", "")
     mancano = [t for t in titoli if nrm(t) not in info]
     nuovi = 0
     for t in mancano:
         k = nrm(t)
-        if k in cache:
-            if cache[k]:
-                info[k] = cache[k]
+        c = cache.get(k)
+        if c and (c.get("s") or giorni_da(c.get("il")) < RITENTA_GIORNI):
+            if c.get("s"):
+                info[k] = c["s"]
             continue
         if not key or nuovi >= 120:
             continue
         nuovi += 1
-        cache[k] = cerca_tmdb(t, key)
-        if cache[k]:
-            info[k] = cache[k]
+        cache[k] = {"s": cerca_tmdb(t, key), "il": oggi}
+        if cache[k]["s"]:
+            info[k] = cache[k]["s"]
     if nuovi:
         try:
             os.makedirs(P("data/cinema"), exist_ok=True)
             with open(P("data/cinema/_tmdb.json"), "w", encoding="utf-8") as f:
-                json.dump(cache, f, ensure_ascii=False)
+                json.dump({"v": CACHE_TMDB_V, "film": cache}, f, ensure_ascii=False)
         except Exception:
             pass
     return info

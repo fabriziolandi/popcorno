@@ -106,6 +106,30 @@ describe("pagine dei cinema per ogni città conosciuta", () => {
     }
   });
 
+  it("cache TMDB dei film in sala: ignora il formato vecchio (scelte senza la regola dei film recenti)", () => {
+    const d2 = mkdtempSync(join(tmpdir(), "pagine-cache-"));
+    try {
+      cpSync("public/data/tv.json", join(d2, "data/tv.json"));
+      cpSync("public/data/meta.json", join(d2, "data/meta.json"));
+      const sala = { n: "Cinema Cache", ind: "Via Roma 1", url: "https://example.com/c", f: [{ t: "Film Vecchio", o: ["21:00"] }, { t: "Film Nuovo", o: ["21:00"] }] };
+      const s = (t: string) => ({ t, d: `Trama di ${t}.`, p: "", g: "Dramma", dur: 100, v: 7, vc: 100, y: "2026", tmdb: "movie/9" });
+      const vecchia = { "film vecchio": s("Omonimo del 1970") };
+      const nuova = { v: 2, film: { "film nuovo": { s: s("Film Nuovo giusto"), il: "2026-11-01" } } };
+      const scrivi = (cache: unknown, nome: string) => execFileSync(py, ["-c", `import json,os;os.makedirs(r'${join(d2, "data", "cinema")}',exist_ok=True);` +
+        `json.dump(${JSON.stringify(cache)},open(r'${join(d2, "data", "cinema", nome)}','w'))`]);
+      scrivi({ citta: "Milano", agg: "2026-11-09", sale: [sala] }, "milano.json");
+      scrivi({ agg: "2026-11-09", citta: { milano: { n: "Milano", sale: 1, film: 2 } } }, "index.json");
+      scrivi(vecchia, "_tmdb.json");
+      execFileSync(py, ["-X", "utf8", "scripts/pagine.py", d2], { stdio: "ignore", env: { ...process.env, TMDB_KEY: "" } });
+      expect(readFileSync(join(d2, "cinema", "milano", "index.html"), "utf8")).not.toContain("Trama di Omonimo del 1970");
+      scrivi(nuova, "_tmdb.json");
+      execFileSync(py, ["-X", "utf8", "scripts/pagine.py", d2], { stdio: "ignore", env: { ...process.env, TMDB_KEY: "" } });
+      expect(readFileSync(join(d2, "cinema", "milano", "index.html"), "utf8")).toContain("Trama di Film Nuovo giusto");
+    } finally {
+      rmSync(d2, { recursive: true, force: true });
+    }
+  });
+
   it("titolo uguale su TMDB: preferisce il film recente alla vecchia omonimia", () => {
     // Esegue solo nrm() e scegli_tmdb() di scripts/pagine.py (il modulo intero genera il sito).
     const out = execFileSync(py, ["-X", "utf8", "-c", [
