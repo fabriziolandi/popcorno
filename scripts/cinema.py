@@ -11,7 +11,10 @@ from zoneinfo import ZoneInfo
 OUT = sys.argv[1] if len(sys.argv) > 1 else "public/data/cinema"
 BASE = "https://movieplayer.it"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; PopcornoBot/1.0; +https://popcorno.it/)", "Accept-Language": "it-IT,it;q=0.9"}
-OGGI = datetime.now(ZoneInfo("Europe/Rome")).strftime("%Y-%m-%d")
+try:
+    OGGI = datetime.now(ZoneInfo("Europe/Rome")).strftime("%Y-%m-%d")
+except Exception:  # Windows senza tzdata (solo in locale)
+    OGGI = datetime.now().strftime("%Y-%m-%d")
 
 
 def fetch(path):

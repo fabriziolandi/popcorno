@@ -101,7 +101,9 @@ for page in (1, 2, 3):
 cinema.sort(key=lambda x: -x["pop"])
 cinema = cinema[:50]
 for it in cinema:
-    it["dur"] = get("/" + it["tmdb"]).get("runtime") or 110
+    it["dur"] = get("/" + it["tmdb"]).get("runtime") or 0
+    if not it["dur"]:  # durata sconosciuta: l'app usa 110, le pagine per Google non la mostrano
+        it["dur"], it["dur_stimata"] = 110, 1
 
 # voti per i film in TV
 voti = {}

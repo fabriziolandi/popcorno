@@ -279,7 +279,7 @@ def info_film_tmdb(titoli):
         k = nrm(x.get("t"))
         if k and k not in info:
             info[k] = {"t": x.get("t"), "d": x.get("d") or "", "p": x.get("p") or "", "g": x.get("g") or "",
-                       "dur": x.get("dur") or 0, "v": x.get("v") or 0, "vc": x.get("vc") or 0,
+                       "dur": 0 if x.get("dur_stimata") else x.get("dur") or 0, "v": x.get("v") or 0, "vc": x.get("vc") or 0,
                        "y": x.get("y") or "", "uscita": x.get("uscita") or "", "nuovo": bool(x.get("nuovo")),
                        "kids": bool(x.get("kids")), "tmdb": x.get("tmdb") or ""}
     cache = carica("data/cinema/_tmdb.json", {}) or {}
@@ -308,6 +308,19 @@ def info_film_tmdb(titoli):
     return info
 
 
+def scegli_tmdb(titolo, res, anno_min):
+    """Il risultato TMDB per un film in sala, o None.
+    Solo titolo identico (italiano o originale): meglio nessuna scheda che quella di un altro film.
+    Tra gli identici prima quelli usciti da anno_min in poi (un film in sala e' recente: evita la vecchia
+    omonimia), poi il piu' votato."""
+    k = nrm(titolo)
+    ok = [r for r in res if k and k in (nrm(r.get("title")), nrm(r.get("original_title")))]
+    if not ok:
+        return None
+    recenti = [r for r in ok if (r.get("release_date") or "")[:4] >= str(anno_min)]
+    return max(recenti or ok, key=lambda r: (r.get("vote_count", 0), r.get("popularity", 0)))
+
+
 def cerca_tmdb(titolo, key):
     import urllib.parse, urllib.request
 
@@ -318,13 +331,10 @@ def cerca_tmdb(titolo, key):
             return json.load(r)
 
     try:
-        k = nrm(titolo)
         res = get("/search/movie", query=titolo, region="IT").get("results", [])
-        # solo titolo identico (italiano o originale): meglio nessuna scheda che quella di un altro film
-        ok = [r for r in res if k in (nrm(r.get("title")), nrm(r.get("original_title")))]
-        if not ok:
+        r = scegli_tmdb(titolo, res, int(oggi[:4]) - 3)
+        if not r:
             return None
-        r = max(ok, key=lambda r: (r.get("vote_count", 0), r.get("popularity", 0)))
         d = get(f"/movie/{r['id']}")
         gid = [g["id"] for g in d.get("genres", [])]
         trama = (d.get("overview") or "").strip()
@@ -424,7 +434,9 @@ def introduzione(nome, d, film, info, ord_film):
     bimbi = [t for t, _ in ord_film if (info.get(nrm(t)) or {}).get("kids")][:2]
     if bimbi:
         frasi.append("Per andare al cinema con i bambini: " + " e ".join(bimbi) + ".")
-    orari = sorted(o for _, sale in film.items() for _, oo in sale for o in oo if re.match(r"^\d{1,2}[:.]\d{2}$", o))
+    # Gli spettacoli dopo mezzanotte (00:15) sono gli ultimi della giornata, non i primi.
+    orari = sorted((o for _, sale in film.items() for _, oo in sale for o in oo if re.match(r"^\d{1,2}[:.]\d{2}$", o)),
+                   key=lambda o: (lambda h, m: (h < 5, h, m))(*map(int, re.split(r"[:.]", o))))
     if orari:
         frasi.append(f"Il primo spettacolo è alle {orari[0].replace('.', ':')}, l'ultimo alle {orari[-1].replace('.', ':')}.")
     generi = {}

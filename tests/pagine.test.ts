@@ -84,6 +84,39 @@ describe("pagine dei cinema per ogni città conosciuta", () => {
       rmSync(d2, { recursive: true, force: true });
     }
   });
+
+  it("spettacoli dopo mezzanotte in fondo alla giornata; la durata stimata non si mostra", () => {
+    const d2 = mkdtempSync(join(tmpdir(), "pagine-notte-"));
+    try {
+      cpSync("public/data/tv.json", join(d2, "data/tv.json"));
+      cpSync("public/data/meta.json", join(d2, "data/meta.json"));
+      const sala = { n: "Cinema Notte", ind: "Via Roma 1", url: "https://example.com/c", f: [{ t: "Film Notturno", o: ["00:15", "18:30", "21:00"] }] };
+      const oggi = { cinema: [{ t: "Film Notturno", d: "Trama.", g: "Dramma", dur: 110, dur_stimata: 1, v: 7, vc: 100, y: "2026", tmdb: "movie/1" }] };
+      execFileSync(py, ["-c", `import json,os;os.makedirs(r'${join(d2, "data", "cinema")}',exist_ok=True);` +
+        `json.dump(${JSON.stringify(oggi)},open(r'${join(d2, "data", "oggi.json")}','w'));` +
+        `json.dump({"citta":"Milano","agg":"2026-11-09","sale":[${JSON.stringify(sala)}]},open(r'${join(d2, "data", "cinema", "milano.json")}','w'));` +
+        `json.dump({"agg":"2026-11-09","citta":{"milano":{"n":"Milano","sale":1,"film":1}}},open(r'${join(d2, "data", "cinema", "index.json")}','w'))`]);
+      execFileSync(py, ["-X", "utf8", "scripts/pagine.py", d2], { stdio: "ignore" });
+      const mi = readFileSync(join(d2, "cinema", "milano", "index.html"), "utf8");
+      expect(mi).toContain("Il primo spettacolo è alle 18:30, l&#x27;ultimo alle 00:15.");
+      expect(mi).not.toContain("1 h 50 min");
+    } finally {
+      rmSync(d2, { recursive: true, force: true });
+    }
+  });
+
+  it("titolo uguale su TMDB: preferisce il film recente alla vecchia omonimia", () => {
+    // Esegue solo nrm() e scegli_tmdb() di scripts/pagine.py (il modulo intero genera il sito).
+    const out = execFileSync(py, ["-X", "utf8", "-c", [
+      "import ast,re,unicodedata",
+      "src=open('scripts/pagine.py',encoding='utf-8').read()",
+      "fn=[n for n in ast.parse(src).body if isinstance(n,ast.FunctionDef) and n.name in ('nrm','scegli_tmdb')]",
+      "g={'re':re,'unicodedata':unicodedata};exec(compile(ast.Module(body=fn,type_ignores=[]),'p','exec'),g)",
+      "res=[{'id':1,'title':'Il Re Leone','release_date':'1994-06-15','vote_count':9000},{'id':2,'title':'Il re leone','release_date':'2026-11-01','vote_count':40},{'id':3,'title':'Altro','release_date':'2026-01-01','vote_count':10}]",
+      "print(g['scegli_tmdb']('Il re leone',res,2023)['id'], g['scegli_tmdb']('Il re leone',res[:1],2023)['id'], g['scegli_tmdb']('Nessuno',res,2023))",
+    ].join("\n")], { encoding: "utf8" });
+    expect(out.trim()).toBe("2 1 None");
+  });
 });
 
 // Pagine "Cosa vedere su ..." dai cataloghi TMDB (data/catalogo/<chiave>.json, data/trame/<id%100>.json).
