@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 // Pubblicazione automatica: il permesso di scrivere nel repository lo usa solo il salvataggio della guida.
-const wf = readFileSync(".github/workflows/aggiorna.yml", "utf8");
+// Su Windows git può scrivere i file con \r\n: si normalizza per controllare le righe.
+const wf = readFileSync(".github/workflows/aggiorna.yml", "utf8").replace(/\r\n/g, "\n");
 const steps = wf.split(/\n      - /);
 
 describe("workflow aggiorna.yml", () => {

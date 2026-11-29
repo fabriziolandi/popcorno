@@ -16,7 +16,7 @@ describe("intestazioni di sicurezza", () => {
   });
 
   it("public/_headers ha le stesse righe, per tutti i file statici", () => {
-    const lines = readFileSync("public/_headers", "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
+    const lines = readFileSync("public/_headers", "utf8").split(/\r?\n/).filter((l) => l && !l.startsWith("#"));
     expect(lines[0]).toBe("/*");
     const got = Object.fromEntries(lines.slice(1).map((l) => { const i = l.indexOf(": "); return [l.slice(0, i).trim(), l.slice(i + 2)]; }));
     expect(got).toEqual(SECURITY_HEADERS);
