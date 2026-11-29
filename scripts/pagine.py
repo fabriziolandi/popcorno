@@ -8,8 +8,8 @@ sul telecomando; noindex nei giorni senza programmi), film-stasera-in-tv/, sport
 serie-tv-stasera/, cinema/ e cinema/<citta>/ (una pagina per ogni citta' di scripts/citta.json,
 anche senza orari, con trame e locandine da data/oggi.json o da TMDB se c'e' TMDB_KEY),
 film-al-cinema/ e film-al-cinema/<film>/ (dove vedere ogni film in sala), streaming/ e per ogni piattaforma di STREAMING cosa-vedere-su-<p>/,
-film-da-vedere-su-<p>/, serie-tv-da-vedere-su-<p>/ (da data/catalogo/*.json e data/trame/*.json)
-e rigenera sitemap.xml.
+film-da-vedere-su-<p>/, serie-tv-da-vedere-su-<p>/ (da data/catalogo/*.json e data/trame/*.json),
+dove-vedere/ e dove-vedere/<titolo>/ (scripts/dove_vedere.py) e rigenera sitemap.xml.
 Ogni pagina carica PostHog (solo pagine viste) dal relay del sito, come l'app.
 Le pagine si rifanno a ogni esecuzione del workflow: stesso indirizzo, contenuto del giorno.
 """
@@ -79,7 +79,11 @@ POSTHOG_JS = ("(function(){var w=window,s;try{s=w.localStorage}catch(e){}"
               "function dopo(){setTimeout(function(){w.requestIdleCallback?w.requestIdleCallback(via,{timeout:4000}):via()},1500)}"
               "document.readyState===\"complete\"?dopo():w.addEventListener(\"load\",dopo,{once:true})})();")
 
-TIPI ={"film": "Film", "serie": "Serie TV", "show": "Programma", "sport": "Sport"}
+TIPI = {"film": "Film", "serie": "Serie TV", "show": "Programma", "sport": "Sport"}
+# Pagine "dove vedere [titolo]" (scripts/dove_vedere.py): si sceglie prima delle altre pagine, che ci portano
+DV = None
+link_dove = lambda tipo, i: DV.link(tipo, i) if DV else ""
+FILM_AL_CINEMA = {}   # titolo normalizzato -> slug di /film-al-cinema/<slug>/
 
 # Generi TMDB -> nome italiano, dalla stessa tabella dell'app (GT in src/lib/genres.ts)
 _gen = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "lib", "genres.ts"), encoding="utf-8").read()
@@ -725,6 +729,7 @@ def pagine_cinema():
         usati.add(s)
         film_slug[k] = s
     link_film = lambda t: f"/film-al-cinema/{film_slug[nrm(t)]}/"
+    FILM_AL_CINEMA.update(film_slug)
 
     citta_ok, vuote = [], []
     for slug, (nome, d, film) in sorted(tutte.items(), key=lambda kv: kv[1][0]):
@@ -806,6 +811,9 @@ def pagine_cinema():
                  + (locandina(i, t, 185, 120, 180).replace('<img ', '<img style="width:120px;height:180px" ')
                     .replace('class="ph"', 'class="ph" style="width:120px;height:180px"'))
                  + f'<div>{info_txt}</div></div>')
+        dv = DV.link_tmdb(i.get("tmdb")) if DV and i else ""
+        if dv:
+            testa += f'<p class="lead" style="margin-top:12px"><a href="{dv}">Dove vedere {esc(t)}: streaming e TV →</a></p>'
         h1 = f"{t}: dove vederlo al cinema oggi"
         title = f"{t} al cinema oggi: orari in {len(cc)} {'città' if len(cc) > 1 else 'città'} | Popcorno"
         nomi = ", ".join(c[1] for c in sorted(cc, key=lambda c: -len(c[2]))[:5])
@@ -895,7 +903,9 @@ def scheda_cat(r):
     img = (f'<img src="https://image.tmdb.org/t/p/w92{esc(r[7])}" alt="{esc(r[2])}" loading="lazy" width="60" height="90">'
            if r[7] else f'<div class="ph">{"🎬" if r[1] == 0 else "📺"}</div>')
     d = trama(r)
-    return (f'<div class="it">{img}<div><h3>{esc(r[2])}</h3>'
+    dv = link_dove(r[1], r[0])
+    nome = f'<a href="{dv}">{esc(r[2])}</a>' if dv else esc(r[2])
+    return (f'<div class="it">{img}<div><h3>{nome}</h3>'
             f'<div class="rg">{voto}{esc(" · ".join(extra))}</div>'
             + (f'<p>{esc(d)}</p>' if d else "") + '</div></div>')
 
@@ -1021,6 +1031,8 @@ def sitemap(urls):
 
 
 if __name__ == "__main__":
-    u = pagine_tv() + pagine_cinema() + pagine_streaming()
+    import dove_vedere
+    DV = dove_vedere.DoveVedere(sys.modules[__name__])
+    u = pagine_tv() + pagine_cinema() + pagine_streaming() + DV.pagine()
     sitemap(u)
     print(f"{len(u)} pagine, {len(tv)} programmi", file=sys.stderr)
