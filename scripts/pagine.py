@@ -254,6 +254,7 @@ MEDIASET = {"r4", "c5", "i1", "venti", "iris", "la5", "cine34", "focus", "topcri
 
 
 def gruppo(k):
+    """Gruppo del canale, scritto per stare dopo "altri canali": "Stasera sugli altri canali Rai" / "... in chiaro"."""
     if k.startswith("rai"):
         return "Rai"
     if k in MEDIASET:
@@ -262,7 +263,7 @@ def gruppo(k):
         return "Sky Cinema"
     if SRC[k]["lcn"] >= 100:
         return "Sky"
-    return "altri canali in chiaro"
+    return "in chiaro"
 
 
 def minuti(x):

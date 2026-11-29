@@ -280,6 +280,7 @@ describe("pagine per canale", () => {
     { t: "Film Notte", ty: "film", s: "tv8", time: "00:15", dur: 110, g: "Thriller", e: "😬", v: 6.3, vc: 347, y: "2019", d: "Trama notturna." },
     { t: "GP Prova: Gara F1", ty: "sport", s: "tv8", also: ["now"], time: "21:30", dur: 110, g: "Motori", e: "🏎️", d: "In diretta su TV8 e Sky / NOW." },
     { t: "Serie Sky", ty: "serie", s: "skyatlantic", also: ["skyserie"], time: "21:15", dur: 60, g: "Drammatico", e: "🎭", d: "Trama sky." },
+    { t: "Talk Sette", ty: "show", s: "la7", time: "21:15", dur: 120, g: "Intrattenimento", e: "🎤", d: "Intrattenimento in prima serata su La7." },
     { t: "Partita", ty: "sport", s: "now", time: "20:45", dur: 110, g: "Calcio", e: "⚽", d: "In diretta su Sky / NOW." },
   ];
   const w = (p: string, v: unknown) => execFileSync(py, ["-c",
@@ -331,6 +332,14 @@ describe("pagine per canale", () => {
     expect(h).toContain('href="/stasera-in-tv/tv8/"');
     expect(h).toContain('href="/stasera-in-tv/"');
     expect(h).not.toContain('href="/stasera-in-tv/rai-1/"');
+  });
+
+  it("il titolo dei canali dello stesso gruppo si legge bene", () => {
+    const la7 = leggi("stasera-in-tv/la7");
+    expect(la7).toContain("<h2>Stasera sugli altri canali in chiaro</h2>");
+    expect(la7).toContain('href="/stasera-in-tv/tv8/"');
+    expect(la7).not.toMatch(/canali altri canali/);
+    expect(leggi("stasera-in-tv/sky-serie")).toContain("<h2>Stasera sugli altri canali Sky</h2>");
   });
 
   it("un programma su due canali sta in entrambe le pagine", () => {
