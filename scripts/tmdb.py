@@ -35,7 +35,10 @@ G = {28:("Azione",["tensione"],"💥",["#cb2d3e","#ef473a"]), 12:("Avventura",["
      10759:("Azione",["tensione"],"💥",["#cb2d3e","#ef473a"]), 10762:("Per bambini",["risate","relax"],"🧸",["#56ccf2","#2f80ed"]),
      10765:("Fantascienza",["tensione","emozione"],"🚀",["#0f2027","#2c5364"]), 10764:("Reality",["relax","risate"],"🏠",["#ff512f","#dd2476"]),
      10766:("Soap",["emozione","relax"],"💌",["#ee9ca7","#ffdde1"]), 10768:("Politica",["tensione"],"🏛️",["#283048","#859398"])}
-KIDS = {16, 10751, 10762}
+# Per bambini: generi "Famiglia" o "Kids" senza horror, thriller, crime o politica (come src/lib/genres.ts).
+# L'animazione da sola non basta: South Park, I Griffin e gli anime d'azione sono per adulti.
+KIDS = {10751, 10762}
+ADULTI = {27, 53, 80, 10768}
 
 def short(t, n=170):
     t = (t or "").strip().replace("\n", " ")
@@ -54,7 +57,7 @@ def add(kind, r, key, nuovo=False):
         return
     gids = r.get("genre_ids", [])
     g = next((G[x] for x in gids if x in G), ("Varie", ["relax"], "🎬", ["#614385", "#516395"]))
-    kids = bool(set(gids) & KIDS) and 27 not in gids and 53 not in gids
+    kids = bool(set(gids) & KIDS) and not set(gids) & ADULTI
     w = ["famiglia", "coppia", "amici"] if kids else (["solo", "coppia"] if g[0] in ("Horror", "Thriller", "Crime") else ["solo", "coppia", "amici"])
     title = r.get("title") or r.get("name") or ""
     y = (r.get("release_date") or r.get("first_air_date") or "")[:4]
@@ -88,7 +91,7 @@ for page in (1, 2, 3):
         seen_c.add(r["id"])
         gids = r.get("genre_ids", [])
         g = next((G[x] for x in gids if x in G), ("Varie", ["relax"], "🎬", ["#614385", "#516395"]))
-        kids = bool(set(gids) & KIDS) and 27 not in gids and 53 not in gids
+        kids = bool(set(gids) & KIDS) and not set(gids) & ADULTI
         rel = r.get("release_date") or ""
         it = {"t": r.get("title", ""), "ty": "cinema", "s": "cinema", "dur": 0, "m": g[1],
               "w": ["famiglia", "coppia", "amici"] if kids else ["solo", "coppia", "amici"],

@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { allItems, loadCatalogs, loadCityShows, loadPalinsesto } from "../src/lib/data";
 import { lucky } from "../src/lib/lucky";
 import { candidates, pickNow, score, type Scored } from "../src/lib/scoring";
@@ -49,7 +49,9 @@ async function ours(prof: Partial<Stasera>, pal0: LegacyPalinsesto = fixturePali
   return { st, pal, extra, shows };
 }
 
-afterEach(() => vi.unstubAllGlobals());
+// Le proposte guardano l'ora del dispositivo: è quella del palinsesto di prova, come nell'app vecchia.
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(NOW); });
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe.each(Object.entries(PROFILES))("parità con l'app vecchia: %s", (name, prof) => {
   // Una sola app vecchia per profilo: Math.random legge `r`, che ogni caso di lucky imposta.

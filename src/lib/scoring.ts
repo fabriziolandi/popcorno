@@ -1,7 +1,7 @@
 // ---------- MOTORE DI SCELTA (righe 373–415 dell'app vecchia) ----------
 import { AREA, areaOf, areaOk, areeScelte } from "./aree";
-import { filmShows, type CityShows, type Palinsesto, allItems } from "./data";
-import { CHIW, GEN, genHit, genOk, isEssai, MOODW, wantEssai } from "./genres";
+import { type CityShows, type Palinsesto, allItems, GIA_INIZIATO, guidaDiStasera, minutiDa, nextTimes, nowHM } from "./data";
+import { animazioneAdulti, cartoniOk, CHIW, GEN, genHit, genOk, isEssai, MOODW, wantEssai } from "./genres";
 import { allSrc, available, isFree } from "./sources";
 import { inWatch, serieOf } from "./state";
 import type { Item, SerieRef, Stasera } from "./types";
@@ -10,6 +10,12 @@ import type { Item, SerieRef, Stasera } from "./types";
 export type Scored = { it: Item; sc: number; why: string[] };
 
 export const epTxt = (x: SerieRef): string => `S${x.s} E${x.e}`;
+
+// Voto pesato sul numero di voti (come "Mi sento fortunato"): un ★10 da un solo voto vale quasi 6,5.
+// Senza numero di voti (titoli della guida TV) si usa il voto com'è.
+export const VOTI_PESO = 150, VOTI_MIN = 20;
+export const votoPesato = (it: Item): number =>
+  !it.v ? 0 : it.vc === undefined ? it.v : (it.v * it.vc + 6.5 * VOTI_PESO) / (it.vc + VOTI_PESO);
 
 export function score(it: Item, st: Stasera): { sc: number; why: string[] } {
   let sc=0; const why: string[]=[];
@@ -24,7 +30,8 @@ export function score(it: Item, st: Stasera): { sc: number; why: string[] } {
   const gl=st.likes[it.g]||0; if(gl){sc+=gl*1.5; if(gl>0) why.push("ti sono piaciuti altri titoli <b>"+it.g.toLowerCase()+"</b>")}
   if(st.disliked.includes(it.t)) sc-=20;
   if(st.seen.includes(it.t)) sc-=4;
-  if(it.v){ sc+=(it.v-6.5)*0.8; if(it.v>=7.8) why.push("ha un voto alto, <b>"+it.v+"</b>"); }
+  const ve=votoPesato(it);
+  if(ve){ sc+=(ve-6.5)*0.8; if(it.v!>=7.8 && ve>=7.3) why.push("ha un voto alto, <b>"+it.v+"</b>"); }
   if(inWatch(st,it)){ sc+=4; why.unshift("è nella tua lista <b>Da vedere</b>"); }
   const sr=serieOf(st,it); if(sr){ sc+=3; why.unshift("la stai seguendo: tocca a <b>"+epTxt(sr)+"</b>"); }
   if(it.pop) sc+=Math.min(3,Math.log10(it.pop+1));
@@ -39,12 +46,16 @@ export function score(it: Item, st: Stasera): { sc: number; why: string[] } {
 
 // `extra`: i titoli dei cataloghi completi (loadCatalogs), che l'app vecchia aggiungeva a C.
 export function candidates(
-  pal: Palinsesto, st: Stasera, opts: { noTime?: boolean; shows?: CityShows | null; extra?: Item[] } = {},
+  pal: Palinsesto, st: Stasera, opts: { noTime?: boolean; shows?: CityShows | null; extra?: Item[]; now?: Date } = {},
 ): Scored[] {
   const tmax=opts.noTime?9999:+st.tempo;
   const shows=opts.shows||null, CIN=pal.cinema;
-  const pool = st.tipo==="cinema" ? (shows && shows.sale.length ? CIN.filter(it=>filmShows(it,shows).length) : CIN) : allItems(pal, opts.extra);
+  const now=opts.now||new Date(), live=guidaDiStasera(pal.data,now);
+  // al cinema: solo i film con almeno uno spettacolo che deve ancora iniziare
+  const pool = st.tipo==="cinema" ? (shows && shows.sale.length ? CIN.filter(it=>nextTimes(it,shows,nowHM(now)).length) : CIN) : allItems(pal, opts.extra);
   return pool.filter(it=>{
+    // programmi della guida: niente quelli già iniziati da un po' o finiti, né quelli di una guida vecchia
+    if(it.time && it.ty!=="cinema" && (!live || minutiDa(it.time,now)>GIA_INIZIATO)) return false;
     if(!available(it,st)) return false;
     if(st.free && st.tipo!=="cinema" && !isFree(it)) return false;
     if(st.tipo!=="tutto" && it.ty!==st.tipo) return false;
@@ -53,9 +64,14 @@ export function candidates(
     if(it.ty!=="serie" && it.dur && it.dur>tmax) return false;
     // come l'app vecchia: v o pop assenti rendono il confronto falso (undefined<6 === false)
     if(it.cat && ((it.v as number)<6 || (it.pop as number)<4) && st.tipo!=="cinema" && !(wantEssai(st) && isEssai(it))) return false;
+    // voti di pochissime persone non bastano (tranne le novità, che i voti non li hanno ancora)
+    if(it.vc!==undefined && it.vc<VOTI_MIN && !it.time && !it.nuovo && st.tipo!=="cinema") return false;
     if(it.ty!=="sport" && !genOk(it,st)) return false;
     if(it.ty==="sport" && st.gen.length && !st.umore.includes("sport") && st.tipo!=="sport") return false;
     if(it.w.length===1 && it.w[0]==="famiglia" && st.chi!=="famiglia") return false;
+    // cartoni per bambini solo in famiglia, a chi li cerca o al cinema (lì i film sono pochi); niente animazione per adulti in famiglia
+    if(it.kids && st.chi!=="famiglia" && st.tipo!=="cinema" && !cartoniOk(st)) return false;
+    if(st.chi==="famiglia" && animazioneAdulti(it)) return false;
     if(!areaOk(it,st)) return false;
     // i titoli già visti non si propongono più, tranne le serie che si stanno seguendo
     if(st.seen.includes(it.t) && !serieOf(st,it)) return false;

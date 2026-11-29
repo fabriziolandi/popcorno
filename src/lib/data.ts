@@ -1,5 +1,5 @@
 // ---------- DATI: palinsesto, cataloghi, trame, orari dei cinema (righe 592–663 dell'app vecchia, senza DOM) ----------
-import { GT, KIDG } from "./genres";
+import { GT, perBambini } from "./genres";
 import { OD, SRC } from "./sources";
 import type { Item, Stasera } from "./types";
 
@@ -22,6 +22,20 @@ export type CatalogRow = [number, number, string, number, number, number[], numb
 const pad = (n: number) => String(n).padStart(2, "0");
 export const nowHM = (d: Date = new Date()): string => pad(d.getHours()) + ":" + pad(d.getMinutes());
 export const isoDay = (d: Date = new Date()): string => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+
+// Minuti dall'inizio della giornata TV: le ore prima delle 5 contano come dopo mezzanotte (01:00 = 25:00).
+export const minSerata = (hm: string): number => { const [h, m] = hm.split(/[:.]/).map(Number); return (h < 5 ? h + 24 : h) * 60 + m; };
+// Da quanti minuti è iniziato un programma delle `hm` (negativo se deve ancora iniziare).
+export const minutiDa = (hm: string, d: Date = new Date()): number => minSerata(nowHM(d)) - minSerata(hm);
+// La guida è quella di stasera: dello stesso giorno o, prima delle 5, di quello prima.
+export function guidaDiStasera(palDate: string, d: Date = new Date()): boolean {
+  if (palDate === isoDay(d)) return true;
+  if (d.getHours() >= 5) return false;
+  const ieri = new Date(d); ieri.setDate(ieri.getDate() - 1);
+  return palDate === isoDay(ieri);
+}
+// Un programma della guida si propone ancora se è iniziato da non più di questi minuti.
+export const GIA_INIZIATO = 15;
 
 // Come DV() dell'app vecchia.
 export const dataVersion = (pal: Palinsesto | null): string => "v=" + encodeURIComponent((pal && pal.aggiornato) || "0");
@@ -68,7 +82,7 @@ export function fromRow(key: string, r: CatalogRow): Item | null {
   const ex=byTmdb.get(tm);
   if(ex){ if(ex.s!==key && !(ex.also||[]).includes(key)) (ex.also=ex.also||[]).push(key); if(!ex.p&&p) ex.p=p; if(!ex.pop) ex.pop=pop; if(ex.vc===undefined) ex.vc=vc||0; if(!ex.l) ex.l=l||""; return null; }
   const g=GT[gs.find(x=>GT[x])!]||["Varie",["relax"],"🎬",["#614385","#516395"]];
-  const kids=gs.some(x=>KIDG.has(x)) && !gs.includes(27) && !gs.includes(53);
+  const kids=perBambini(gs);
   const it: Item={t,ty:tp?"serie":"film",s:key,dur:0,m:g[1],w:kids?["famiglia","coppia","amici"]:(["Horror","Thriller","Crime"].includes(g[0])?["solo","coppia"]:["solo","coppia","amici"]),g:g[0],e:g[2],c:g[3],d:"",v,vc:vc||0,l:l||"",gs,y,p,pop,tmdb:tm,cat:1};
   if(kids) it.kids=1;
   byTmdb.set(tm,it); return it;
@@ -135,7 +149,9 @@ export function filmShows(it: Item, shows: CityShows | null): FilmShow[] {
 }
 
 export function nextTimes(it: Item, shows: CityShows | null, now: string = nowHM()): string[] {
-  return [...new Set(filmShows(it,shows).flatMap(s=>s.o))].filter(o=>o>=now).sort();
+  const n=minSerata(now);
+  // dopo mezzanotte gli spettacoli della sera prima sono passati (minSerata conta 00:30 come 24:30)
+  return [...new Set(filmShows(it,shows).flatMap(s=>s.o))].filter(o=>minSerata(o)>=n).sort((a,b)=>minSerata(a)-minSerata(b));
 }
 
 // Come findRef dell'app vecchia: prima per tmdb (byTmdb: palinsesto e sale, a parità vince l'ultimo;

@@ -97,7 +97,52 @@ export function loadLegacy(pal: LegacyPalinsesto = EMPTY_PALINSESTO, stasera?: o
   const KIDS_LINE = 'if(it.w.length===1 && it.w[0]==="famiglia" && !kidsOk) continue;';
   const k = lines.findIndex((l) => l.trim() === KIDS_LINE);
   if (k < 0) throw new Error("harness: riga di lucky non trovata in index.legacy.html");
-  lines[k] += ' if(it.kids && !kidsOk && st.chi!=="famiglia") continue; if(st.tipo!=="tutto" && st.tipo!=="cinema" && it.ty!==st.tipo) continue; if(it.ty!=="sport" && !genOk(it)) continue;';
+  lines[k] = 'if(it.w.length===1 && it.w[0]==="famiglia" && !kidsOk && !fam) continue; if(st.free && !isFree(it)) continue; if(it.ty!=="serie" && it.dur && it.dur>+st.tempo) continue; if(fam && (animazioneAdulti(it) || !perFamiglia(it))) continue;'
+    + ' if(it.kids && !kidsOk && !fam) continue; if(tipoL!=="tutto" && it.ty!==tipoL) continue; if(it.ty!=="sport" && !genOk(it)) continue;';
+  // Novità (src/lib/scoring.ts, src/lib/lucky.ts, src/lib/data.ts, src/lib/genres.ts): voto pesato sul
+  // numero di voti, niente voti di pochissime persone, cartoni per bambini solo in famiglia e niente
+  // animazione per adulti in famiglia, programmi già iniziati o di una guida vecchia esclusi (anche dopo
+  // mezzanotte), al cinema solo i film con spettacoli ancora da iniziare, 🍀 che rispetta "Solo gratis",
+  // durata e "Con chi?". Si applicano anche qui riga per riga.
+  const once = (from: string, to: string, start = 0) => {
+    const i = lines.findIndex((l, n) => n >= start && l.trim() === from);
+    if (i < 0) throw new Error("harness: riga non trovata in index.legacy.html: " + from);
+    lines[i] = to;
+    return i;
+  };
+  const sc = once("function score(it){", [
+    'const minSerata=hm=>{const [h,m]=hm.split(/[:.]/).map(Number);return (h<5?h+24:h)*60+m;};',
+    'const minutiDa=hm=>minSerata(nowHM())-minSerata(hm);',
+    'function guidaDiStasera(){ const d=new Date(), iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); if(PAL.data===iso(d)) return true; if(d.getHours()>=5) return false; const y=new Date(d.getTime()); y.setDate(y.getDate()-1); return PAL.data===iso(y); }',
+    'const votoPesato=it=>!it.v?0:it.vc===undefined?it.v:(it.v*it.vc+6.5*150)/(it.vc+150);',
+    'const cartoniOk=()=>st.gen.includes("animazione")||["Animazione","Famiglia","Cartoni","Per bambini"].some(g=>(st.likes[g]||0)>0);',
+    'const animazioneAdulti=it=>((it.gs||[]).includes(16)||/animazione|cartoni/i.test(it.g)) && !it.kids;',
+    'const perFamiglia=it=>!!it.kids||(!(it.gs||[]).some(x=>[27,53,80,18,10752,10768,9648].includes(x)) && !/horror|thriller|crime|giallo|guerra|dramm|mistero|polizi/i.test(it.g));',
+    "function score(it){",
+  ].join("\n"));
+  once('if(it.v){ sc+=(it.v-6.5)*0.8; if(it.v>=7.8) why.push("ha un voto alto, <b>"+it.v+"</b>"); }',
+    'const ve=votoPesato(it); if(ve){ sc+=(ve-6.5)*0.8; if(it.v>=7.8 && ve>=7.3) why.push("ha un voto alto, <b>"+it.v+"</b>"); }', sc);
+  const cd = once("const pool = st.tipo===\"cinema\" ? (SHOWS && SHOWS.sale.length ? CIN.filter(it=>filmShows(it).length) : CIN) : C;",
+    'const live=guidaDiStasera(); const pool = st.tipo==="cinema" ? (SHOWS && SHOWS.sale.length ? CIN.filter(it=>nextTimes(it).length) : CIN) : C;', sc);
+  once("return pool.filter(it=>{", 'return pool.filter(it=>{ if(it.time && it.ty!=="cinema" && (!live || minutiDa(it.time)>15)) return false;', cd);
+  once('if(it.cat && (it.v<6 || it.pop<4) && st.tipo!=="cinema" && !(wantEssai() && isEssai(it))) return false;',
+    'if(it.cat && (it.v<6 || it.pop<4) && st.tipo!=="cinema" && !(wantEssai() && isEssai(it))) return false; if(it.vc!==undefined && it.vc<20 && !it.time && !it.nuovo && st.tipo!=="cinema") return false;', cd);
+  once('if(it.w.length===1 && it.w[0]==="famiglia" && st.chi!=="famiglia") return false;',
+    'if(it.w.length===1 && it.w[0]==="famiglia" && st.chi!=="famiglia") return false; if(it.kids && st.chi!=="famiglia" && st.tipo!=="cinema" && !cartoniOk()) return false; if(st.chi==="famiglia" && animazioneAdulti(it)) return false;', cd);
+  once("function nextTimes(it){ const now=nowHM(); return [...new Set(filmShows(it).flatMap(s=>s.o))].filter(o=>o>=now).sort(); }",
+    "function nextTimes(it){ const n=minSerata(nowHM()); return [...new Set(filmShows(it).flatMap(s=>s.o))].filter(o=>minSerata(o)>=n).sort((a,b)=>minSerata(a)-minSerata(b)); }");
+  once("const KIDG=new Set([16,10751,10762]);", "const KIDG=new Set([10751,10762]);");
+  once("const kids=gs.some(x=>KIDG.has(x)) && !gs.includes(27) && !gs.includes(53);",
+    "const kids=gs.some(x=>KIDG.has(x)) && !gs.some(x=>[27,53,80,10768].includes(x));");
+  const lk = once("const now=nowHM(), live=PAL.data===iso;", "const live=guidaDiStasera();");
+  once('const kidsOk=(st.likes["Animazione"]||0)>0||(st.likes["Famiglia"]||0)>0||(st.likes["Cartoni"]||0)>0;',
+    'const kidsOk=cartoniOk(), fam=st.chi==="famiglia", tipoL=st.tipo==="cinema"?"film":st.tipo;', lk);
+  once("if(it.time){ if(!live) continue; const [hh,mm]=it.time.split(\":\").map(Number); const late=hh<5; if(!late && it.time<now && (Date.now()-new Date(d.getFullYear(),d.getMonth(),d.getDate(),hh,mm))>15*60000) continue; }",
+    "if(it.time && (!live || minutiDa(it.time)>15)) continue;", lk);
+  once("const ve = it.v ? (it.vc!==undefined ? (it.v*it.vc+6.5*150)/(it.vc+150) : it.v) : 0;   // voto pesato sul numero di voti",
+    "const ve = votoPesato(it);", lk);
+  once('if(it.nuovo){ sc+=1; why.push("è una <b>novità</b>"); }',
+    'if(it.nuovo){ sc+=1; why.push("è una <b>novità</b>"); } if(fam && it.kids){ sc+=3; why.push("va bene da guardare <b>in famiglia</b>"); }', lk);
   // Novità: abbonamenti TIMvision, Crunchyroll e discovery+ (src/lib/sources.ts).
   const SUBS_FROM = 'paramount:{n:"Paramount+"}, mubi:{n:"MUBI"}';
   const j = lines.findIndex((l) => l.includes(SUBS_FROM));

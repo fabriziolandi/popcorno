@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AREE, areaOf } from "../src/lib/aree";
 import { allItems, loadCatalogs, loadCityShows, loadPalinsesto } from "../src/lib/data";
 import { lucky } from "../src/lib/lucky";
@@ -18,7 +18,9 @@ async function ours(prof: Partial<Stasera>) {
   const shows = st.citta ? await loadCityShows(st.citta) : null;
   return { st, pal, extra, shows };
 }
-afterEach(() => vi.unstubAllGlobals());
+// Le proposte guardano l'ora: si fissa quella del palinsesto di prova.
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(NOW); });
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 const TOCCATI = new Set(["film", "serie", "cinema"]);
 // Ciò che il filtro deve lasciare con le aree `aree`.

@@ -595,7 +595,7 @@ def cerca_tmdb(titolo, key):
         return {"t": d.get("title") or titolo, "d": trama, "p": d.get("poster_path") or "",
                 "g": GENERI.get(gid[0], "") if gid else "", "dur": d.get("runtime") or 0,
                 "v": round(d.get("vote_average") or 0, 1), "vc": d.get("vote_count") or 0, "y": rel[:4],
-                "uscita": rel, "nuovo": False, "kids": bool(set(gid) & {16, 10751}) and 27 not in gid,
+                "uscita": rel, "nuovo": False, "kids": bool(set(gid) & {10751, 10762}) and not set(gid) & {27, 53, 80, 10768},
                 "tmdb": f"movie/{r['id']}"}
     except Exception:
         return None

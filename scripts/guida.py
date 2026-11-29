@@ -62,7 +62,8 @@ G = {28: ("Azione", ["tensione"], "💥", ["#cb2d3e", "#ef473a"]), 12: ("Avventu
      10759: ("Azione", ["tensione"], "💥", ["#cb2d3e", "#ef473a"]), 10762: ("Per bambini", ["risate", "relax"], "🧸", ["#56ccf2", "#2f80ed"]),
      10765: ("Fantascienza", ["tensione", "emozione"], "🚀", ["#0f2027", "#2c5364"]), 10764: ("Reality", ["relax", "risate"], "🏠", ["#ff512f", "#dd2476"]),
      10766: ("Soap", ["emozione", "relax"], "💌", ["#ee9ca7", "#ffdde1"]), 10768: ("Politica", ["tensione"], "🏛️", ["#283048", "#859398"])}
-KIDG = {16, 10751, 10762}
+KIDG = {10751, 10762}   # come src/lib/genres.ts: l'animazione da sola non è per bambini
+ADULTI = {27, 53, 80, 10768}
 
 
 def fetch(url):
@@ -170,7 +171,7 @@ def make(src, t, title, genre, extra, dur):
         r = tmdb(kind, title)
         gids = (r or {}).get("genre_ids", [])
         g = next((G[x] for x in gids if x in G), ("Drammatico" if ty == "film" else "Serie", ["emozione"], "🎬" if ty == "film" else "📺", ["#614385", "#516395"]))
-        kids = genre in KIDS or (bool(set(gids) & KIDG) and 27 not in gids)
+        kids = genre in KIDS or (bool(set(gids) & KIDG) and not set(gids) & ADULTI)
         it.update({"m": g[1], "g": "Cartoni" if genre in KIDS and not gids else g[0], "e": g[2], "c": g[3]})
         if kids:
             it["kids"] = 1; it["w"] = ["famiglia"] if genre in KIDS else ["famiglia", "coppia", "amici"]

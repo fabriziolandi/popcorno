@@ -26,7 +26,11 @@ export const CITTA = ["Roma","Milano","Napoli","Torino","Palermo","Genova","Bolo
 
 // Generi TMDB → [genere, umori, emoji, colori] (titoli del catalogo completo).
 export const GT: Record<number, [string, string[], string, [string, string]]> = {28:["Azione",["tensione"],"💥",["#cb2d3e","#ef473a"]],12:["Avventura",["emozione","tensione"],"🗺️",["#f7971e","#c94b4b"]],16:["Animazione",["risate","emozione"],"🎨",["#56ccf2","#2f80ed"]],35:["Commedia",["risate","relax"],"😂",["#f7971e","#ffd200"]],80:["Crime",["tensione"],"🕵️",["#232526","#414345"]],99:["Documentario",["relax"],"🌍",["#56ab2f","#a8e063"]],18:["Drammatico",["emozione"],"🎭",["#41295a","#2f0743"]],10751:["Famiglia",["risate","relax"],"👨‍👩‍👧",["#74ebd5","#9face6"]],14:["Fantasy",["emozione","tensione"],"🐉",["#3a1c71","#d76d77"]],36:["Storico",["emozione"],"📜",["#3e5151","#decba4"]],27:["Horror",["tensione"],"👻",["#1a0000","#7a0000"]],10402:["Musicale",["emozione","relax"],"🎵",["#c31432","#240b36"]],9648:["Mistero",["tensione"],"🔎",["#141e30","#243b55"]],10749:["Romantico",["emozione","relax"],"💕",["#a8577e","#f1a7a1"]],878:["Fantascienza",["tensione","emozione"],"🚀",["#0f2027","#2c5364"]],53:["Thriller",["tensione"],"😬",["#232526","#5b5e49"]],10752:["Guerra",["tensione","emozione"],"🎖️",["#3a3a1c","#6b6b3a"]],37:["Western",["tensione"],"🤠",["#8e5b2e","#d9a35b"]],10759:["Azione",["tensione"],"💥",["#cb2d3e","#ef473a"]],10762:["Per bambini",["risate","relax"],"🧸",["#56ccf2","#2f80ed"]],10765:["Fantascienza",["tensione","emozione"],"🚀",["#0f2027","#2c5364"]],10764:["Reality",["relax","risate"],"🏠",["#ff512f","#dd2476"]],10766:["Soap",["emozione","relax"],"💌",["#ee9ca7","#ffdde1"]],10768:["Politica",["tensione"],"🏛️",["#283048","#859398"]],10763:["Attualità",["relax"],"📰",["#283048","#859398"]],10767:["Talk show",["relax"],"🎙️",["#283048","#859398"]]};
-export const KIDG = new Set([16, 10751, 10762]);
+// Per bambini: generi TMDB "Famiglia" (10751) o "Kids" (10762), senza horror, thriller, crime o politica.
+// L'animazione da sola non basta: South Park, I Griffin, Rick and Morty e gli anime d'azione sono per adulti.
+export const KIDG = new Set([10751, 10762]);
+export const ADULTG = new Set([27, 53, 80, 10768]);
+export const perBambini = (gs: number[]): boolean => gs.some((x) => KIDG.has(x)) && !gs.some((x) => ADULTG.has(x));
 
 export function isEssai(it: Item): boolean {
   if(it.ty!=="film"&&it.ty!=="cinema") return false;
@@ -43,4 +47,9 @@ export const genHit = (k: string, it: Item): boolean => (k === "essai" ? isEssai
 export const isAnimazione = (it: Item): boolean => (it.gs || []).includes(16) || /animazione|cartoni/i.test(it.g);
 export const genOk = (it: Item, st: Stasera): boolean =>
   !st.gen.length || ((st.gen.includes("animazione") || !isAnimazione(it)) && st.gen.some((k) => genHit(k, it)));
+// Cartoni anche fuori dalla famiglia: solo a chi ha scelto "Animazione" o ha messo 👍 a titoli così.
+export const cartoniOk = (st: Stasera): boolean =>
+  st.gen.includes("animazione") || (st.likes["Animazione"] || 0) > 0 || (st.likes["Famiglia"] || 0) > 0 || (st.likes["Cartoni"] || 0) > 0 || (st.likes["Per bambini"] || 0) > 0;
+// Animazione che non è per bambini (South Park, anime d'azione): non si propone alle famiglie.
+export const animazioneAdulti = (it: Item): boolean => isAnimazione(it) && !it.kids;
 export const wantEssai = (st: Stasera): boolean => st.gen.includes("essai");

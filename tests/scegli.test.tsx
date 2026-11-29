@@ -5,9 +5,9 @@ import { AppStateProvider } from "../src/app-state";
 import { Shell } from "../src/components/Shell";
 import { allItems, loadCatalogs, loadCityShows, loadPalinsesto } from "../src/lib/data";
 import { lucky } from "../src/lib/lucky";
-import { pickNow } from "../src/lib/scoring";
+import { candidates, pickNow, varia } from "../src/lib/scoring";
 import { mySrc, OD as OD_ITEMS, SRC } from "../src/lib/sources";
-import { DEFAULT_STATE } from "../src/lib/state";
+import { DEFAULT_STATE, feedback } from "../src/lib/state";
 import type { Item, Stasera } from "../src/lib/types";
 import { linkProposta, propostaDa, serataRoma } from "../src/lib/condividi";
 import { track as trackUsage } from "../src/lib/analytics";
@@ -133,7 +133,10 @@ describe("Accendi e scegli per me", () => {
   });
 
   it("👎 dopo 450 ms riparte da capo con candidates() aggiornato", async () => {
-    const { list } = await expected({});
+    const { list, st, pal, extra, shows } = await expected({});
+    // dopo 👎 si ricalcola: il titolo rifiutato va in fondo e il suo genere perde punti
+    const dopo = varia(candidates(pal, feedback(st, list[1].it, -1), { shows, extra }), st, () => 0.5);
+    expect(dopo[0].it.t).not.toBe(list[1].it.t);
     await mount();
     vi.useRealTimers();
     vi.useFakeTimers({ toFake: ["Date", "setTimeout"] });
@@ -147,7 +150,7 @@ describe("Accendi e scegli per me", () => {
     await act(async () => { vi.advanceTimersByTime(449); });
     expect(text("#res .title")).toBe(second.t);
     await act(async () => { vi.advanceTimersByTime(1); });
-    expect(text("#res .title")).toBe(list[0].it.t);
+    expect(text("#res .title")).toBe(dopo[0].it.t);
     expect($("#res .tv")!.className).toBe("tv zap");
   });
 
