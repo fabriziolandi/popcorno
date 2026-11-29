@@ -8,6 +8,7 @@ import { bgStyle } from "../../lib/images";
 import { epTxt } from "../../lib/scoring";
 import { isFree, mySrc, SRC } from "../../lib/sources";
 import { inWatch, serieOf } from "../../lib/state";
+import type { Canale } from "../../lib/condividi";
 import type { Item, Stasera } from "../../lib/types";
 import { Why } from "../Why";
 import { Banner } from "./Ask";
@@ -19,7 +20,7 @@ export type ResultActions = {
   again(it: Item): void;
   watch(it: Item): void;
   serie(it: Item): void;
-  share(it: Item): void;
+  share(it: Item, canale: Canale): void;
   seen(it: Item): void;
   trailer(it: Item): void;
   showtimes(it: Item): void;
@@ -149,7 +150,11 @@ export function Result({ res, pal, act }: { res: Res; pal: Palinsesto | null; ac
             onClick={() => { act.trailer(it); trackUsage("trailer", { titolo: it.t, tipo: it.ty }); }}
             href={"https://www.youtube.com/results?search_query=" + encodeURIComponent(it.t + (it.y ? " " + it.y : "") + " trailer italiano")}>▶ Trailer</a>
         )}
-        <button className="act" id="a-share" onClick={() => act.share(it)}>💬 Condividi</button>
+        <button className="act" id="a-share" onClick={() => act.share(it, "whatsapp")}>💬 WhatsApp</button>
+        {/* Condivisione del telefono dove c'è, altrimenti copia del link. */}
+        {typeof navigator !== "undefined" && typeof navigator.share === "function"
+          ? <button className="act" id="a-share-more" onClick={() => act.share(it, "nativa")}>↗ Altre app</button>
+          : <button className="act" id="a-share-more" onClick={() => act.share(it, "copia")}>🔗 Copia link</button>}
       </div>
       <div className="remote">
         <button className={fb === "y" ? "rbtn yes sel" : "rbtn yes"} id="yes" aria-label="Mi piace" onClick={() => act.feedback(it, 1)}>👍</button>

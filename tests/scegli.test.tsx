@@ -8,7 +8,11 @@ import { lucky } from "../src/lib/lucky";
 import { pickNow } from "../src/lib/scoring";
 import { mySrc, OD as OD_ITEMS, SRC } from "../src/lib/sources";
 import { DEFAULT_STATE } from "../src/lib/state";
-import type { Stasera } from "../src/lib/types";
+import type { Item, Stasera } from "../src/lib/types";
+import { giornoRoma, linkProposta, propostaDa } from "../src/lib/condividi";
+import { track as trackUsage } from "../src/lib/analytics";
+// Gli eventi PostHog si leggono da qui (track è finto, il resto è vero).
+vi.mock("../src/lib/analytics", async (orig) => ({ ...(await orig<typeof import("../src/lib/analytics")>()), track: vi.fn() }));
 import { defaultFiles, fixtureFetch, fixturePalinsesto, legacyLucky, loadLegacy, settle } from "./legacy/harness";
 
 const NOW = new Date(2026, 10, 7, 21, 0); // data del palinsesto di prova, alle 21:00
@@ -221,34 +225,66 @@ describe("Mi sento fortunato", () => {
 });
 
 describe("Condividi", () => {
-  it("usa navigator.share con lo stesso testo di oggi", async () => {
+  // Il link porta alla pagina d'arrivo /proposta/ con la proposta dentro (src/lib/condividi.ts).
+  const link = (it: Item, st: Stasera, pal: { data: string }, via: string) =>
+    linkProposta(propostaDa(it, st, it.time ? pal.data : giornoRoma(new Date())), via, location.origin);
+  const dove = (it: Item, st: Stasera) => {
+    const n = SRC[mySrc(it, st)[0]].n;
+    return it.time ? `alle ${it.time} su ${n}` : `su ${n}`;
+  };
+
+  it("«WhatsApp» apre wa.me con il testo e il link alla proposta", async () => {
+    const open = vi.fn();
+    vi.stubGlobal("open", open);
+    const { list, st, pal } = await expected({});
+    await mount();
+    await click("#go");
+    await click("#a-share");
+    const it = list[0].it;
+    const url = link(it, st, pal, "whatsapp");
+    expect(url).toContain("/proposta/?t=");
+    expect(open).toHaveBeenCalledWith("https://wa.me/?text=" + encodeURIComponent(`Stasera guardiamo «${it.t}» ${dove(it, st)}? 🍿\n` + url), "_blank");
+    expect(trackUsage).toHaveBeenCalledWith("condividi", { titolo: it.t, tipo: it.ty, canale: "whatsapp" });
+  });
+
+  it("con navigator.share il secondo pulsante usa la condivisione del telefono", async () => {
     const share = vi.fn(async () => {});
     vi.stubGlobal("open", vi.fn());
-    const { list, st } = await expected({});
-    await mount();
+    const { list, st, pal } = await expected({});
     Object.defineProperty(navigator, "share", { value: share, configurable: true });
     try {
+      await mount();
       await click("#go");
-      await click("#a-share");
-      const it = list[0].it, n = SRC[mySrc(it, st)[0]].n;
-      const dove = it.time ? `stasera alle ${it.time} su ${n}` : `su ${n}`;
-      expect(share).toHaveBeenCalledWith({ title: "Popcorno", text: `Stasera guardiamo «${it.t}» ${dove}? 🍿`, url: location.origin + location.pathname });
+      expect(text("#a-share-more")).toBe("↗ Altre app");
+      await click("#a-share-more");
+      const it = list[0].it;
+      expect(share).toHaveBeenCalledWith({ title: "Popcorno", text: `Stasera guardiamo «${it.t}» ${dove(it, st)}? 🍿`, url: link(it, st, pal, "nativa") });
       expect(window.open).not.toHaveBeenCalled();
+      expect(trackUsage).toHaveBeenCalledWith("condividi", { titolo: it.t, tipo: it.ty, canale: "nativa" });
     } finally {
       delete (navigator as any).share;
     }
   });
 
-  it("senza navigator.share apre wa.me", async () => {
-    const open = vi.fn();
-    vi.stubGlobal("open", open);
-    await mount({ tipo: "cinema", citta: "Milano" });
-    await click("#go");
-    await click("#a-share");
-    const t = text("#res .title");
-    expect(open).toHaveBeenCalledWith(
-      "https://wa.me/?text=" + encodeURIComponent(`Stasera guardiamo «${t}» al cinema a Milano? 🍿\n` + location.origin + location.pathname), "_blank",
-    );
+  it("senza navigator.share il secondo pulsante copia il link", async () => {
+    const writeText = vi.fn(async (_s: string) => {});
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    try {
+      await mount({ tipo: "cinema", citta: "Milano" });
+      await click("#go");
+      expect(text("#a-share-more")).toBe("🔗 Copia link");
+      await click("#a-share-more");
+      const t = text("#res .title");
+      const url = writeText.mock.calls[0][0].split("\n")[1];
+      expect(writeText).toHaveBeenCalledWith(`Stasera guardiamo «${t}» al cinema a Milano? 🍿\n` + url);
+      expect(url).not.toContain("Milano");
+      expect(new URL(url).searchParams.get("via")).toBe("copia");
+      expect(new URL(url).searchParams.get("il")).toBe(giornoRoma(new Date()));
+      await waitFor(() => expect(text("#toast")).toBe("Link copiato: incollalo dove vuoi"));
+      expect(trackUsage).toHaveBeenCalledWith("condividi", { titolo: t, tipo: "cinema", canale: "copia" });
+    } finally {
+      delete (navigator as any).clipboard;
+    }
   });
 });
 
@@ -364,6 +400,8 @@ const classes = (root: Element) => [...root.querySelectorAll("*")].flatMap((e) =
 const snap = (root0: Element) => {
   const root = root0.cloneNode(true) as Element;
   root.querySelector("#a-seen")?.remove();
+  // Condividi è cambiato (WhatsApp + altre app o copia link, link alla proposta): lo provano i test "Condividi".
+  root.querySelectorAll("#a-share, #a-share-more").forEach((b) => b.remove());
   return { text: (root.textContent || "").replace(/\s+/g, ""), controls: controls(root), classes: classes(root) };
 };
 

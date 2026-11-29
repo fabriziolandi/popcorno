@@ -3,28 +3,33 @@
 import { useRef } from "react";
 import { track as trackUsage } from "../../lib/analytics";
 import { useApp, type Res } from "../../app-state";
-import { allItems, loadCityShows, nrm, type CityShows } from "../../lib/data";
+import { giornoRoma, linkProposta, propostaDa, testoProposta, type Canale } from "../../lib/condividi";
+import { allItems, loadCityShows, nrm, type CityShows, type Palinsesto } from "../../lib/data";
 import { lucky } from "../../lib/lucky";
 import { candidates, pickNow, varia } from "../../lib/scoring";
-import { mySrc, SRC } from "../../lib/sources";
 import { feedback, inWatch, serieOf, toggleSeen, toggleWatch } from "../../lib/state";
 import type { Item, Stasera } from "../../lib/types";
 import { Ask } from "./Ask";
 import { Result, type ResultActions } from "./Result";
 
-// Testo di "Condividi", come shareIt dell'app vecchia.
-export function shareText(it: Item, st: Stasera): string {
-  const dove = it.ty === "cinema" ? "al cinema" + (st.citta ? " a " + st.citta : "")
-    : (it.time ? "stasera alle " + it.time + " su " + SRC[mySrc(it, st)[0]].n : "su " + SRC[mySrc(it, st)[0]].n);
-  return `Stasera guardiamo «${it.t}» ${dove}? 🍿`;
-}
-
-export async function shareIt(it: Item, st: Stasera): Promise<void> {
-  const text = shareText(it, st);
-  const url = location.origin + location.pathname;
-  try { if (navigator.share) { await navigator.share({ title: "Popcorno", text, url }); return; } }
-  catch (e) { if (e && (e as Error).name === "AbortError") return; }
-  window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank");
+// Condividi (shareIt dell'app vecchia): testo "Stasera guardiamo …" e link alla pagina d'arrivo con la proposta.
+// I titoli in TV portano il giorno del palinsesto, così la pagina sa dire "era in onda" anche giorni dopo.
+export async function shareIt(it: Item, st: Stasera, canale: Canale, pal: Palinsesto | null, toast: (m: string) => void): Promise<void> {
+  const text = testoProposta(it, st);
+  const pr = propostaDa(it, st, it.time && pal?.data ? pal.data : giornoRoma(new Date()));
+  const wa = () => window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + linkProposta(pr, "whatsapp", location.origin)), "_blank");
+  if (canale === "nativa") {
+    try { if (navigator.share) { await navigator.share({ title: "Popcorno", text, url: linkProposta(pr, "nativa", location.origin) }); return; } }
+    catch (e) { if (e && (e as Error).name === "AbortError") return; }
+    wa();
+    return;
+  }
+  if (canale === "copia") {
+    try { await navigator.clipboard.writeText(text + "\n" + linkProposta(pr, "copia", location.origin)); toast("Link copiato: incollalo dove vuoi"); }
+    catch { toast("Non riesco a copiare il link: prova con WhatsApp"); }
+    return;
+  }
+  wa();
 }
 
 export function Scegli() {
@@ -127,7 +132,10 @@ export function Scegli() {
     },
     trailer: (it) => { cur.current.track("trailer", it); },
     showtimes: (it) => { cur.current.track("showtimes", it); },
-    share: (it) => { trackUsage("condividi", { titolo: it.t, tipo: it.ty }); void shareIt(it, cur.current.st); },
+    share: (it, canale) => {
+      trackUsage("condividi", { titolo: it.t, tipo: it.ty, canale });
+      void shareIt(it, cur.current.st, canale, cur.current.pal, cur.current.toast);
+    },
     mini: (t) => {
       trackUsage("altra_proposta_scelta", { titolo: t });
       // Tocco su un titolo della striscia: una scelta (R4). `shown` = la striscia più il titolo principale.
