@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 import { afterAll, describe, expect, it } from "vitest";
 
 // scripts/pagine.py sulla cartella del sito (nel workflow: public), con i nomi dei canali da src/lib/sources.ts
@@ -159,5 +160,192 @@ describe("pagine dello streaming", () => {
     const html = leggi("cosa-vedere-su-prime-video");
     expect(html).toContain("Oggi non abbiamo il catalogo di Prime Video");
     expect(existsSync(join(d3, "film-da-vedere-su-prime-video", "index.html"))).toBe(true);
+  });
+});
+
+// PostHog sulle pagine statiche: solo pagine viste (e uscite), dal nostro relay, con la stessa chiave dell'app.
+// Lo script si prova davvero, in una sandbox con window/document finti.
+describe("statistiche sulle pagine statiche", () => {
+  const analytics = readFileSync("src/lib/analytics.ts", "utf8");
+  const KEY = analytics.match(/POSTHOG_KEY = "([^"]+)"/)![1];
+  const RELAY = readFileSync("src/lib/posthog-proxy.ts", "utf8").match(/RELAY_PATH = "([^"]+)"/)![1];
+  const html = readFileSync(join(dir, "stasera-in-tv", "index.html"), "utf8");
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes("posthog"))!;
+
+  type Init = [string, Record<string, unknown>];
+  function esegui(memoria: Record<string, string>, search = "", hostname = "popcorno.it") {
+    const inseriti: { src?: string }[] = [];
+    const store = {
+      getItem: (k: string) => (k in memoria ? memoria[k] : null),
+      setItem: (k: string, v: string) => { memoria[k] = v; },
+      removeItem: (k: string) => { delete memoria[k]; },
+    };
+    const sb: Record<string, unknown> = {
+      localStorage: store,
+      location: { search, hostname },
+      URLSearchParams,
+      setTimeout: (f: () => void) => f(),
+      requestIdleCallback: (f: () => void) => f(),
+      addEventListener: (_: string, f: () => void) => f(),
+      document: {
+        readyState: "loading",
+        createElement: () => ({}),
+        getElementsByTagName: () => [{ parentNode: { insertBefore: (p: { src?: string }) => inseriti.push(p) } }],
+      },
+    };
+    sb.window = sb;
+    runInNewContext(script, sb);
+    const ph = sb.posthog as { _i?: Init[] } | undefined;
+    return { inseriti, init: ph?._i?.[0] };
+  }
+
+  it("ogni pagina generata ha lo script, senza CDN di terzi", () => {
+    for (const p of ["stasera-in-tv", "film-stasera-in-tv", "cinema", "cinema/milano", "film-al-cinema", "streaming", "cosa-vedere-su-netflix"]) {
+      const h = readFileSync(join(dir, p, "index.html"), "utf8");
+      expect(h, p).toContain(KEY);
+      expect(h, p).not.toMatch(/https:\/\/[\w.-]*posthog\.com\/static/);
+    }
+  });
+
+  it("carica PostHog dal relay con la chiave dell'app: solo pagine viste, niente registrazioni né sondaggi", () => {
+    const { inseriti, init } = esegui({});
+    expect(inseriti.map((s) => s.src)).toEqual([`${RELAY}/static/array.js`]);
+    expect(init![0]).toBe(KEY);
+    expect(init![1]).toMatchObject({
+      api_host: RELAY, ui_host: "https://eu.posthog.com", person_profiles: "always",
+      autocapture: false, capture_pageview: true, capture_pageleave: true,
+      disable_session_recording: true, disable_surveys: true,
+    });
+  });
+
+  it("con \"niente statistiche\" non carica nulla", () => {
+    const { inseriti, init } = esegui({ "popcorno-no-statistiche": "1" });
+    expect(inseriti).toEqual([]);
+    expect(init).toBeUndefined();
+  });
+
+  it("segna le visite interne come fa l'app", () => {
+    const props = (memoria: Record<string, string>, search = "", host = "popcorno.it") => {
+      const { init } = esegui(memoria, search, host);
+      const chiamate: unknown[] = [];
+      (init![1].loaded as (p: unknown) => void)({ setPersonProperties: (x: unknown) => chiamate.push(x) });
+      return chiamate;
+    };
+    expect(props({ "popcorno-interno": "1" })).toEqual([{ $internal_or_test_user: true }]);
+    expect(props({})).toEqual([]);
+    expect(props({}, "", "localhost")).toEqual([{ $internal_or_test_user: true }]);
+    const m: Record<string, string> = {};
+    expect(props(m, "?interno=1")).toEqual([{ $internal_or_test_user: true }]);
+    expect(m["popcorno-interno"]).toBe("1");
+    expect(props(m, "?interno=0")).toEqual([{ $internal_or_test_user: false }]);
+    expect(m["popcorno-interno"]).toBeUndefined();
+  });
+});
+
+// Una pagina per canale: /stasera-in-tv/<canale>/, con una guida di prova fissa.
+describe("pagine per canale", () => {
+  const d4 = mkdtempSync(join(tmpdir(), "pagine-canali-"));
+  afterAll(() => rmSync(d4, { recursive: true, force: true }));
+  const tv = [
+    { t: "Affari tuoi", ty: "show", s: "rai1", time: "20:35", dur: 55, g: "Intrattenimento", e: "🎤", d: "Intrattenimento in prima serata su Rai 1." },
+    { t: "Film Uno", ty: "film", s: "rai1", time: "21:30", dur: 120, g: "Commedia", e: "😂", v: 7.2, vc: 500, y: "2020",
+      p: "/uno.jpg", tmdb: "movie/123", d: "Trama del film uno." },
+    { t: "Serie Due", ty: "serie", s: "rai1", time: "23:40", dur: 50, g: "Drammatico", e: "🎭", v: 0, vc: 3, y: "2024",
+      tmdb: "tv/9", d: "Stagione 1 - Ep. 2. Trama della serie." },
+    { t: "Quiz Cinque", ty: "show", s: "c5", time: "21:20", dur: 100, g: "Quiz", e: "❓", d: "Quiz in prima serata su Canale 5." },
+    { t: "Film Notte", ty: "film", s: "tv8", time: "00:15", dur: 110, g: "Thriller", e: "😬", v: 6.3, vc: 347, y: "2019", d: "Trama notturna." },
+    { t: "GP Prova: Gara F1", ty: "sport", s: "tv8", also: ["now"], time: "21:30", dur: 110, g: "Motori", e: "🏎️", d: "In diretta su TV8 e Sky / NOW." },
+    { t: "Serie Sky", ty: "serie", s: "skyatlantic", also: ["skyserie"], time: "21:15", dur: 60, g: "Drammatico", e: "🎭", d: "Trama sky." },
+    { t: "Partita", ty: "sport", s: "now", time: "20:45", dur: 110, g: "Calcio", e: "⚽", d: "In diretta su Sky / NOW." },
+  ];
+  const w = (p: string, v: unknown) => execFileSync(py, ["-c",
+    `import json,os,sys;p=sys.argv[1];os.makedirs(os.path.dirname(p),exist_ok=True);json.dump(json.loads(sys.argv[2]),open(p,'w',encoding='utf-8'),ensure_ascii=False)`,
+    join(d4, p), JSON.stringify(v)]);
+  w("data/tv.json", tv);
+  w("data/meta.json", { data: "2026-11-29", etichetta: "domenica 29 novembre", aggiornato: "29 novembre, 18:20" });
+  execFileSync(py, ["-X", "utf8", "scripts/pagine.py", d4], { stdio: "ignore" });
+  const leggi = (p: string) => readFileSync(join(d4, p, "index.html"), "utf8");
+  const ld = (h: string) => JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1].replace(/<\\\//g, "</"));
+  type Nodo = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  const grafo = (p: string) => ld(leggi(p))["@graph"] as Nodo[];
+  const sm = () => readFileSync(join(d4, "sitemap.xml"), "utf8");
+  const CANALI = ["rai-1", "canale-5", "tv8", "sky-atlantic", "sky-serie"];
+
+  it("crea una pagina per ogni canale con programmi, nella sitemap", () => {
+    for (const s of CANALI) {
+      expect(existsSync(join(d4, "stasera-in-tv", s, "index.html")), s).toBe(true);
+      expect(sm()).toContain(`<loc>https://popcorno.it/stasera-in-tv/${s}/</loc>`);
+    }
+  });
+
+  it("titolo e descrizione per \"<canale> stasera\" e \"programmi <canale> oggi\"", () => {
+    const h = leggi("stasera-in-tv/rai-1");
+    expect(h).toContain("<title>Rai 1 stasera: programmi di oggi, domenica 29 novembre | Popcorno</title>");
+    expect(h).toMatch(/<meta name="description" content="[^"]*Rai 1[^"]*Film Uno/);
+    expect(h).toContain("<h1>Rai 1 stasera – domenica 29 novembre</h1>");
+    expect(h).toContain('<link rel="canonical" href="https://popcorno.it/stasera-in-tv/rai-1/">');
+    expect(h).not.toContain("noindex");
+  });
+
+  it("programmi con orari, prima serata in evidenza, trama e voto dei film", () => {
+    const h = leggi("stasera-in-tv/rai-1");
+    const prima = h.match(/<h2>In prima serata<\/h2><div class="it prima">([\s\S]*?)<h2>/)![1];
+    expect(prima).toContain("Film Uno");
+    expect(prima).not.toContain("Affari tuoi");
+    expect(h).toContain("Trama del film uno.");
+    expect(h).toContain("★ 7.2");
+    for (const o of ["20:35", "21:30", "23:40"]) expect(h).toContain(o);
+    expect(h).not.toContain("★ 0.0");
+    // dopo mezzanotte viene dopo la prima serata
+    const t8 = leggi("stasera-in-tv/tv8");
+    expect(t8.lastIndexOf("GP Prova")).toBeLessThan(t8.lastIndexOf("Film Notte"));
+  });
+
+  it("link agli altri canali e a Stasera in TV", () => {
+    const h = leggi("stasera-in-tv/rai-1");
+    expect(h).toContain('href="/stasera-in-tv/canale-5/"');
+    expect(h).toContain('href="/stasera-in-tv/tv8/"');
+    expect(h).toContain('href="/stasera-in-tv/"');
+    expect(h).not.toContain('href="/stasera-in-tv/rai-1/"');
+  });
+
+  it("un programma su due canali sta in entrambe le pagine", () => {
+    expect(leggi("stasera-in-tv/sky-serie")).toContain("Serie Sky");
+    expect(leggi("stasera-in-tv/sky-atlantic")).toContain("Serie Sky");
+  });
+
+  it("dati strutturati: BroadcastEvent con Movie e TVSeries, senza campi inventati", () => {
+    const ev = grafo("stasera-in-tv/rai-1").filter((x) => x["@type"] === "BroadcastEvent");
+    expect(ev).toHaveLength(3);
+    const film = ev.find((x) => x.name === "Film Uno")!;
+    expect(film.startDate).toBe("2026-11-29T21:30:00+01:00");
+    expect(film.publishedOn).toMatchObject({ "@type": "BroadcastService", name: "Rai 1" });
+    expect(film.workPerformed).toMatchObject({ "@type": "Movie", name: "Film Uno", description: "Trama del film uno.",
+      image: "https://image.tmdb.org/t/p/w342/uno.jpg", sameAs: "https://www.themoviedb.org/movie/123" });
+    expect(film.endDate).toBeUndefined();
+    expect(film.workPerformed.aggregateRating).toBeUndefined();
+    expect(ev.find((x) => x.name === "Serie Due")!.workPerformed["@type"]).toBe("TVSeries");
+    expect(ev.find((x) => x.name === "Affari tuoi")!.workPerformed).toBeUndefined();
+    const notte = grafo("stasera-in-tv/tv8").find((x) => x.name === "Film Notte")!;
+    expect(notte.startDate).toBe("2026-11-30T00:15:00+01:00");
+  });
+
+  it("canale senza programmi: pagina noindex fuori dalla sitemap; niente pagine per i servizi senza numero", () => {
+    const h = leggi("stasera-in-tv/rete-4");
+    expect(h).toContain('<meta name="robots" content="noindex, follow">');
+    expect(sm()).not.toContain("/stasera-in-tv/rete-4/");
+    expect(existsSync(join(d4, "stasera-in-tv", "sky-now"))).toBe(false);
+    expect(sm()).not.toContain("sky-now");
+  });
+
+  it("Stasera in TV collega tutte le pagine canale con programmi", () => {
+    const h = leggi("stasera-in-tv");
+    for (const s of CANALI) expect(h).toContain(`href="/stasera-in-tv/${s}/"`);
+    expect(h).not.toContain('href="/stasera-in-tv/rete-4/"');
+  });
+
+  it("ogni pagina canale ha titolo e descrizione propri", () => {
+    const desc = CANALI.map((s) => leggi(`stasera-in-tv/${s}`).match(/<meta name="description" content="([^"]*)"/)![1]);
+    expect(new Set(desc).size).toBe(desc.length);
   });
 });
