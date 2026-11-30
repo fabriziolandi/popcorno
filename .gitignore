@@ -46,3 +46,5 @@ node_modules/
 dist/
 .wrangler/
 
+# Cache delle durate dei cataloghi (scripts/durate.py), nel workflow in actions/cache
+data/durate.json

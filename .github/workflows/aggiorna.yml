@@ -64,12 +64,27 @@ jobs:
           json.dump(tv, open("/tmp/items.json", "w"), ensure_ascii=False)
           PY
 
+      # Durate dei titoli dei cataloghi: lette da TMDB una volta sola (scripts/durate.py), poi dalla cache.
+      # Salvate subito dopo il catalogo, anche se poi falliscono i test o la pubblicazione.
+      - name: Durate dei cataloghi (cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/durate.json
+          key: durate-${{ github.run_id }}
+          restore-keys: durate-
+
       - name: TMDB (piu' visti, novita', cinema, voti) e catalogo completo
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
         run: |
           python3 scripts/tmdb.py /tmp/items.json > /tmp/tmdb.json || echo "{}" > /tmp/tmdb.json
           python3 scripts/catalogo.py public/data/catalogo
+
+      - name: Durate dei cataloghi (salva la cache)
+        uses: actions/cache/save@v4
+        with:
+          path: data/durate.json
+          key: durate-${{ github.run_id }}-${{ github.run_attempt }}
 
       # Orari dei cinema: letti una volta al giorno e tenuti in cache per le altre esecuzioni
       - name: Orari dei cinema (cache del giorno)

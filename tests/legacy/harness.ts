@@ -132,6 +132,13 @@ export function loadLegacy(pal: LegacyPalinsesto = EMPTY_PALINSESTO, stasera?: o
   once("function nextTimes(it){ const now=nowHM(); return [...new Set(filmShows(it).flatMap(s=>s.o))].filter(o=>o>=now).sort(); }",
     "function nextTimes(it){ const n=minSerata(nowHM()); return [...new Set(filmShows(it).flatMap(s=>s.o))].filter(o=>minSerata(o)>=n).sort((a,b)=>minSerata(a)-minSerata(b)); }");
   once("const KIDG=new Set([16,10751,10762]);", "const KIDG=new Set([10751,10762]);");
+  // Durata dalla riga del catalogo (undicesimo campo), come src/lib/data.ts.
+  once('const [id,tp,t,y,v,gs,pop,p,vc,l]=r, kind=tp?"tv":"movie", tm=kind+"/"+id;',
+    'const [id,tp,t,y,v,gs,pop,p,vc,l,dur]=r, kind=tp?"tv":"movie", tm=kind+"/"+id;');
+  once('if(ex){ if(ex.s!==key && !(ex.also||[]).includes(key)) (ex.also=ex.also||[]).push(key); if(!ex.p&&p) ex.p=p; if(!ex.pop) ex.pop=pop; if(ex.vc===undefined) ex.vc=vc||0; if(!ex.l) ex.l=l||""; return null; }',
+    'if(ex){ if(ex.s!==key && !(ex.also||[]).includes(key)) (ex.also=ex.also||[]).push(key); if(!ex.p&&p) ex.p=p; if(!ex.pop) ex.pop=pop; if(ex.vc===undefined) ex.vc=vc||0; if(!ex.l) ex.l=l||""; if(!ex.dur&&dur) ex.dur=dur; return null; }');
+  once('const it={t,ty:tp?"serie":"film",s:key,dur:0,m:g[1],w:kids?["famiglia","coppia","amici"]:(["Horror","Thriller","Crime"].includes(g[0])?["solo","coppia"]:["solo","coppia","amici"]),g:g[0],e:g[2],c:g[3],d:"",v,vc:vc||0,l:l||"",gs,y,p,pop,tmdb:tm,cat:1};',
+    'const it={t,ty:tp?"serie":"film",s:key,dur:dur||0,m:g[1],w:kids?["famiglia","coppia","amici"]:(["Horror","Thriller","Crime"].includes(g[0])?["solo","coppia"]:["solo","coppia","amici"]),g:g[0],e:g[2],c:g[3],d:"",v,vc:vc||0,l:l||"",gs,y,p,pop,tmdb:tm,cat:1};');
   once("const kids=gs.some(x=>KIDG.has(x)) && !gs.includes(27) && !gs.includes(53);",
     "const kids=gs.some(x=>KIDG.has(x)) && !gs.some(x=>[27,53,80,10768].includes(x));");
   const lk = once("const now=nowHM(), live=PAL.data===iso;", "const live=guidaDiStasera();");

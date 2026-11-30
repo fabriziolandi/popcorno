@@ -16,8 +16,9 @@ export type CityShows = {
 export type CinemaIndex = { agg?: string; citta: Record<string, { n: string; sale?: number; film?: number }> };
 export type FilmShow = { n: string; ind: string; url: string; o: string[] };
 
-// Riga di data/catalogo/<k>.json: [id, tipo (0 film, 1 serie), titolo, anno, voto, generi, popolarità, poster, numero voti, lingua].
-export type CatalogRow = [number, number, string, number, number, number[], number, string, number, string];
+// Riga di data/catalogo/<k>.json: [id, tipo (0 film, 1 serie), titolo, anno, voto, generi, popolarità, poster, numero voti, lingua,
+// durata in minuti (per le serie un episodio; 0 o assente se non si sa)].
+export type CatalogRow = [number, number, string, number, number, number[], number, string, number, string, number?];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 export const nowHM = (d: Date = new Date()): string => pad(d.getHours()) + ":" + pad(d.getMinutes());
@@ -78,12 +79,12 @@ export const catalogCount = (): number => catCount;
 
 // Un titolo dal catalogo `key`. Se il titolo c'è già (stesso tmdb) lo arricchisce e restituisce null.
 export function fromRow(key: string, r: CatalogRow): Item | null {
-  const [id,tp,t,y,v,gs,pop,p,vc,l]=r, kind=tp?"tv":"movie", tm=kind+"/"+id;
+  const [id,tp,t,y,v,gs,pop,p,vc,l,dur]=r, kind=tp?"tv":"movie", tm=kind+"/"+id;
   const ex=byTmdb.get(tm);
-  if(ex){ if(ex.s!==key && !(ex.also||[]).includes(key)) (ex.also=ex.also||[]).push(key); if(!ex.p&&p) ex.p=p; if(!ex.pop) ex.pop=pop; if(ex.vc===undefined) ex.vc=vc||0; if(!ex.l) ex.l=l||""; return null; }
+  if(ex){ if(ex.s!==key && !(ex.also||[]).includes(key)) (ex.also=ex.also||[]).push(key); if(!ex.p&&p) ex.p=p; if(!ex.pop) ex.pop=pop; if(ex.vc===undefined) ex.vc=vc||0; if(!ex.l) ex.l=l||""; if(!ex.dur&&dur) ex.dur=dur; return null; }
   const g=GT[gs.find(x=>GT[x])!]||["Varie",["relax"],"🎬",["#614385","#516395"]];
   const kids=perBambini(gs);
-  const it: Item={t,ty:tp?"serie":"film",s:key,dur:0,m:g[1],w:kids?["famiglia","coppia","amici"]:(["Horror","Thriller","Crime"].includes(g[0])?["solo","coppia"]:["solo","coppia","amici"]),g:g[0],e:g[2],c:g[3],d:"",v,vc:vc||0,l:l||"",gs,y,p,pop,tmdb:tm,cat:1};
+  const it: Item={t,ty:tp?"serie":"film",s:key,dur:dur||0,m:g[1],w:kids?["famiglia","coppia","amici"]:(["Horror","Thriller","Crime"].includes(g[0])?["solo","coppia"]:["solo","coppia","amici"]),g:g[0],e:g[2],c:g[3],d:"",v,vc:vc||0,l:l||"",gs,y,p,pop,tmdb:tm,cat:1};
   if(kids) it.kids=1;
   byTmdb.set(tm,it); return it;
 }

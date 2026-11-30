@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Catalogo COMPLETO per l'Italia di ogni piattaforma streaming, da TMDB.
 Scrive public/data/catalogo/<chiave>.json in formato compatto:
-{"k":"netflix","agg":"AAAA-MM-GG","t":[[id,tipo,titolo,anno,voto,generi,popolarita,poster,numero_voti,lingua_originale], ...]; trame in public/data/trame/<id%100>.json}
-tipo: 0 film, 1 serie. Uso: TMDB_KEY=... python3 scripts/catalogo.py [cartella_uscita]"""
+{"k":"netflix","agg":"AAAA-MM-GG","t":[[id,tipo,titolo,anno,voto,generi,popolarita,poster,numero_voti,lingua_originale,durata], ...]; trame in public/data/trame/<id%100>.json}
+tipo: 0 film, 1 serie. durata: minuti (per le serie un episodio), 0 se non ancora letta o sconosciuta;
+le durate stanno in cache in DURATE (default data/durate.json), al massimo DURATE_MAX nuove per esecuzione (scripts/durate.py).
+Uso: TMDB_KEY=... python3 scripts/catalogo.py [cartella_uscita]"""
 import re, os, sys, json, time, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import durate
 
 K = os.environ["TMDB_KEY"]
 OUT = sys.argv[1] if len(sys.argv) > 1 else "public/data/catalogo"
@@ -67,7 +71,7 @@ for key, (rx, mon) in PROV_NOME.items():
     if len(trovati) == 1 and trovati[0] not in {v[0] for v in PROV.values()}: PROV[key] = (trovati[0], mon)
     else: print("catalogo", key, "saltato: piattaforme TMDB trovate", trovati, file=sys.stderr)
 
-tot, trame = 0, {}
+tot, trame, cataloghi = 0, {}, {}
 for key in PROV:
     rows, seen = [], set()
     for kind in ("movie", "tv"):
@@ -77,7 +81,18 @@ for key in PROV:
     rows.sort(key=lambda r: -r[6])
     for r in rows:
         if r[8]: trame[("m" if r[1] == 0 else "t") + str(r[0])] = r[8]
-    rows = [r[:8] + [r[9], r[10]] for r in rows]
+    cataloghi[key] = [r[:8] + [r[9], r[10]] for r in rows]
+
+# Durate: i titoli piu' popolari prima, gli altri nelle esecuzioni dopo
+DUR = os.environ.get("DURATE", "data/durate.json")
+cache = durate.carica(DUR)
+tutte = [durate.chiave(r[1], r[0]) for r in sorted((r for rs in cataloghi.values() for r in rs), key=lambda r: -r[6])]
+letti = durate.completa(tutte, cache, lambda k: get(f"/{'movie' if k[0] == 'm' else 'tv'}/{k[1:]}"), int(os.environ.get("DURATE_MAX", "8000")))
+durate.salva(DUR, cache, tutte)
+print("durate: lette", letti, "in cache", len(cache), "titoli", len(set(tutte)), file=sys.stderr)
+
+for key, rows in cataloghi.items():
+    rows = [r + [cache.get(durate.chiave(r[1], r[0]), 0)] for r in rows]
     with open(os.path.join(OUT, key + ".json"), "w") as f:
         json.dump({"k": key, "agg": date.today().isoformat(), "t": rows}, f, ensure_ascii=False, separators=(",", ":"))
     tot += len(rows)
