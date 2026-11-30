@@ -53,7 +53,7 @@
 "y": "2026",
 "p": "/qWKs3W7t7WN7CMb9ORCd0PiOo20.jpg",
 "tmdb": "tv/328853",
-"d": "Prima TV. Stagione 1 - Ep. 5. Nella Modena del dopoguerra, la famiglia Panini lascia la campagna per inseguire un futuro migliore. Guidati dall'intraprendente Olga, trasformano una piccola edicola in…"
+"d": "Prima TV. Stagione 1 - Ep. 3. Nella Modena del dopoguerra, la famiglia Panini lascia la campagna per inseguire un futuro migliore. Guidati dall'intraprendente Olga, trasformano una piccola edicola in…"
 },
 {
 "t": "Una famiglia mostruosa",
@@ -231,37 +231,6 @@
 "p": "/o17wrpF3m9w2blQjglcFd5japvV.jpg",
 "tmdb": "movie/385128",
 "d": "Dom Toretto conduce una vita tranquilla insieme a Letty e a suo figlio, il piccolo Brian, ma non sa che il pericolo è sempre in agguato. Questa volta, una nuova minaccia…"
-},
-{
-"t": "Airport Security: USA",
-"ty": "serie",
-"s": "i1",
-"time": "00:14",
-"dur": 50,
-"m": [
-"relax"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 0,
-"vc": 0,
-"l": "en",
-"gs": [
-99
-],
-"y": "2025",
-"p": "/fc3naEctgUdo1fF9JXmmZ38c9J0.jpg",
-"tmdb": "tv/309169",
-"d": "Serie in prima serata su Italia 1."
 },
 {
 "t": "Otto e mezzo",
@@ -652,7 +621,7 @@
 "ty": "film",
 "s": "rai5",
 "time": "21:22",
-"dur": 106,
+"dur": 105,
 "m": [
 "emozione"
 ],
@@ -683,7 +652,7 @@
 "t": "Incroci sentimentali",
 "ty": "film",
 "s": "rai5",
-"time": "23:08",
+"time": "23:07",
 "dur": 110,
 "m": [
 "emozione"
@@ -732,7 +701,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 2099,
+"vc": 2100,
 "l": "en",
 "gs": [
 37
@@ -1460,7 +1429,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11209,
+"vc": 11210,
 "l": "en",
 "gs": [
 16,
@@ -1815,7 +1784,7 @@
 "amici"
 ],
 "v": 8.3,
-"vc": 22861,
+"vc": 22862,
 "l": "en",
 "gs": [
 12,
@@ -1849,7 +1818,7 @@
 "amici"
 ],
 "v": 7.8,
-"vc": 14575,
+"vc": 14576,
 "l": "en",
 "gs": [
 12,
@@ -2626,7 +2595,7 @@
 "t": "Serie A · Inter - Genoa",
 "ty": "sport",
 "s": "dazn",
-"time": "21:00",
+"time": "21:55",
 "dur": 110,
 "m": [
 "sport"
@@ -2655,7 +2624,7 @@
 "t": "Abu Dhabi Aspettando il GP",
 "ty": "sport",
 "s": "now",
-"time": "20:45",
+"time": "20:40",
 "dur": 110,
 "m": [
 "sport"
@@ -2789,32 +2758,6 @@
 "teams": [
 "France",
 "Sweden"
-]
-},
-{
-"t": "Catanzaro - Avellino",
-"ty": "sport",
-"s": "dazn",
-"time": "20:30",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"Catanzaro",
-"Avellino"
 ]
 }
 ]
