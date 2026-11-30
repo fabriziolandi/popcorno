@@ -131,6 +131,39 @@ export function loadLegacy(pal: LegacyPalinsesto = EMPTY_PALINSESTO, stasera?: o
     'if(it.w.length===1 && it.w[0]==="famiglia" && st.chi!=="famiglia") return false; if(it.kids && st.chi!=="famiglia" && st.tipo!=="cinema" && !cartoniOk()) return false; if(st.chi==="famiglia" && animazioneAdulti(it)) return false;', cd);
   once("function nextTimes(it){ const now=nowHM(); return [...new Set(filmShows(it).flatMap(s=>s.o))].filter(o=>o>=now).sort(); }",
     "function nextTimes(it){ const n=minSerata(nowHM()); return [...new Set(filmShows(it).flatMap(s=>s.o))].filter(o=>minSerata(o)>=n).sort((a,b)=>minSerata(a)-minSerata(b)); }");
+  // Voglie nuove (30/11/2026), come src/lib/genres.ts: lo stesso codice senza i tipi.
+  once('umore:[["risate","😂","Ridere"],["emozione","🥹","Emozione"],["tensione","😬","Tensione"],["relax","😌","Relax"],["sport","⚽","Sport"]],', `  umore:[["risate","😂","Ridere"],["relax","😌","Rilassarmi"],["emozione","🥹","Emozionarmi"],["azione","💥","Adrenalina"],
+    ["brivido","😱","Brivido"],["scoprire","🧠","Scoprire"],["evadere","🪐","Evadere"]],`);
+  once(`const MOODW={risate:"ridere",emozione:"emozionarti",tensione:"un po' di tensione",relax:"rilassarti",sport:"sport"};`, `const MOODW = {risate:"ridere",relax:"rilassarti",emozione:"emozionarti",azione:"adrenalina",
+  brivido:"un brivido",scoprire:"scoprire qualcosa",evadere:"evadere dalla realtà"};
+// Voglie scelte prima del 30/11/2026: "tensione" è diventata adrenalina + brivido, "sport" si sceglie in "Cosa?".
+const VOGLIE_VECCHIE = {tensione:["azione","brivido"]};
+// Le voglie valide, nell'ordine della domanda; se le vecchie non lasciano niente, si torna a rilassarsi.
+function normUmore(u) {
+  const src=Array.isArray(u)?u:[];
+  const out=[...new Set(src.flatMap(x=>VOGLIE_VECCHIE[x]||[x]).filter(x=>x in MOODW))];
+  return out.length||!src.length?Q.umore.map(q=>q[0]).filter(x=>out.includes(x)):["relax"];
+}
+// Genere -> voglie. I titoli con più generi TMDB rispondono a tutte le voglie dei loro generi.
+const VOGLIE_G = {
+  Commedia:["risate","relax"], Animazione:["risate","evadere"], Cartoni:["risate","relax"], Famiglia:["risate","relax"], "Per bambini":["risate","relax"],
+  Reality:["relax","risate"], Intrattenimento:["relax","risate"], Quiz:["relax"], "Talk show":["relax"], Lifestyle:["relax"],
+  Romantico:["emozione","relax"], Musicale:["emozione","relax"], Musica:["emozione","relax"], Soap:["emozione","relax"], Talent:["emozione","relax"],
+  Drammatico:["emozione"], Storico:["scoprire","emozione"], Guerra:["azione","emozione"],
+  Azione:["azione"], Avventura:["azione","evadere"], Western:["azione"], Fantascienza:["evadere","azione"], Fantasy:["evadere","emozione"],
+  Thriller:["brivido"], Giallo:["brivido"], Crime:["brivido"], Mistero:["brivido"], Horror:["brivido"], Cronaca:["brivido","scoprire"],
+  Documentario:["scoprire","relax"], Politica:["scoprire"], "Attualità":["scoprire"],
+};
+function voglie(it) {
+  const nomi=it.gs&&it.gs.length?it.gs.map(x=>GT[x]?.[0]||""):[it.g];
+  const v=new Set(nomi.flatMap(n=>VOGLIE_G[n]||[]));
+  if(!v.size) it.m.flatMap(x=>VOGLIE_VECCHIE[x]||[x]).forEach(x=>{ if(x in MOODW) v.add(x); });
+  return [...v];
+}`);
+  once('const mm=it.m.filter(x=>st.umore.includes(x));', 'const um=normUmore(st.umore), mm=voglie(it).filter(x=>um.includes(x));');
+  once('if(st.tipo==="tutto" && it.ty==="sport" && !st.umore.includes("sport") && !(it.teams&&it.teams.includes(st.team))) return false;', 'if(st.tipo==="tutto" && it.ty==="sport" && !(it.teams&&it.teams.includes(st.team))) return false;');
+  once('if(st.umore.length===1 && st.umore[0]==="sport" && it.ty!=="sport") return false;', "");
+  once('if(it.ty==="sport" && st.gen.length && !st.umore.includes("sport") && st.tipo!=="sport") return false;', 'if(it.ty==="sport" && st.gen.length && st.tipo!=="sport") return false;');
   once("const KIDG=new Set([16,10751,10762]);", "const KIDG=new Set([10751,10762]);");
   // Durata dalla riga del catalogo (undicesimo campo), come src/lib/data.ts.
   once('const [id,tp,t,y,v,gs,pop,p,vc,l]=r, kind=tp?"tv":"movie", tm=kind+"/"+id;',

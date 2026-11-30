@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "../../app-state";
 import { catalogCount, isoDay, loadCinemaIndex, type Palinsesto } from "../../lib/data";
 import { AREE, areeScelte } from "../../lib/aree";
-import { CITTA, Q } from "../../lib/genres";
+import { CITTA, normUmore, Q } from "../../lib/genres";
 import type { Stasera } from "../../lib/types";
 import { Why } from "../Why";
 import { Resume } from "./Resume";
@@ -38,7 +38,7 @@ export function Banner({ countId }: { countId?: string }) {
 
 function Seg({ k, st, onPick }: { k: string; st: Stasera; onPick(k: string, v: string): void }) {
   const multi = MULTI.has(k);
-  const cur = st[k as keyof Stasera];
+  const cur = k === "umore" ? normUmore(st.umore) : st[k as keyof Stasera];
   return (
     <div className={k === "umore" ? "moods" : "seg"} data-k={k}>
       {Q[k].map((q) => {
@@ -78,7 +78,7 @@ export function Ask({ hidden, onGo, onLucky }: { hidden: boolean; onGo(): void; 
 
   const onPick = (k: string, v: string) => {
     if (MULTI.has(k)) {
-      const a = st[k as Multi];
+      const a = k === "umore" ? normUmore(st.umore) : st[k as Multi];
       let next = a.includes(v) ? a.filter((x) => x !== v) : [...a, v];
       if (!next.length && !CAN_EMPTY.has(k)) next = [v];
       setSt({ ...st, [k]: next });

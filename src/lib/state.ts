@@ -1,3 +1,4 @@
+import { normUmore } from "./genres";
 import type { Item, SerieRef, Stasera, TitleRef } from "./types";
 
 export const DEFAULT_STATE: Stasera = {
@@ -21,6 +22,7 @@ export function loadState(storage: Storage | null): Stasera {
   if (!Array.isArray(st.aree)) st.aree = [];
   if (!Array.isArray(st.watch)) st.watch = [];
   if (!Array.isArray(st.serie)) st.serie = [];
+  st.umore = normUmore(st.umore);
   if (st.tipo === "essai") {
     st.tipo = "film";
     if (!st.gen.includes("essai")) st.gen.push("essai");

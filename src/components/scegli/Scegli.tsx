@@ -5,6 +5,7 @@ import { track as trackUsage } from "../../lib/analytics";
 import { useApp, type Res } from "../../app-state";
 import { linkProposta, propostaDa, serataRoma, testoProposta, type Canale } from "../../lib/condividi";
 import { allItems, loadCityShows, nrm, type CityShows, type Palinsesto } from "../../lib/data";
+import { normUmore } from "../../lib/genres";
 import { lucky } from "../../lib/lucky";
 import { candidates, pickNow, varia } from "../../lib/scoring";
 import { feedback, inWatch, serieOf, toggleSeen, toggleWatch } from "../../lib/state";
@@ -69,7 +70,7 @@ export function Scegli() {
 
   const onGo = async () => {
     const { st } = cur.current;
-    trackUsage("accendi", { tempo: st.tempo, chi: st.chi, umore: st.umore, tipo: st.tipo, generi: st.gen, gratis: st.free });
+    trackUsage("accendi", { tempo: st.tempo, chi: st.chi, umore: normUmore(st.umore), tipo: st.tipo, generi: st.gen, gratis: st.free });
     let shows = cur.current.shows;
     if (st.tipo === "cinema" && st.citta && (!shows || nrm(shows.citta) !== nrm(st.citta))) {
       cur.current.setShows(null);

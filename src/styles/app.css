@@ -47,8 +47,8 @@ h1.q-title{font:800 40px/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-1
 .chip{border:1.5px solid var(--bordo);background:transparent;padding:10px 15px;border-radius:var(--r-tasto);font-size:15px;font-weight:600;transition:background .15s,border-color .15s}
 .seg[data-k=gen] .chip{font-size:14px;padding:8px 12px;font-weight:500}
 .chip.on{background:var(--luce);border-color:var(--luce);color:#2a1700}
-.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.mood{border:1.5px solid var(--bordo);background:var(--notte2);border-radius:var(--r-box);padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--muto)}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mood{border:1.5px solid var(--bordo);background:var(--notte2);border-radius:var(--r-box);padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;letter-spacing:-.1px;font-weight:600;color:var(--muto)}
 .mood em{font-style:normal;font-size:26px;line-height:1;filter:grayscale(.7);opacity:.75}
 .mood.on{border-color:var(--luce);color:var(--testo);background:#3a3260}
 .mood.on em{filter:none;opacity:1}

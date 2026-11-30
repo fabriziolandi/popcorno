@@ -5,7 +5,8 @@ import type { Item, Stasera } from "./types";
 export const Q: Record<string, string[][]> = {
   tempo:[["90","Un'ora e mezza"],["130","Circa 2 ore"],["999","Tutta la sera"]],
   chi:[["solo","Da solo"],["coppia","In coppia"],["famiglia","In famiglia"],["amici","Con gli amici"]],
-  umore:[["risate","😂","Ridere"],["emozione","🥹","Emozione"],["tensione","😬","Tensione"],["relax","😌","Relax"],["sport","⚽","Sport"]],
+  umore:[["risate","😂","Ridere"],["relax","😌","Rilassarmi"],["emozione","🥹","Emozionarmi"],["azione","💥","Adrenalina"],
+    ["brivido","😱","Brivido"],["scoprire","🧠","Scoprire"],["evadere","🪐","Evadere"]],
   tipo:[["tutto","Sorprendimi"],["film","Film"],["serie","Serie"],["show","Show"],["sport","Sport"],["cinema","🎟️ Al cinema"]]
 };
 export const GEN: Record<string, [string, RegExp | null]> = {horror:["👻 Horror",/horror/i],western:["🤠 Western",/western/i],commedia:["😂 Commedia",/commedia|satira|sitcom/i],
@@ -15,7 +16,32 @@ export const GEN: Record<string, [string, RegExp | null]> = {horror:["👻 Horro
   reality:["🏠 Reality e talent",/reality|talent|cucina/i],essai:["🎞️ D'essai",null]};
 Q.gen = Object.entries(GEN).map(([k, v]) => [k, v[0]]);
 
-export const MOODW: Record<string, string> = {risate:"ridere",emozione:"emozionarti",tensione:"un po' di tensione",relax:"rilassarti",sport:"sport"};
+export const MOODW: Record<string, string> = {risate:"ridere",relax:"rilassarti",emozione:"emozionarti",azione:"adrenalina",
+  brivido:"un brivido",scoprire:"scoprire qualcosa",evadere:"evadere dalla realtà"};
+// Voglie scelte prima del 30/11/2026: "tensione" è diventata adrenalina + brivido, "sport" si sceglie in "Cosa?".
+const VOGLIE_VECCHIE: Record<string, string[]> = {tensione:["azione","brivido"]};
+// Le voglie valide, nell'ordine della domanda; se le vecchie non lasciano niente, si torna a rilassarsi.
+export function normUmore(u: string[] | undefined): string[] {
+  const src=Array.isArray(u)?u:[];
+  const out=[...new Set(src.flatMap(x=>VOGLIE_VECCHIE[x]||[x]).filter(x=>x in MOODW))];
+  return out.length||!src.length?Q.umore.map(q=>q[0]).filter(x=>out.includes(x)):["relax"];
+}
+// Genere -> voglie. I titoli con più generi TMDB rispondono a tutte le voglie dei loro generi.
+export const VOGLIE_G: Record<string, string[]> = {
+  Commedia:["risate","relax"], Animazione:["risate","evadere"], Cartoni:["risate","relax"], Famiglia:["risate","relax"], "Per bambini":["risate","relax"],
+  Reality:["relax","risate"], Intrattenimento:["relax","risate"], Quiz:["relax"], "Talk show":["relax"], Lifestyle:["relax"],
+  Romantico:["emozione","relax"], Musicale:["emozione","relax"], Musica:["emozione","relax"], Soap:["emozione","relax"], Talent:["emozione","relax"],
+  Drammatico:["emozione"], Storico:["scoprire","emozione"], Guerra:["azione","emozione"],
+  Azione:["azione"], Avventura:["azione","evadere"], Western:["azione"], Fantascienza:["evadere","azione"], Fantasy:["evadere","emozione"],
+  Thriller:["brivido"], Giallo:["brivido"], Crime:["brivido"], Mistero:["brivido"], Horror:["brivido"], Cronaca:["brivido","scoprire"],
+  Documentario:["scoprire","relax"], Politica:["scoprire"], "Attualità":["scoprire"],
+};
+export function voglie(it: Item): string[] {
+  const nomi=it.gs&&it.gs.length?it.gs.map(x=>GT[x]?.[0]||""):[it.g];
+  const v=new Set(nomi.flatMap(n=>VOGLIE_G[n]||[]));
+  if(!v.size) it.m.flatMap(x=>VOGLIE_VECCHIE[x]||[x]).forEach(x=>{ if(x in MOODW) v.add(x); });
+  return [...v];
+}
 export const CHIW: Record<string, string> = {solo:"da solo",coppia:"in coppia",famiglia:"in famiglia",amici:"con gli amici"};
 export const TEAMS = ["Nessuna","Atalanta","Bologna","Cagliari","Como","Fiorentina","Frosinone","Genoa","Inter","Juventus","Lazio","Lecce","Milan","Monza","Napoli","Parma","Roma","Sassuolo","Torino","Udinese","Venezia","Italia"];
 export const POP_LANG = new Set(["hi","te","ta","kn","ml"]);

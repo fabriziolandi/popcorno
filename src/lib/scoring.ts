@@ -1,7 +1,7 @@
 // ---------- MOTORE DI SCELTA (righe 373–415 dell'app vecchia) ----------
 import { AREA, areaOf, areaOk, areeScelte } from "./aree";
 import { type CityShows, type Palinsesto, allItems, GIA_INIZIATO, guidaDiStasera, minutiDa, nextTimes, nowHM } from "./data";
-import { animazioneAdulti, cartoniOk, CHIW, GEN, genHit, genOk, isEssai, MOODW, wantEssai } from "./genres";
+import { animazioneAdulti, cartoniOk, CHIW, GEN, genHit, genOk, isEssai, MOODW, normUmore, voglie, wantEssai } from "./genres";
 import { allSrc, available, isFree } from "./sources";
 import { inWatch, serieOf } from "./state";
 import type { Item, SerieRef, Stasera } from "./types";
@@ -19,7 +19,7 @@ export const votoPesato = (it: Item): number =>
 
 export function score(it: Item, st: Stasera): { sc: number; why: string[] } {
   let sc=0; const why: string[]=[];
-  const mm=it.m.filter(x=>st.umore.includes(x));
+  const um=normUmore(st.umore), mm=voglie(it).filter(x=>um.includes(x));
   if(mm.length){sc+=3*mm.length; why.push("hai voglia di <b>"+mm.map(x=>MOODW[x]).join(" e ")+"</b>")}
   if(st.gen.length && it.ty!=="sport" && genOk(it,st)) why.unshift("cercavi <b>"+st.gen.filter(k=>genHit(k,it)).map(k=>k==="essai"?"un film d'essai":GEN[k][0].replace(/^\S+\s/,"").toLowerCase()).join(" o ")+"</b>");
   if(it.w.includes(st.chi)){sc+=2; why.push("va bene da guardare <b>"+CHIW[st.chi]+"</b>")}
@@ -59,15 +59,15 @@ export function candidates(
     if(!available(it,st)) return false;
     if(st.free && st.tipo!=="cinema" && !isFree(it)) return false;
     if(st.tipo!=="tutto" && it.ty!==st.tipo) return false;
-    if(st.tipo==="tutto" && it.ty==="sport" && !st.umore.includes("sport") && !(it.teams&&it.teams.includes(st.team))) return false;
-    if(st.umore.length===1 && st.umore[0]==="sport" && it.ty!=="sport") return false;
+    // lo sport si sceglie in "Cosa?"; in "Sorprendimi" solo le partite della tua squadra
+    if(st.tipo==="tutto" && it.ty==="sport" && !(it.teams&&it.teams.includes(st.team))) return false;
     if(it.ty!=="serie" && it.dur && it.dur>tmax) return false;
     // come l'app vecchia: v o pop assenti rendono il confronto falso (undefined<6 === false)
     if(it.cat && ((it.v as number)<6 || (it.pop as number)<4) && st.tipo!=="cinema" && !(wantEssai(st) && isEssai(it))) return false;
     // voti di pochissime persone non bastano (tranne le novità, che i voti non li hanno ancora)
     if(it.vc!==undefined && it.vc<VOTI_MIN && !it.time && !it.nuovo && st.tipo!=="cinema") return false;
     if(it.ty!=="sport" && !genOk(it,st)) return false;
-    if(it.ty==="sport" && st.gen.length && !st.umore.includes("sport") && st.tipo!=="sport") return false;
+    if(it.ty==="sport" && st.gen.length && st.tipo!=="sport") return false;
     if(it.w.length===1 && it.w[0]==="famiglia" && st.chi!=="famiglia") return false;
     // cartoni per bambini solo in famiglia, a chi li cerca o al cinema (lì i film sono pochi); niente animazione per adulti in famiglia
     if(it.kids && st.chi!=="famiglia" && st.tipo!=="cinema" && !cartoniOk(st)) return false;

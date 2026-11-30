@@ -524,3 +524,15 @@ describe("L'ho visto e storico", () => {
     } finally { setClientForTests(null); }
   });
 });
+
+describe("Che voglia hai? (voglie del 30/11/2026)", () => {
+  it("sette voglie; chi aveva 'Tensione' si ritrova Adrenalina e Brivido, lo Sport sparisce", async () => {
+    await mount({ umore: ["tensione", "sport"] });
+    const voci = [...document.querySelectorAll('[data-k="umore"] [data-v]')].map((b) => b.getAttribute("data-v"));
+    expect(voci).toEqual(["risate", "relax", "emozione", "azione", "brivido", "scoprire", "evadere"]);
+    const accese = [...document.querySelectorAll('[data-k="umore"] [aria-pressed="true"]')].map((b) => b.getAttribute("data-v"));
+    expect(accese).toEqual(["azione", "brivido"]);
+    await click('[data-k="umore"] [data-v="scoprire"]');
+    expect(JSON.parse(localStorage.getItem("stasera")!).umore).toEqual(["azione", "brivido", "scoprire"]);
+  });
+});

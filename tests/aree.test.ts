@@ -63,13 +63,14 @@ describe("stato: aree", () => {
 
 describe("filtro delle aree nelle proposte", () => {
   it("candidates con aree [asia]: niente film o serie di altre aree note; restano senza lingua, sport e show", async () => {
-    const { st, pal, extra, shows } = await ours({ umore: ["relax", "sport"], tempo: "999" });
+    const { st, pal, extra, shows } = await ours({ umore: ["relax"], tempo: "999" });
     const tutti = candidates(pal, st, { shows, extra });
     const asia = candidates(pal, { ...st, aree: ["asia"] }, { shows, extra });
     expect(asia.map((x) => x.it.t)).toEqual(tutti.filter((x) => passa(x, ["asia"])).map((x) => x.it.t));
     expect(asia.some((x) => areaOf(x.it) === "asia")).toBe(true);
     expect(asia.some((x) => TOCCATI.has(x.it.ty) && areaOf(x.it) === null)).toBe(true);
-    expect(asia.some((x) => x.it.ty === "sport")).toBe(true);
+    // lo sport si sceglie in "Cosa?" (dal 30/11/2026 non è più una voglia)
+    expect(candidates(pal, { ...st, tipo: "sport", aree: ["asia"] }, { shows, extra }).some((x) => x.it.ty === "sport")).toBe(true);
     expect(asia.some((x) => x.it.ty === "show")).toBe(true);
     expect(asia.some((x) => TOCCATI.has(x.it.ty) && areaOf(x.it) !== null && areaOf(x.it) !== "asia")).toBe(false);
     expect(tutti.some((x) => areaOf(x.it) === "inglese")).toBe(true);
