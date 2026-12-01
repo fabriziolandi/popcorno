@@ -2,7 +2,7 @@
 import { areaOk } from "./aree";
 import { animazioneAdulti, cartoniOk, genOk } from "./genres";
 import { GIA_INIZIATO, guidaDiStasera, minutiDa } from "./data";
-import { epTxt, type Scored, votoPesato } from "./scoring";
+import { epTxt, maratonaOk, type Scored, votoPesato } from "./scoring";
 import { available, isFree, mySrc, SRC } from "./sources";
 import { inWatch, serieOf } from "./state";
 import type { Item, Stasera } from "./types";
@@ -35,7 +35,8 @@ export function lucky(
     if(it.w.length===1 && it.w[0]==="famiglia" && !kidsOk && !fam) continue;
     // si rispettano anche "Solo cose gratis", "Quanto tempo hai?" e "Con chi?"
     if(st.free && !isFree(it)) continue;
-    if(it.ty!=="serie" && it.dur && it.dur>+st.tempo) continue;
+    if(!maratonaOk(it,st)) continue;
+    if(it.ty!=="serie" && it.dur && st.tempo!=="maratona" && it.dur>+st.tempo) continue;
     if(fam && (animazioneAdulti(it) || !perFamiglia(it))) continue;
     // Novità rispetto all'app vecchia: niente titoli per bambini se non si guarda in famiglia e non
     // piacciono i cartoni; si rispettano "Film, serie o altro?" e "Che genere?" della pagina.

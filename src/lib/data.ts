@@ -89,6 +89,26 @@ export function fromRow(key: string, r: CatalogRow): Item | null {
   byTmdb.set(tm,it); return it;
 }
 
+// Saghe per le maratone (public/data/saghe.json, da scripts/durate.py): una riga di film è
+// [id, titolo, anno, durata, voto, numero voti, generi, popolarità, piattaforme].
+export type SagaRow = [number, string, string, number, number, number, number[], number, string[]];
+export type SagaJson = { id: number; n: string; p: string; f: SagaRow[] };
+export const oreMin = (m: number): string => (m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") + " min" : "") : m + " min");
+export function fromSaga(s: SagaJson): Item | null {
+  const f=s.f.filter(x=>Array.isArray(x)&&x.length>=9);
+  if(f.length<2 || !f[0][8].length) return null;
+  const gs=f[0][6]||[], g=GT[gs.find(x=>GT[x])!]||["Varie",["relax"],"🎬",["#614385","#516395"]];
+  const kids=perBambini(gs), dur=f.reduce((a,x)=>a+(x[3]||0),0), voti=f.filter(x=>x[4]);
+  const it: Item={t:s.n,ty:"film",s:f[0][8][0],also:f[0][8].slice(1),dur,m:g[1],
+    w:kids?["famiglia","coppia","amici"]:(["Horror","Thriller","Crime"].includes(g[0])?["solo","coppia"]:["solo","coppia","amici"]),
+    g:g[0],e:"🍿",c:g[3],d:"Maratona: "+f.length+" film"+(f.every(x=>x[3])?", "+oreMin(dur):"")+".",
+    v:voti.length?Math.round(voti.reduce((a,x)=>a+x[4],0)/voti.length*10)/10:0,vc:Math.min(f[0][5]||0,f[1][5]||0),
+    pop:Math.max(...f.map(x=>x[7]||0)),gs,y:+f[0][2]||undefined,p:s.p||"",cat:1,
+    saga:{id:s.id,parti:f.map(x=>({t:x[1],y:x[2],dur:x[3]||0,k:x[8]||[]}))}};
+  if(kids) it.kids=1;
+  return it;
+}
+
 // Cataloghi completi: le piattaforme gratuite senza canale (tranne Samsung) e gli abbonamenti (tranne DAZN).
 // Un catalogo che manca o non si legge si salta. Restituisce i titoli nuovi, nell'ordine dell'app vecchia.
 export async function loadCatalogs(st: Stasera): Promise<Item[]> {
@@ -102,6 +122,10 @@ export async function loadCatalogs(st: Stasera): Promise<Item[]> {
       catCount+=j.t.length;
     }catch{ /* catalogo illeggibile: come oggi, si va avanti */ }
   }
+  try{
+    const r=await fetch(`/data/saghe.json?${version}`);
+    if(r.ok){ const j=await r.json(); for(const s of arr<SagaJson>(j&&j.s)){ const it=fromSaga(s); if(it) out.push(it); } }
+  }catch{ /* senza saghe: niente maratone */ }
   return out;
 }
 

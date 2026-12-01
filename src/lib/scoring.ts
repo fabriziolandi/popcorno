@@ -1,8 +1,8 @@
 // ---------- MOTORE DI SCELTA (righe 373–415 dell'app vecchia) ----------
 import { AREA, areaOf, areaOk, areeScelte } from "./aree";
-import { type CityShows, type Palinsesto, allItems, GIA_INIZIATO, guidaDiStasera, minutiDa, nextTimes, nowHM } from "./data";
+import { type CityShows, type Palinsesto, allItems, GIA_INIZIATO, guidaDiStasera, minutiDa, nextTimes, nowHM, oreMin } from "./data";
 import { animazioneAdulti, cartoniOk, CHIW, GEN, genHit, genOk, isEssai, MOODW, normUmore, voglie, wantEssai } from "./genres";
-import { allSrc, available, isFree } from "./sources";
+import { allSrc, available, has, isFree, SRC } from "./sources";
 import { inWatch, serieOf } from "./state";
 import type { Item, SerieRef, Stasera } from "./types";
 
@@ -17,8 +17,18 @@ export const VOTI_PESO = 150, VOTI_MIN = 20;
 export const votoPesato = (it: Item): number =>
   !it.v ? 0 : it.vc === undefined ? it.v : (it.v * it.vc + 6.5 * VOTI_PESO) / (it.vc + VOTI_PESO);
 
+// "Quanto tempo hai? Maratona": con "Sorprendimi" o "Film" si propongono solo le saghe, e solo se i primi
+// 2 film sono sulle tue piattaforme; per serie, show e sport vale come "Tutta la sera".
+// Con le altre durate le saghe non si propongono.
+export const maratona = (st: Stasera): boolean => st.tempo==="maratona" && (st.tipo==="tutto" || st.tipo==="film");
+export function maratonaOk(it: Item, st: Stasera): boolean {
+  if(!it.saga) return !maratona(st);
+  return maratona(st) && it.saga.parti.slice(0,2).every(p=>p.k.some(k=>SRC[k] && has(k,st)));
+}
+
 export function score(it: Item, st: Stasera): { sc: number; why: string[] } {
   let sc=0; const why: string[]=[];
+  if(it.saga) why.push("è una <b>maratona</b>: "+it.saga.parti.length+" film"+(it.saga.parti.every(p=>p.dur)?", "+oreMin(it.dur||0):""));
   const um=normUmore(st.umore), mm=voglie(it).filter(x=>um.includes(x));
   if(mm.length){sc+=3*mm.length; why.push("hai voglia di <b>"+mm.map(x=>MOODW[x]).join(" e ")+"</b>")}
   if(st.gen.length && it.ty!=="sport" && genOk(it,st)) why.unshift("cercavi <b>"+st.gen.filter(k=>genHit(k,it)).map(k=>k==="essai"?"un film d'essai":GEN[k][0].replace(/^\S+\s/,"").toLowerCase()).join(" o ")+"</b>");
@@ -48,7 +58,7 @@ export function score(it: Item, st: Stasera): { sc: number; why: string[] } {
 export function candidates(
   pal: Palinsesto, st: Stasera, opts: { noTime?: boolean; shows?: CityShows | null; extra?: Item[]; now?: Date } = {},
 ): Scored[] {
-  const tmax=opts.noTime?9999:+st.tempo;
+  const tmax=opts.noTime||st.tempo==="maratona"?9999:+st.tempo;
   const shows=opts.shows||null, CIN=pal.cinema;
   const now=opts.now||new Date(), live=guidaDiStasera(pal.data,now);
   // al cinema: solo i film con almeno uno spettacolo che deve ancora iniziare
@@ -57,6 +67,7 @@ export function candidates(
     // programmi della guida: niente quelli già iniziati da un po' o finiti, né quelli di una guida vecchia
     if(it.time && it.ty!=="cinema" && (!live || minutiDa(it.time,now)>GIA_INIZIATO)) return false;
     if(!available(it,st)) return false;
+    if(!maratonaOk(it,st)) return false;
     if(st.free && st.tipo!=="cinema" && !isFree(it)) return false;
     if(st.tipo!=="tutto" && it.ty!==st.tipo) return false;
     // lo sport si sceglie in "Cosa?"; in "Sorprendimi" solo le partite della tua squadra

@@ -48,3 +48,4 @@ dist/
 
 # Cache delle durate dei cataloghi (scripts/durate.py), nel workflow in actions/cache
 data/durate.json
+public/data/saghe.json

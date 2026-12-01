@@ -48,4 +48,7 @@ export type Item = {
   uscita?: string;
   c?: string[];
   e?: string;
+  // Maratona: una saga intera (public/data/saghe.json); `s`/`also` sono le piattaforme del primo film.
+  saga?: { id: number; parti: SagaParte[] };
 };
+export type SagaParte = { t: string; y: string; dur: number; k: string[] };

@@ -2,11 +2,11 @@
 import { useEffect, useState } from "react";
 import { track as trackUsage } from "../../lib/analytics";
 import { useApp, type Res } from "../../app-state";
-import { filmShows, loadPlot, nowHM, type CityShows, type Palinsesto } from "../../lib/data";
+import { filmShows, loadPlot, nowHM, oreMin, type CityShows, type Palinsesto } from "../../lib/data";
 import { isEssai, TYW, wantEssai } from "../../lib/genres";
 import { bgStyle } from "../../lib/images";
 import { epTxt } from "../../lib/scoring";
-import { isFree, mySrc, SRC } from "../../lib/sources";
+import { has, isFree, mySrc, SRC } from "../../lib/sources";
 import { inWatch, serieOf } from "../../lib/state";
 import type { Canale } from "../../lib/condividi";
 import type { Item, Stasera } from "../../lib/types";
@@ -57,13 +57,31 @@ function Facts({ it }: { it: Item }) {
     <div className="facts">
       {!!it.v && <span className="star">★ {it.v}</span>}
       {!!it.y && <span>{it.y}</span>}
-      {!!it.dur && <span><b>{it.ty === "serie" ? it.dur + " min a episodio" : it.dur + " min"}</b></span>}
+      {it.saga ? <span><b>{it.saga.parti.length} film{it.saga.parti.every((p) => p.dur) ? " · " + oreMin(it.dur || 0) : ""}</b></span>
+        : !!it.dur && <span><b>{it.ty === "serie" ? it.dur + " min a episodio" : it.dur + " min"}</b></span>}
       <span>{it.g}</span>
       {isFree(it) && <span className="free">Gratis</span>}
       {isEssai(it) && <span style={{ color: "#c6f5dd", fontWeight: 700 }}>D'essai</span>}
       {!!it.nuovo && <span className="new">{it.ty === "cinema" ? "Appena uscito" : "Novità"}</span>}
       {!!it.uscita && <span>In sala dal {new Date(it.uscita).toLocaleDateString("it-IT", { day: "numeric", month: "long" })}</span>}
     </div>
+  );
+}
+
+// Maratona: i film della saga in ordine, con durata e dove vederli (prima le tue piattaforme).
+function Saga({ it, st }: { it: Item; st: Stasera }) {
+  const dove = (k: string[]) => {
+    const mie = k.filter((x) => SRC[x] && has(x, st)), altre = k.filter((x) => SRC[x] && !has(x, st));
+    if (mie.length) return mie.map((x) => SRC[x].n).join(", ");
+    if (altre.length) return "non sulle tue piattaforme: " + altre.map((x) => SRC[x].n).join(", ");
+    return "non in streaming";
+  };
+  return (
+    <ol className="saga" id="saga">
+      {it.saga!.parti.map((p, i) => (
+        <li key={i}><b>{p.t}</b> <span>{[p.y, p.dur ? oreMin(p.dur) : "", dove(p.k)].filter(Boolean).join(" · ")}</span></li>
+      ))}
+    </ol>
   );
 }
 
@@ -124,7 +142,7 @@ export function Result({ res, pal, act }: { res: Res; pal: Palinsesto | null; ac
   const fb = st.liked.includes(it.t) ? "y" : st.disliked.includes(it.t) ? "n" : "";
   const sr = serieOf(st, it), w = inWatch(st, it), seen = st.seen.includes(it.t);
   const kind = (L ? "🍀 Scelto per te · " : "")
-    + (wantEssai(st) && isEssai(it) ? (it.ty === "cinema" ? "D'essai in sala" : "Film d'essai") : TYW[it.ty])
+    + (it.saga ? "🍿 Maratona" : wantEssai(st) && isEssai(it) ? (it.ty === "cinema" ? "D'essai in sala" : "Film d'essai") : TYW[it.ty])
     + (it.time ? " · " + (pal ? pal.etichetta : "") : "");
   const why = (L ? "L'ho scelto perché" : "Te lo propongo perché") + " " + (main.why.slice(0, 3).join(", ") || "è una buona scelta per stasera") + ".";
   return (
@@ -138,7 +156,7 @@ export function Result({ res, pal, act }: { res: Res; pal: Palinsesto | null; ac
         </div>
       </div>
       <Facts it={it} />
-      <Plot it={it} />
+      {it.saga ? <Saga it={it} st={st} /> : <Plot it={it} />}
       {it.ty === "cinema" && <Shows it={it} st={st} shows={shows} onTap={() => act.showtimes(it)} />}
       <p className="why"><Why html={why} /></p>
       <div className="acts">

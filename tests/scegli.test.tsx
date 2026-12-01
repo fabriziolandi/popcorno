@@ -536,3 +536,30 @@ describe("Che voglia hai? (voglie del 30/11/2026)", () => {
     expect(JSON.parse(localStorage.getItem("stasera")!).umore).toEqual(["azione", "brivido", "scoprire"]);
   });
 });
+
+describe("🍿 Maratona (1/12/2026)", () => {
+  it("la proposta è una saga: i film in ordine, con durata e dove vederli", async () => {
+    const saga = { id: 119, n: "Il Signore degli Anelli - La trilogia", p: "", f: [
+      [120, "La Compagnia dell'Anello", "2001", 178, 8.4, 25000, [12, 14], 90, ["prime"]],
+      [121, "Le due torri", "2002", 179, 8.4, 21000, [12, 14], 80, ["prime"]],
+      [122, "Il ritorno del re", "2003", 201, 8.5, 24000, [12, 14], 95, ["paramount"]],
+    ] };
+    vi.stubGlobal("fetch", fixtureFetch({ ...files(), "saghe.json": { agg: "2026-12-01", s: [saga] } }));
+    vi.stubGlobal("scrollTo", vi.fn());
+    Element.prototype.scrollIntoView = vi.fn();
+    localStorage.setItem("stasera", JSON.stringify({ ...DEFAULT_STATE, tempo: "maratona" }));
+    render(<AppStateProvider><Shell /></AppStateProvider>);
+    await waitFor(() => expect(text("#cat-count")).toMatch(/Catalogo streaming/));
+    expect($('[data-k="tempo"] [data-v="maratona"]')!.getAttribute("aria-pressed")).toBe("true");
+    await click("#go");
+    await waitFor(() => expect(text("#res .title")).toBe("Il Signore degli Anelli - La trilogia"));
+    expect(text("#res .kind")).toContain("🍿 Maratona");
+    expect(text("#res .facts")).toContain("3 film · 9 h 18 min");
+    const righe = [...document.querySelectorAll("#saga li")].map((li) => li.textContent!.replace(/\s+/g, " ").trim());
+    expect(righe).toEqual([
+      "La Compagnia dell'Anello 2001 · 2 h 58 min · Prime Video",
+      "Le due torri 2002 · 2 h 59 min · Prime Video",
+      "Il ritorno del re 2003 · 3 h 21 min · non sulle tue piattaforme: Paramount+",
+    ]);
+  });
+});

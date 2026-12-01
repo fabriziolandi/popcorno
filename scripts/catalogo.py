@@ -3,7 +3,8 @@
 Scrive public/data/catalogo/<chiave>.json in formato compatto:
 {"k":"netflix","agg":"AAAA-MM-GG","t":[[id,tipo,titolo,anno,voto,generi,popolarita,poster,numero_voti,lingua_originale,durata], ...]; trame in public/data/trame/<id%100>.json}
 tipo: 0 film, 1 serie. durata: minuti (per le serie un episodio), 0 se non ancora letta o sconosciuta;
-le durate stanno in cache in DURATE (default data/durate.json), al massimo DURATE_MAX nuove per esecuzione (scripts/durate.py).
+le durate (e le saghe) stanno in cache in DURATE (default data/durate.json), al massimo DURATE_MAX titoli e SAGHE_MAX saghe
+nuovi per esecuzione (scripts/durate.py). Scrive anche public/data/saghe.json, le saghe per le maratone.
 Uso: TMDB_KEY=... python3 scripts/catalogo.py [cartella_uscita]"""
 import re, os, sys, json, time, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -83,20 +84,28 @@ for key in PROV:
         if r[8]: trame[("m" if r[1] == 0 else "t") + str(r[0])] = r[8]
     cataloghi[key] = [r[:8] + [r[9], r[10]] for r in rows]
 
-# Durate: i titoli piu' popolari prima, gli altri nelle esecuzioni dopo
+# Durate e saghe: i titoli piu' popolari prima, gli altri nelle esecuzioni dopo (scripts/durate.py)
 DUR = os.environ.get("DURATE", "data/durate.json")
+oggi = date.today().isoformat()
 cache = durate.carica(DUR)
 tutte = [durate.chiave(r[1], r[0]) for r in sorted((r for rs in cataloghi.values() for r in rs), key=lambda r: -r[6])]
 letti = durate.completa(tutte, cache, lambda k: get(f"/{'movie' if k[0] == 'm' else 'tv'}/{k[1:]}"), int(os.environ.get("DURATE_MAX", "8000")))
-durate.salva(DUR, cache, tutte)
-print("durate: lette", letti, "in cache", len(cache), "titoli", len(set(tutte)), file=sys.stderr)
+ids_saghe = [durate.saga(cache, k) for k in tutte if durate.saga(cache, k)]
+letti_s = durate.completa_saghe(ids_saghe, cache, lambda i: get(f"/collection/{i}"), oggi, int(os.environ.get("SAGHE_MAX", "1500")))
+durate.salva(DUR, cache, tutte + [f"c{i}" for i in ids_saghe])
+print("durate: lette", letti, "saghe lette", letti_s, "in cache", len(cache), "titoli", len(set(tutte)), file=sys.stderr)
 
 for key, rows in cataloghi.items():
-    rows = [r + [cache.get(durate.chiave(r[1], r[0]), 0)] for r in rows]
+    rows = [r + [durate.durata(cache, durate.chiave(r[1], r[0]))] for r in rows]
     with open(os.path.join(OUT, key + ".json"), "w") as f:
-        json.dump({"k": key, "agg": date.today().isoformat(), "t": rows}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"k": key, "agg": oggi, "t": rows}, f, ensure_ascii=False, separators=(",", ":"))
     tot += len(rows)
     print(key, len(rows), file=sys.stderr)
+# Saghe per "Quanto tempo hai? Maratona": public/data/saghe.json (accanto alla cartella dei cataloghi)
+sg = durate.saghe(cataloghi, cache, oggi)
+with open(os.path.join(os.path.dirname(OUT.rstrip("/")) or ".", "saghe.json"), "w") as f:
+    json.dump({"agg": oggi, "s": sg}, f, ensure_ascii=False, separators=(",", ":"))
+print("saghe", len(sg), file=sys.stderr)
 # trame divise in 100 file piccoli: public/data/trame/<id % 100>.json
 TD = os.path.join(os.path.dirname(OUT.rstrip("/")) or ".", "trame")
 os.makedirs(TD, exist_ok=True)

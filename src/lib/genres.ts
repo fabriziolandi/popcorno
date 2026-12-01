@@ -3,7 +3,7 @@ import type { Item, Stasera } from "./types";
 
 // Domande della vista Scegli: [valore, etichetta] (umore: [valore, emoji, etichetta]).
 export const Q: Record<string, string[][]> = {
-  tempo:[["90","Un'ora e mezza"],["130","Circa 2 ore"],["999","Tutta la sera"]],
+  tempo:[["90","Un'ora e mezza"],["130","Circa 2 ore"],["999","Tutta la sera"],["maratona","🍿 Maratona"]],
   chi:[["solo","Da solo"],["coppia","In coppia"],["famiglia","In famiglia"],["amici","Con gli amici"]],
   umore:[["risate","😂","Ridere"],["relax","😌","Rilassarmi"],["emozione","🥹","Emozionarmi"],["azione","💥","Adrenalina"],
     ["brivido","😱","Brivido"],["scoprire","🧠","Scoprire"],["evadere","🪐","Evadere"]],
