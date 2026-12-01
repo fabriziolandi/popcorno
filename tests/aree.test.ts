@@ -80,7 +80,10 @@ describe("filtro delle aree nelle proposte", () => {
     const tutti = pickNow(pal, st, shows, extra);
     const scelte = ["italia", "europa"];
     const due = pickNow(pal, { ...st, aree: scelte }, shows, extra);
-    expect(due.map((x) => x.it.t)).toEqual(tutti.filter((x) => passa(x, scelte)).map((x) => x.it.t));
+    // stessi titoli; l'ordine cambia solo perché film e serie senza lingua scendono (1/12/2026)
+    expect(due.map((x) => x.it.t).sort()).toEqual(tutti.filter((x) => passa(x, scelte)).map((x) => x.it.t).sort());
+    const conLingua = (l: typeof due) => l.filter((x) => x.it.l || !["film", "serie"].includes(x.it.ty)).map((x) => x.it.t);
+    expect(conLingua(due)).toEqual(conLingua(tutti.filter((x) => passa(x, scelte))));
     expect(due.length).toBeLessThan(tutti.length);
     expect(pickNow(pal, { ...st, aree: [] }, shows, extra).map((x) => x.it.t)).toEqual(tutti.map((x) => x.it.t));
   });

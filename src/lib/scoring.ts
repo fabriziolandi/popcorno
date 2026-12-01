@@ -30,6 +30,20 @@ export function maratonaOk(it: Item, st: Stasera): boolean {
 // perché è la cosa da vedere adesso. Con la popolarità TMDB nella guida (scripts/guida.py) i programmi
 // in onda escono primi in circa 4 casi su 10 (prima 6 su 100): vedi docs/superpowers/specs/2026-12-01-tv-stasera.md.
 export const TRA_POCO = 30, TV_ORA = 1.5, TV_DOPO = 1;
+// Sport: le partite e le gare importanti valgono di più, le voci generiche della guida meno (1/12/2026).
+export function sportPeso(it: Item): number {
+  if(it.ty!=="sport") return 0;
+  if((it.teams||[]).includes("Italia")) return 3;
+  if(/Champions League|Serie A\b|Premier League|Gara F1|Gara MotoGP|Gran Premio/i.test(it.t)) return 2;
+  if(/Europa League|Conference League|LaLiga|Liga\b|Bundesliga|Ligue 1|Coppa Italia|NBA|Eurolega|Sei Nazioni|Nations|ATP|WTA/i.test(it.t)) return 1;
+  return it.g==="Sport" ? -1 : 0;
+}
+// Con un'area scelta ("Da dove?"), film e serie di cui non si sa la lingua scendono (non si scartano:
+// spesso sono programmi della guida).
+export const SENZA_LINGUA = 2;
+// D'essai: il voto conta, ma non tanto da proporre sempre lo stesso film (prima (ve-7)*6, senza tetto).
+export const ESSAI_PESO = 3, ESSAI_MAX = 3;
+
 export function score(it: Item, st: Stasera, now: Date = new Date()): { sc: number; why: string[] } {
   let sc=0; const why: string[]=[];
   if(it.saga) why.push("è una <b>maratona</b>: "+it.saga.parti.length+" film"+(it.saga.parti.every(p=>p.dur)?", "+oreMin(it.dur||0):""));
@@ -39,6 +53,8 @@ export function score(it: Item, st: Stasera, now: Date = new Date()): { sc: numb
   if(it.w.includes(st.chi)){sc+=2; why.push("va bene da guardare <b>"+CHIW[st.chi]+"</b>")}
   if(st.chi==="famiglia" && it.kids){sc+=2}
   if(it.teams && st.team!=="Nessuna" && it.teams.includes(st.team)){sc+=8; why.unshift("gioca <b>"+st.team+"</b>")}
+  sc+=sportPeso(it);
+  if(!it.l && (it.ty==="film"||it.ty==="serie") && areeScelte(st).length) sc-=SENZA_LINGUA;
   if(it.time){
     const m=minutiDa(it.time,now);
     if(m>=-TRA_POCO){ sc+=TV_ORA; why.push(m>=0?"è <b>appena iniziato</b> ("+it.time+")":"inizia <b>tra "+(-m)+" minuti</b>, alle "+it.time); }
@@ -53,7 +69,7 @@ export function score(it: Item, st: Stasera, now: Date = new Date()): { sc: numb
   if(inWatch(st,it)){ sc+=4; why.unshift("è nella tua lista <b>Da vedere</b>"); }
   const sr=serieOf(st,it); if(sr){ sc+=3; why.unshift("la stai seguendo: tocca a <b>"+epTxt(sr)+"</b>"); }
   if(it.pop) sc+=Math.min(3,Math.log10(it.pop+1));
-  if(wantEssai(st) && isEssai(it) && it.v){ const ve=(it.v*(it.vc||0)+7*300)/((it.vc||0)+300); sc+=(ve-7)*6; }
+  if(wantEssai(st) && isEssai(it) && it.v){ const ve=(it.v*(it.vc||0)+7*300)/((it.vc||0)+300); sc+=Math.min(ESSAI_MAX,(ve-7)*ESSAI_PESO); }
   if(wantEssai(st) && isEssai(it)){ if(allSrc(it).includes("mubi")) why.unshift("è nella selezione di <b>MUBI</b>"); else if(it.vc) why.unshift("è amato dalla critica (<b>"+it.vc+" voti</b>)"); }
   if(it.nuovo){ sc+=1; why.push("è appena uscito"); }
   // "Da dove?": il motivo dell'area si aggiunge solo se c'è posto (se ne mostrano 3).
@@ -95,7 +111,12 @@ export function candidates(
     // i titoli già visti non si propongono più, tranne le serie che si stanno seguendo
     if(st.seen.includes(it.t) && !serieOf(st,it)) return false;
     return true;
-  }).map(it=>({it,...score(it,st,now)})).sort((a,b)=>b.sc-a.sc);
+  }).map(it=>{
+    const x={it,...score(it,st,now)};
+    // città senza orari (es. Sondrio): i film sono quelli nelle sale italiane, non per forza vicino a te
+    if(st.tipo==="cinema" && st.citta && !(shows && shows.sale.length)) x.why.unshift("non ho gli orari dei cinema di <b>"+st.citta+"</b>: è nelle sale italiane, controlla se lo danno vicino a te");
+    return x;
+  }).sort((a,b)=>b.sc-a.sc);
 }
 
 // "Cosa guardo?": se nulla sta nel tempo disponibile, ripiega ignorando la durata.

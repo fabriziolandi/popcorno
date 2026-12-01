@@ -77,11 +77,18 @@ export async function loadPalinsesto(): Promise<Palinsesto> {
 // Titoli letti dai cataloghi finora (somma delle righe, come catCount dell'app vecchia).
 export const catalogCount = (): number => catCount;
 
+// Titoli scritti in alfabeti che non si leggono in Italia (devanagari, cinese, giapponese, coreano, arabo,
+// ebraico, thai, cirillico, greco...): nei cataloghi TMDB sono il 3% e non si propongono.
+const NON_LATINI: [number, number][] = [[0x370,0x3FF],[0x400,0x52F],[0x590,0x6FF],[0x700,0xDFF],[0xE00,0xEFF],[0x1100,0x11FF],[0x3040,0x30FF],[0x3400,0x9FFF],[0xAC00,0xD7AF]];
+export const titoloLeggibile = (t: string): boolean => ![...t].some((c) => { const n = c.codePointAt(0)!; return NON_LATINI.some(([a, b]) => n >= a && n <= b); });
+
 // Un titolo dal catalogo `key`. Se il titolo c'è già (stesso tmdb) lo arricchisce e restituisce null.
+// Un titolo che non si legge (titoloLeggibile) restituisce null.
 export function fromRow(key: string, r: CatalogRow): Item | null {
   const [id,tp,t,y,v,gs,pop,p,vc,l,dur]=r, kind=tp?"tv":"movie", tm=kind+"/"+id;
   const ex=byTmdb.get(tm);
   if(ex){ if(ex.s!==key && !(ex.also||[]).includes(key)) (ex.also=ex.also||[]).push(key); if(!ex.p&&p) ex.p=p; if(!ex.pop) ex.pop=pop; if(ex.vc===undefined) ex.vc=vc||0; if(!ex.l) ex.l=l||""; if(!ex.dur&&dur) ex.dur=dur; return null; }
+  if(!titoloLeggibile(t)) return null;
   const g=GT[gs.find(x=>GT[x])!]||["Varie",["relax"],"🎬",["#614385","#516395"]];
   const kids=perBambini(gs);
   const it: Item={t,ty:tp?"serie":"film",s:key,dur:dur||0,m:g[1],w:kids?["famiglia","coppia","amici"]:(["Horror","Thriller","Crime"].includes(g[0])?["solo","coppia"]:["solo","coppia","amici"]),g:g[0],e:g[2],c:g[3],d:"",v,vc:vc||0,l:l||"",gs,y,p,pop,tmdb:tm,cat:1};

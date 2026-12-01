@@ -196,7 +196,7 @@ def make(src, t, title, genre, extra, dur):
 
 
 # ---------- sport ----------
-SKIP_SPORT = re.compile(r"Paddock|Studio|Show|Highlights|Today|Talk|Sport ?24|Diretta Gol|\bPre\b|\bPost\b|Magazine|Kampione|Saturday Night|Sunday|Calcio Show|Club|Speciale|Replica|Conf\. Stampa|Buffa", re.I)
+SKIP_SPORT = re.compile(r"Paddock|Studio|Show|Highlights|Today|Talk|Sport ?24|Diretta Gol|\bPre\b|\bPost\b|Magazine|Kampione|Saturday Night|Sunday|Calcio Show|Club|Speciale|Replica|Conf\. Stampa|Buffa|Memory", re.I)
 COMP = r"(Nations|Serie A|Serie B|Serie C|Champions League|Europa League|Conference League|Premier League|LaLiga|Liga|Bundesliga|Ligue 1|Eurolega|EuroCup|NBA|Coppa Italia|UEFA[\w ]*|ATP[\w ]*|WTA[\w ]*|Nations League)"
 
 
@@ -210,6 +210,13 @@ def sport_item(src, t, title):
     m = re.match(r"^(.+?) - (.+?)(?: " + COMP + r")?$", clean)
     if is_match and m:
         teams = [m.group(1).strip(), m.group(2).strip()]; comp = m.group(3) or ""
+        # la competizione scritta dopo la seconda squadra: "Lituania Fiba Qualificazioni World Cup"
+        coda = re.search(r"\s+(Nations Championship|Fiba.*|Qualificazioni.*|World Cup.*)$", teams[1])
+        if coda and not comp:
+            comp = "Rugby" if coda.group(1).startswith("Nations") else "Basket" if coda.group(1).startswith("Fiba") else ""
+            teams[1] = teams[1][:coda.start()].strip()
+        # voci della guida che non sono partite: "Memory - Rai Sport", "CIAR - Rally Regione Piemonte - PS11"
+        if any(re.search(r"(Rai|Sky) Sport|DAZN|PS[0-9]+", x) for x in teams): return None
     if comp in ("Serie A",) or "Serie A" in clean:
         src_main, also = "dazn", (["now"] if src == "now" else [])
     else:

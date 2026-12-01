@@ -118,6 +118,12 @@ export function loadLegacy(pal: LegacyPalinsesto = EMPTY_PALINSESTO, stasera?: o
     'const cartoniOk=()=>st.gen.includes("animazione")||["Animazione","Famiglia","Cartoni","Per bambini"].some(g=>(st.likes[g]||0)>0);',
     'const animazioneAdulti=it=>((it.gs||[]).includes(16)||/animazione|cartoni/i.test(it.g)) && !it.kids;',
     'const perFamiglia=it=>!!it.kids||(!(it.gs||[]).some(x=>[27,53,80,18,10752,10768,9648].includes(x)) && !/horror|thriller|crime|giallo|guerra|dramm|mistero|polizi/i.test(it.g));',
+    "const sportPeso=it=>{ if(it.ty!==\"sport\") return 0; if((it.teams||[]).includes(\"Italia\")) return 3;",
+    "  if(/Champions League|Serie A\\b|Premier League|Gara F1|Gara MotoGP|Gran Premio/i.test(it.t)) return 2;",
+    "  if(/Europa League|Conference League|LaLiga|Liga\\b|Bundesliga|Ligue 1|Coppa Italia|NBA|Eurolega|Sei Nazioni|Nations|ATP|WTA/i.test(it.t)) return 1;",
+    "  return it.g===\"Sport\" ? -1 : 0; };",
+    "const NON_LATINI=[[0x370,0x3FF],[0x400,0x52F],[0x590,0x6FF],[0x700,0xDFF],[0xE00,0xEFF],[0x1100,0x11FF],[0x3040,0x30FF],[0x3400,0x9FFF],[0xAC00,0xD7AF]];",
+    "const titoloLeggibile=t=>![...t].some(c=>{ const n=c.codePointAt(0); return NON_LATINI.some(([a,b])=>n>=a&&n<=b); });",
     "function score(it){",
   ].join("\n"));
   once('if(it.v){ sc+=(it.v-6.5)*0.8; if(it.v>=7.8) why.push("ha un voto alto, <b>"+it.v+"</b>"); }',
@@ -134,6 +140,16 @@ export function loadLegacy(pal: LegacyPalinsesto = EMPTY_PALINSESTO, stasera?: o
   // TV di stasera (1/12/2026), come score() in src/lib/scoring.ts: più punti a chi inizia entro mezz'ora.
   once('if(it.time){sc+=1; why.push("inizia alle <b>"+it.time+"</b>")}',
     'if(it.time){ const m=minutiDa(it.time); if(m>=-30){ sc+=1.5; why.push(m>=0?"è <b>appena iniziato</b> ("+it.time+")":"inizia <b>tra "+(-m)+" minuti</b>, alle "+it.time); } else { sc+=1; why.push("inizia alle <b>"+it.time+"</b>"); } }');
+  // Problemi minori (1/12/2026), come src/lib/scoring.ts e src/lib/data.ts: peso dello sport, d'essai con tetto,
+  // avviso per le città senza orari, titoli in alfabeti non latini. (L'area senza lingua: l'app vecchia non ha le aree.)
+  once('if(it.teams && st.team!=="Nessuna" && it.teams.includes(st.team)){sc+=8; why.unshift("gioca <b>"+st.team+"</b>")}',
+    'if(it.teams && st.team!=="Nessuna" && it.teams.includes(st.team)){sc+=8; why.unshift("gioca <b>"+st.team+"</b>")} sc+=sportPeso(it);');
+  once('if(wantEssai() && isEssai(it) && it.v){ const ve=(it.v*(it.vc||0)+7*300)/((it.vc||0)+300); sc+=(ve-7)*6; }',
+    'if(wantEssai() && isEssai(it) && it.v){ const ve=(it.v*(it.vc||0)+7*300)/((it.vc||0)+300); sc+=Math.min(3,(ve-7)*3); }');
+  once('}).map(it=>({it,...score(it)})).sort((a,b)=>b.sc-a.sc);',
+    '}).map(it=>{ const x={it,...score(it)}; if(st.tipo==="cinema" && st.citta && !(SHOWS && SHOWS.sale.length)) x.why.unshift("non ho gli orari dei cinema di <b>"+st.citta+"</b>: è nelle sale italiane, controlla se lo danno vicino a te"); return x; }).sort((a,b)=>b.sc-a.sc);');
+  once('const g=GT[gs.find(x=>GT[x])]||["Varie",["relax"],"🎬",["#614385","#516395"]];',
+    'if(!titoloLeggibile(t)) return null; const g=GT[gs.find(x=>GT[x])]||["Varie",["relax"],"🎬",["#614385","#516395"]];');
   // Voglie nuove (30/11/2026), come src/lib/genres.ts: lo stesso codice senza i tipi.
   once('umore:[["risate","😂","Ridere"],["emozione","🥹","Emozione"],["tensione","😬","Tensione"],["relax","😌","Relax"],["sport","⚽","Sport"]],', `  umore:[["risate","😂","Ridere"],["relax","😌","Rilassarmi"],["emozione","🥹","Emozionarmi"],["azione","💥","Adrenalina"],
     ["brivido","😱","Brivido"],["scoprire","🧠","Scoprire"],["evadere","🪐","Evadere"]],`);
