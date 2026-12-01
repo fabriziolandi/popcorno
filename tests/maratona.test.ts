@@ -38,6 +38,8 @@ describe("saga da public/data/saghe.json", () => {
     expect(oreMin(558)).toBe("9 h 18 min");
     expect(oreMin(120)).toBe("2 h");
     expect(oreMin(45)).toBe("45 min");
+    for (const [n, t] of [["Il padrino - Collezione", "Il padrino"], ["Apocalisse Z: Collezione", "Apocalisse Z"], ["Mamma, ho... - Collezione", "Mamma, ho..."], ["Toy Story Collection", "Toy Story"]])
+      expect(fromSaga({ ...anelli, n })!.t).toBe(t);
   });
   it("righe rotte o meno di 2 film: niente saga", () => {
     expect(fromSaga({ ...anelli, f: anelli.f.slice(0, 1) })).toBeNull();

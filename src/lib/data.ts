@@ -99,7 +99,9 @@ export function fromSaga(s: SagaJson): Item | null {
   if(f.length<2 || !f[0][8].length) return null;
   const gs=f[0][6]||[], g=GT[gs.find(x=>GT[x])!]||["Varie",["relax"],"🎬",["#614385","#516395"]];
   const kids=perBambini(gs), dur=f.reduce((a,x)=>a+(x[3]||0),0), voti=f.filter(x=>x[4]);
-  const it: Item={t:s.n,ty:"film",s:f[0][8][0],also:f[0][8].slice(1),dur,m:g[1],
+  // "Il padrino - Collezione" -> "Il padrino" (nomi delle collection TMDB in italiano)
+  const t=s.n.replace(/\s*[-–:]?\s*\b(la )?(collezione|collection|raccolta)\s*$/i,"").trim()||s.n;
+  const it: Item={t,ty:"film",s:f[0][8][0],also:f[0][8].slice(1),dur,m:g[1],
     w:kids?["famiglia","coppia","amici"]:(["Horror","Thriller","Crime"].includes(g[0])?["solo","coppia"]:["solo","coppia","amici"]),
     g:g[0],e:"🍿",c:g[3],d:"Maratona: "+f.length+" film"+(f.every(x=>x[3])?", "+oreMin(dur):"")+".",
     v:voti.length?Math.round(voti.reduce((a,x)=>a+x[4],0)/voti.length*10)/10:0,vc:Math.min(f[0][5]||0,f[1][5]||0),

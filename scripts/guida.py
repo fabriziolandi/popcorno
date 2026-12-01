@@ -2,9 +2,11 @@
 """Legge la prima serata di OGGI (TV in chiaro, Sky, sport) da superguidatv.it,
 la arricchisce con TMDB e scrive public/data/tv.json e public/data/meta.json.
 Uso: TMDB_KEY=... python3 scripts/guida.py
-Se trova meno di 15 programmi non scrive nulla ed esce con errore, cosi' il sito
-tiene la guida precedente invece di una vuota."""
+Se superguidatv non da' almeno 15 programmi in chiaro e Sky, li prende dalla riserva (scripts/riserva_epg.py,
+file XMLTV di epgshare01). Se alla fine ci sono meno di 15 programmi non scrive nulla ed esce con errore,
+cosi' il sito tiene la guida precedente invece di una vuota."""
 import os, re, sys, json, time, html, urllib.request, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -258,6 +260,30 @@ def main():
                     continue
                 it = make(src, t, title, genre, extra, dur)
                 if it: items.append(it)
+    # Riserva: superguidatv giu' o pagine cambiate -> canali in chiaro e Sky dal file XMLTV di epgshare01
+    riserva = False
+    if len(items) < 15:
+        print(f"superguidatv: solo {len(items)} programmi, uso la riserva epgshare01", file=sys.stderr)
+        try:
+            import riserva_epg
+            bl = riserva_epg.programmi(riserva_epg.scarica(), NOW.date(), ROME)
+        except Exception as e:
+            print("riserva non disponibile:", e, file=sys.stderr); bl = {}
+        if bl:
+            items, riserva = [], True
+            for src, progs in bl.items():
+                for t, title, genre, extra, dur in pick(progs):
+                    if genre in SPORT:
+                        s = sport_item(src, t, title)
+                        if s: sport.append(s)
+                        continue
+                    key = title.lower()
+                    dup = next((x for x in items if x["t"].lower() == key and x["s"].startswith("sky") and src.startswith("sky")), None)
+                    if dup:
+                        if src != dup["s"]: dup.setdefault("also", []).append(src)
+                        continue
+                    it = make(src, t, title, genre, extra, dur)
+                    if it: items.append(it)
     # Sport: Sky Sport e DAZN (orari 19:30-22:30)
     for page, src in (("sky-sport", "now"), ("dazn", "dazn")):
         bl = blocks(tokens(fetch(f"{BASE}/serata/oggi/{page}/")), "sky")
@@ -287,7 +313,7 @@ def main():
     giorni = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
     meta = {"data": NOW.strftime("%Y-%m-%d"), "etichetta": f"{giorni[NOW.weekday()]} {NOW.day} {mesi[NOW.month-1]}",
             "aggiornato": f"{NOW.day} {mesi[NOW.month-1]}, {NOW.strftime('%H:%M')}",
-            "fonti": ["superguidatv.it", "github.com/matthuisman/i.mjh.nz (Pluto TV, Samsung TV Plus)"]}
+            "fonti": ["epgshare01.online (riserva)" if riserva else "superguidatv.it", "github.com/matthuisman/i.mjh.nz (Pluto TV, Samsung TV Plus)"]}
     os.makedirs("public/data", exist_ok=True)
     json.dump(items, open("public/data/tv.json", "w"), ensure_ascii=False, indent=0)
     json.dump(meta, open("public/data/meta.json", "w"), ensure_ascii=False, indent=1)
