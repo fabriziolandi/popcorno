@@ -352,7 +352,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13016,
+"vc": 13017,
 "pop": 75,
 "l": "en",
 "gs": [
@@ -483,7 +483,7 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 4764,
+"vc": 4765,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -824,7 +824,7 @@
 "t": "Jack Frost",
 "ty": "film",
 "s": "la5",
-"time": "21:15",
+"time": "21:16",
 "dur": 111,
 "m": [
 "risate",
@@ -2655,6 +2655,28 @@
 "ty": "sport",
 "s": "now",
 "time": "20:55",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Motori",
+"e": "🏎️",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su Sky Sport."
+},
+{
+"t": "Ruka | Sprint TC",
+"ty": "sport",
+"s": "now",
+"time": "20:59",
 "dur": 110,
 "m": [
 "sport"
