@@ -114,6 +114,6 @@ tv_items = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else []
 for t in [x["t"] for x in tv_items if x.get("ty") == "film"]:
     res = get("/search/movie", query=t).get("results", [])
     m = next((r for r in res if r.get("title", "").lower() == t.lower() and r.get("vote_count", 0) >= 20), None)
-    if m: voti[t] = {"v": round(m["vote_average"], 1), "vc": m.get("vote_count", 0), "l": m.get("original_language") or "", "y": (m.get("release_date") or "")[:4], "p": m.get("poster_path") or "", "tmdb": f"movie/{m['id']}"}
+    if m: voti[t] = {"v": round(m["vote_average"], 1), "vc": m.get("vote_count", 0), "pop": round(m.get("popularity", 0)), "l": m.get("original_language") or "", "y": (m.get("release_date") or "")[:4], "p": m.get("poster_path") or "", "tmdb": f"movie/{m['id']}"}
 
 print(json.dumps({"ondemand": list(found.values()), "cinema": cinema, "voti": voti}, ensure_ascii=False))

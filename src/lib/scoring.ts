@@ -26,7 +26,11 @@ export function maratonaOk(it: Item, st: Stasera): boolean {
   return maratona(st) && it.saga.parti.slice(0,2).every(p=>p.k.some(k=>SRC[k] && has(k,st)));
 }
 
-export function score(it: Item, st: Stasera): { sc: number; why: string[] } {
+// TV di stasera (1/12/2026): un programma che inizia entro TRA_POCO minuti (o è appena iniziato) vale di più,
+// perché è la cosa da vedere adesso. Con la popolarità TMDB nella guida (scripts/guida.py) i programmi
+// in onda escono primi in circa 4 casi su 10 (prima 6 su 100): vedi docs/superpowers/specs/2026-12-01-tv-stasera.md.
+export const TRA_POCO = 30, TV_ORA = 1.5, TV_DOPO = 1;
+export function score(it: Item, st: Stasera, now: Date = new Date()): { sc: number; why: string[] } {
   let sc=0; const why: string[]=[];
   if(it.saga) why.push("è una <b>maratona</b>: "+it.saga.parti.length+" film"+(it.saga.parti.every(p=>p.dur)?", "+oreMin(it.dur||0):""));
   const um=normUmore(st.umore), mm=voglie(it).filter(x=>um.includes(x));
@@ -35,7 +39,11 @@ export function score(it: Item, st: Stasera): { sc: number; why: string[] } {
   if(it.w.includes(st.chi)){sc+=2; why.push("va bene da guardare <b>"+CHIW[st.chi]+"</b>")}
   if(st.chi==="famiglia" && it.kids){sc+=2}
   if(it.teams && st.team!=="Nessuna" && it.teams.includes(st.team)){sc+=8; why.unshift("gioca <b>"+st.team+"</b>")}
-  if(it.time){sc+=1; why.push("inizia alle <b>"+it.time+"</b>")}
+  if(it.time){
+    const m=minutiDa(it.time,now);
+    if(m>=-TRA_POCO){ sc+=TV_ORA; why.push(m>=0?"è <b>appena iniziato</b> ("+it.time+")":"inizia <b>tra "+(-m)+" minuti</b>, alle "+it.time); }
+    else { sc+=TV_DOPO; why.push("inizia alle <b>"+it.time+"</b>"); }
+  }
   if(isFree(it)) why.push("è <b>gratis</b>");
   const gl=st.likes[it.g]||0; if(gl){sc+=gl*1.5; if(gl>0) why.push("ti sono piaciuti altri titoli <b>"+it.g.toLowerCase()+"</b>")}
   if(st.disliked.includes(it.t)) sc-=20;
@@ -87,7 +95,7 @@ export function candidates(
     // i titoli già visti non si propongono più, tranne le serie che si stanno seguendo
     if(st.seen.includes(it.t) && !serieOf(st,it)) return false;
     return true;
-  }).map(it=>({it,...score(it,st)})).sort((a,b)=>b.sc-a.sc);
+  }).map(it=>({it,...score(it,st,now)})).sort((a,b)=>b.sc-a.sc);
 }
 
 // "Cosa guardo?": se nulla sta nel tempo disponibile, ripiega ignorando la durata.

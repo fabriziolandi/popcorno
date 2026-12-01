@@ -180,7 +180,7 @@ def make(src, t, title, genre, extra, dur):
         else:
             it["w"] = ["solo", "coppia"] if g[0] in ("Horror", "Thriller", "Crime") else ["solo", "coppia", "amici"]
         if r:
-            it.update({"v": round(r.get("vote_average", 0), 1) if r.get("vote_count", 0) >= 10 else 0, "vc": r.get("vote_count", 0), "l": r.get("original_language") or "",
+            it.update({"v": round(r.get("vote_average", 0), 1) if r.get("vote_count", 0) >= 10 else 0, "vc": r.get("vote_count", 0), "pop": round(r.get("popularity", 0)), "l": r.get("original_language") or "",
                        "gs": gids[:3], "y": (r.get("release_date") or r.get("first_air_date") or "")[:4],
                        "p": r.get("poster_path") or "", "tmdb": f"{kind}/{r['id']}"})
             d = short(r.get("overview"))

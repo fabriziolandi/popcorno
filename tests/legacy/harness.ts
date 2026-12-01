@@ -131,6 +131,9 @@ export function loadLegacy(pal: LegacyPalinsesto = EMPTY_PALINSESTO, stasera?: o
     'if(it.w.length===1 && it.w[0]==="famiglia" && st.chi!=="famiglia") return false; if(it.kids && st.chi!=="famiglia" && st.tipo!=="cinema" && !cartoniOk()) return false; if(st.chi==="famiglia" && animazioneAdulti(it)) return false;', cd);
   once("function nextTimes(it){ const now=nowHM(); return [...new Set(filmShows(it).flatMap(s=>s.o))].filter(o=>o>=now).sort(); }",
     "function nextTimes(it){ const n=minSerata(nowHM()); return [...new Set(filmShows(it).flatMap(s=>s.o))].filter(o=>minSerata(o)>=n).sort((a,b)=>minSerata(a)-minSerata(b)); }");
+  // TV di stasera (1/12/2026), come score() in src/lib/scoring.ts: più punti a chi inizia entro mezz'ora.
+  once('if(it.time){sc+=1; why.push("inizia alle <b>"+it.time+"</b>")}',
+    'if(it.time){ const m=minutiDa(it.time); if(m>=-30){ sc+=1.5; why.push(m>=0?"è <b>appena iniziato</b> ("+it.time+")":"inizia <b>tra "+(-m)+" minuti</b>, alle "+it.time); } else { sc+=1; why.push("inizia alle <b>"+it.time+"</b>"); } }');
   // Voglie nuove (30/11/2026), come src/lib/genres.ts: lo stesso codice senza i tipi.
   once('umore:[["risate","😂","Ridere"],["emozione","🥹","Emozione"],["tensione","😬","Tensione"],["relax","😌","Relax"],["sport","⚽","Sport"]],', `  umore:[["risate","😂","Ridere"],["relax","😌","Rilassarmi"],["emozione","🥹","Emozionarmi"],["azione","💥","Adrenalina"],
     ["brivido","😱","Brivido"],["scoprire","🧠","Scoprire"],["evadere","🪐","Evadere"]],`);
