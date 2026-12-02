@@ -326,7 +326,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13021,
+"vc": 13023,
 "pop": 73,
 "l": "en",
 "gs": [
@@ -358,7 +358,7 @@
 "amici"
 ],
 "v": 7.2,
-"vc": 2725,
+"vc": 2726,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -455,7 +455,7 @@
 "coppia"
 ],
 "v": 6.2,
-"vc": 261,
+"vc": 262,
 "pop": 3,
 "l": "fr",
 "gs": [
@@ -737,7 +737,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 9654,
+"vc": 9655,
 "pop": 423,
 "l": "en",
 "gs": [
@@ -1336,7 +1336,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11211,
+"vc": 11212,
 "pop": 456,
 "l": "en",
 "gs": [
@@ -1697,7 +1697,7 @@
 "amici"
 ],
 "v": 6.7,
-"vc": 3855,
+"vc": 3856,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -1732,7 +1732,7 @@
 "amici"
 ],
 "v": 6.2,
-"vc": 3484,
+"vc": 3485,
 "pop": 18,
 "l": "en",
 "gs": [
@@ -1779,73 +1779,71 @@
 "d": "Stefano (Stefano Fresi), quarantenne precario e immaturo, vive in un paesino di montagna e fa un lavoro bizzarro: l'osservatore di arcobaleni. Alla morte del padre, mai…"
 },
 {
-"t": "Terminator Genisys",
+"t": "Fuga per la vittoria",
 "ty": "film",
 "s": "skyact",
 "time": "21:00",
-"dur": 125,
+"dur": 120,
 "m": [
-"tensione",
 "emozione"
 ],
-"g": "Fantascienza",
-"e": "🚀",
+"g": "Drammatico",
+"e": "🎭",
 "c": [
-"#0f2027",
-"#2c5364"
+"#41295a",
+"#2f0743"
 ],
 "w": [
 "solo",
 "coppia",
 "amici"
 ],
-"v": 6.0,
-"vc": 9337,
-"pop": 14,
+"v": 6.9,
+"vc": 1063,
+"pop": 5,
 "l": "en",
 "gs": [
-878,
-28,
-53
+18,
+10752
 ],
-"y": "2015",
-"p": "/5OFFIRECtbhSEsPv2Zpg8Txg4I0.jpg",
-"tmdb": "movie/87101",
-"d": "Nel 2029, John Connor, capo della resistenza umana, conduce la guerra contro le macchine. All'offensiva di Los Angeles, i timori di John sul futuro sconosciuto…"
+"y": "1981",
+"p": "/nFIOQ467y2it30PoQZAD1odryVI.jpg",
+"tmdb": "movie/17360",
+"d": "A Parigi nel 1943 un generale della Wehrmacht, appassionato di calcio, promuove una partita tra la nazionale tedesca e una squadra formata da prigionieri di guerra…"
 },
 {
-"t": "The Bourne Supremacy",
+"t": "Batman Begins",
 "ty": "film",
 "s": "skyact",
-"time": "23:05",
+"time": "23:00",
 "dur": 110,
 "m": [
-"tensione"
+"emozione"
 ],
-"g": "Azione",
-"e": "💥",
+"g": "Drammatico",
+"e": "🎭",
 "c": [
-"#cb2d3e",
-"#ef473a"
+"#41295a",
+"#2f0743"
 ],
 "w": [
 "solo",
 "coppia",
 "amici"
 ],
-"v": 7.3,
-"vc": 8603,
-"pop": 12,
+"v": 7.7,
+"vc": 23620,
+"pop": 27,
 "l": "en",
 "gs": [
-28,
 18,
-53
+80,
+28
 ],
-"y": "2004",
-"p": "/a52BeKWdXWkDOzYPHWFQ1kPGW2S.jpg",
-"tmdb": "movie/2502",
-"d": "Due anni fa sperava di essersi lasciato alle spalle quel passato che non poteva ricordare, ma che lo perseguitava con misteriose immagini di morte e violenza. Il destino…"
+"y": "2005",
+"p": "/2eNeMwCncDvcJZ4AqKndWX71wDc.jpg",
+"tmdb": "movie/272",
+"d": "Bruce Wayne, figlio di un illuminato filantropo di Gotham City, vede i suoi genitori assassinati da un rapinatore. Incapace di liberarsi del senso di colpa, inizia un…"
 },
 {
 "t": "The Interpreter",
@@ -2184,8 +2182,31 @@
 "t": "X Factor Daily 1^TV",
 "ty": "show",
 "s": "skyuno",
-"time": "20:40",
-"dur": 35,
+"time": "20:35",
+"dur": 40,
+"m": [
+"relax",
+"risate"
+],
+"w": [
+"famiglia",
+"coppia",
+"solo"
+],
+"g": "Intrattenimento",
+"e": "🎤",
+"c": [
+"#c31432",
+"#240b36"
+],
+"d": "Intrattenimento in prima serata su Sky Uno."
+},
+{
+"t": "X Factor - The Road to X Factor 1^TV",
+"ty": "show",
+"s": "skyuno",
+"time": "21:15",
+"dur": 95,
 "m": [
 "relax",
 "risate"
@@ -2554,6 +2575,9 @@
 "teams": [
 "Igor Gorgonzola Novara",
 "KS DevelopRes Rzeszów"
+],
+"also": [
+"dazn"
 ]
 },
 {
@@ -2798,32 +2822,6 @@
 "teams": [
 "MR",
 "Inter-Genoa Coppa Italia 26/27"
-]
-},
-{
-"t": "London Lions - Caledonia Gladiators",
-"ty": "sport",
-"s": "dazn",
-"time": "20:30",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"London Lions",
-"Caledonia Gladiators"
 ]
 }
 ]
