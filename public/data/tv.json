@@ -67,7 +67,7 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 317,
+"vc": 318,
 "pop": 2,
 "l": "fr",
 "gs": [
@@ -327,7 +327,7 @@
 ],
 "v": 7.9,
 "vc": 13021,
-"pop": 75,
+"pop": 73,
 "l": "en",
 "gs": [
 35
@@ -502,37 +502,39 @@
 "d": "Siamo nel 1946. Processato per l'omicidio della moglie e del suo amante, Andy, un bancario del New England, viene condannato a un doppio ergastolo e recluso nel…"
 },
 {
-"t": "Schegge di paura",
+"t": "Youth - La giovinezza",
 "ty": "film",
 "s": "iris",
 "time": "00:00",
 "dur": 110,
 "m": [
-"tensione"
+"risate",
+"relax"
 ],
-"g": "Crime",
-"e": "🕵️",
+"g": "Commedia",
+"e": "😂",
 "c": [
-"#232526",
-"#414345"
+"#f7971e",
+"#ffd200"
 ],
 "w": [
 "solo",
-"coppia"
+"coppia",
+"amici"
 ],
-"v": 7.7,
-"vc": 4305,
-"pop": 10,
-"l": "en",
+"v": 6.9,
+"vc": 2339,
+"pop": 5,
+"l": "it",
 "gs": [
-80,
+35,
 18,
-53
+10749
 ],
-"y": "1996",
-"p": "/rUMCzqmCD37YlDvVK6T44DP0zXw.jpg",
-"tmdb": "movie/1592",
-"d": "Per l'uccisione dell'arcivescovo di Chicago (79 coltellate) è arrestato un ragazzo (Norton) che fa parte del coro. Indizi schiaccianti. Il più pagato avvocato della…"
+"y": "2015",
+"p": "/bfJPsZDX4dbTM51X1yyPmZGEPIC.jpg",
+"tmdb": "movie/310593",
+"d": "In un elegante albergo ai piedi delle Alpi Fred e Mick, due vecchi amici alla soglia degli ottant’anni, trascorrono insieme una vacanza primaverile. Fred è un…"
 },
 {
 "t": "Overland",
@@ -583,7 +585,7 @@
 "ty": "film",
 "s": "raimovie",
 "time": "21:10",
-"dur": 100,
+"dur": 99,
 "m": [
 "tensione"
 ],
@@ -598,7 +600,7 @@
 "coppia"
 ],
 "v": 6.6,
-"vc": 1970,
+"vc": 1971,
 "pop": 6,
 "l": "en",
 "gs": [
@@ -614,7 +616,7 @@
 "t": "Immortals",
 "ty": "film",
 "s": "raimovie",
-"time": "22:50",
+"time": "22:49",
 "dur": 110,
 "m": [
 "emozione",
@@ -736,7 +738,7 @@
 ],
 "v": 8.4,
 "vc": 9654,
-"pop": 638,
+"pop": 423,
 "l": "en",
 "gs": [
 35
@@ -773,8 +775,8 @@
 "t": "Natale a Bramble House",
 "ty": "film",
 "s": "la5",
-"time": "21:15",
-"dur": 102,
+"time": "21:25",
+"dur": 103,
 "m": [
 "emozione"
 ],
@@ -1143,7 +1145,7 @@
 ],
 "v": 8.0,
 "vc": 138,
-"pop": 18,
+"pop": 16,
 "l": "fr",
 "gs": [
 18,
@@ -1248,7 +1250,7 @@
 "t": "Batwheels",
 "ty": "serie",
 "s": "cartoonito",
-"time": "21:00",
+"time": "21:05",
 "dur": 30,
 "m": [
 "risate",
@@ -1282,7 +1284,7 @@
 "t": "Simone",
 "ty": "serie",
 "s": "cartoonito",
-"time": "21:30",
+"time": "21:35",
 "dur": 10,
 "m": [
 "risate",
@@ -1368,7 +1370,7 @@
 "amici"
 ],
 "v": 6.2,
-"vc": 9150,
+"vc": 9152,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -1462,6 +1464,50 @@
 "d": "Documentario in prima serata su Rai Storia."
 },
 {
+"t": "Linea al TG",
+"ty": "show",
+"s": "raistoria",
+"time": "21:10",
+"dur": 50,
+"m": [
+"relax"
+],
+"w": [
+"famiglia",
+"coppia",
+"solo"
+],
+"g": "Documentario",
+"e": "🌍",
+"c": [
+"#56ab2f",
+"#a8e063"
+],
+"d": "Documentario in prima serata su Rai Storia."
+},
+{
+"t": "La TV nel pozzo",
+"ty": "show",
+"s": "raistoria",
+"time": "22:00",
+"dur": 110,
+"m": [
+"relax"
+],
+"w": [
+"famiglia",
+"coppia",
+"solo"
+],
+"g": "Documentario",
+"e": "🌍",
+"c": [
+"#56ab2f",
+"#a8e063"
+],
+"d": "Documentario in prima serata su Rai Storia."
+},
+{
 "t": "The Plane",
 "ty": "film",
 "s": "skycin1",
@@ -1515,7 +1561,7 @@
 "coppia"
 ],
 "v": 6.7,
-"vc": 1330,
+"vc": 1331,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -1687,7 +1733,7 @@
 ],
 "v": 6.2,
 "vc": 3484,
-"pop": 17,
+"pop": 18,
 "l": "en",
 "gs": [
 10751,
@@ -1788,7 +1834,7 @@
 "amici"
 ],
 "v": 7.3,
-"vc": 8601,
+"vc": 8603,
 "pop": 12,
 "l": "en",
 "gs": [
