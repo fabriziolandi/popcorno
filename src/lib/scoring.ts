@@ -29,7 +29,13 @@ export function maratonaOk(it: Item, st: Stasera): boolean {
 // TV di stasera (1/12/2026): un programma che inizia entro TRA_POCO minuti (o è appena iniziato) vale di più,
 // perché è la cosa da vedere adesso. Con la popolarità TMDB nella guida (scripts/guida.py) i programmi
 // in onda escono primi in circa 4 casi su 10 (prima 6 su 100): vedi docs/superpowers/specs/2026-12-01-tv-stasera.md.
-export const TRA_POCO = 30, TV_ORA = 0.75, TV_DOPO = 0.5;
+// 3/12/2026: le repliche (serie in TV uscite da più di REPLICA_ANNI anni: Friends, I Simpson...) prendono
+// al massimo REPLICA_POP punti di popolarità, altrimenti vincono ogni sera; per tenere la TV a circa 4 su 10
+// i punti a chi inizia a breve tornano su (+1,75 / +1).
+export const TRA_POCO = 30, TV_ORA = 1.75, TV_DOPO = 1;
+export const REPLICA_ANNI = 2, REPLICA_POP = 1;
+export const replica = (it: Item, now: Date = new Date()): boolean =>
+  !!it.time && it.ty==="serie" && Number(it.y) < now.getFullYear()-REPLICA_ANNI;
 // Sport: le partite e le gare importanti valgono di più, le voci generiche della guida meno (1/12/2026).
 export function sportPeso(it: Item): number {
   if(it.ty!=="sport") return 0;
@@ -68,7 +74,7 @@ export function score(it: Item, st: Stasera, now: Date = new Date()): { sc: numb
   if(ve){ sc+=(ve-6.5)*0.8; if(it.v!>=7.8 && ve>=7.3) why.push("ha un voto alto, <b>"+it.v+"</b>"); }
   if(inWatch(st,it)){ sc+=4; why.unshift("è nella tua lista <b>Da vedere</b>"); }
   const sr=serieOf(st,it); if(sr){ sc+=3; why.unshift("la stai seguendo: tocca a <b>"+epTxt(sr)+"</b>"); }
-  if(it.pop) sc+=Math.min(3,Math.log10(it.pop+1));
+  if(it.pop) sc+=Math.min(replica(it,now)?REPLICA_POP:3,Math.log10(it.pop+1));
   if(wantEssai(st) && isEssai(it) && it.v){ const ve=(it.v*(it.vc||0)+7*300)/((it.vc||0)+300); sc+=Math.min(ESSAI_MAX,(ve-7)*ESSAI_PESO); }
   if(wantEssai(st) && isEssai(it)){ if(allSrc(it).includes("mubi")) why.unshift("è nella selezione di <b>MUBI</b>"); else if(it.vc) why.unshift("è amato dalla critica (<b>"+it.vc+" voti</b>)"); }
   if(it.nuovo){ sc+=1; why.push("è appena uscito"); }

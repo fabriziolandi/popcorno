@@ -66,7 +66,11 @@ describe("filtro delle aree nelle proposte", () => {
     const { st, pal, extra, shows } = await ours({ umore: ["relax"], tempo: "999" });
     const tutti = candidates(pal, st, { shows, extra });
     const asia = candidates(pal, { ...st, aree: ["asia"] }, { shows, extra });
-    expect(asia.map((x) => x.it.t)).toEqual(tutti.filter((x) => passa(x, ["asia"])).map((x) => x.it.t));
+    // stessi titoli; l'ordine cambia solo perché film e serie senza lingua scendono (1/12/2026)
+    const attesi = tutti.filter((x) => passa(x, ["asia"]));
+    expect(asia.map((x) => x.it.t).sort()).toEqual(attesi.map((x) => x.it.t).sort());
+    const conLingua = (l: Scored[]) => l.filter((x) => x.it.l || !["film", "serie"].includes(x.it.ty)).map((x) => x.it.t);
+    expect(conLingua(asia)).toEqual(conLingua(attesi));
     expect(asia.some((x) => areaOf(x.it) === "asia")).toBe(true);
     expect(asia.some((x) => TOCCATI.has(x.it.ty) && areaOf(x.it) === null)).toBe(true);
     // lo sport si sceglie in "Cosa?" (dal 30/11/2026 non è più una voglia)
