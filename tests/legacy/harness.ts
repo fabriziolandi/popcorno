@@ -139,7 +139,7 @@ export function loadLegacy(pal: LegacyPalinsesto = EMPTY_PALINSESTO, stasera?: o
     "function nextTimes(it){ const n=minSerata(nowHM()); return [...new Set(filmShows(it).flatMap(s=>s.o))].filter(o=>minSerata(o)>=n).sort((a,b)=>minSerata(a)-minSerata(b)); }");
   // TV di stasera (1/12/2026), come score() in src/lib/scoring.ts: più punti a chi inizia entro mezz'ora.
   once('if(it.time){sc+=1; why.push("inizia alle <b>"+it.time+"</b>")}',
-    'if(it.time){ const m=minutiDa(it.time); if(m>=-30){ sc+=1.5; why.push(m>=0?"è <b>appena iniziato</b> ("+it.time+")":"inizia <b>tra "+(-m)+" minuti</b>, alle "+it.time); } else { sc+=1; why.push("inizia alle <b>"+it.time+"</b>"); } }');
+    'if(it.time){ const m=minutiDa(it.time); if(m>=-30){ sc+=0.75; why.push(m>=0?"è <b>appena iniziato</b> ("+it.time+")":"inizia <b>tra "+(-m)+" minuti</b>, alle "+it.time); } else { sc+=0.5; why.push("inizia alle <b>"+it.time+"</b>"); } }');
   // Problemi minori (1/12/2026), come src/lib/scoring.ts e src/lib/data.ts: peso dello sport, d'essai con tetto,
   // avviso per le città senza orari, titoli in alfabeti non latini. (L'area senza lingua: l'app vecchia non ha le aree.)
   once('if(it.teams && st.team!=="Nessuna" && it.teams.includes(st.team)){sc+=8; why.unshift("gioca <b>"+st.team+"</b>")}',

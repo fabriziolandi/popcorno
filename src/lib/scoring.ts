@@ -29,7 +29,7 @@ export function maratonaOk(it: Item, st: Stasera): boolean {
 // TV di stasera (1/12/2026): un programma che inizia entro TRA_POCO minuti (o è appena iniziato) vale di più,
 // perché è la cosa da vedere adesso. Con la popolarità TMDB nella guida (scripts/guida.py) i programmi
 // in onda escono primi in circa 4 casi su 10 (prima 6 su 100): vedi docs/superpowers/specs/2026-12-01-tv-stasera.md.
-export const TRA_POCO = 30, TV_ORA = 1.5, TV_DOPO = 1;
+export const TRA_POCO = 30, TV_ORA = 0.75, TV_DOPO = 0.5;
 // Sport: le partite e le gare importanti valgono di più, le voci generiche della guida meno (1/12/2026).
 export function sportPeso(it: Item): number {
   if(it.ty!=="sport") return 0;
