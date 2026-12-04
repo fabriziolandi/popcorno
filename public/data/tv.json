@@ -24,24 +24,26 @@
 },
 {
 "t": "Festival dello Zecchino d'Oro",
-"ty": "serie",
+"ty": "show",
 "s": "rai1",
 "time": "21:30",
 "dur": 170,
 "m": [
-"emozione"
+"relax",
+"risate"
 ],
-"g": "Cartoni",
-"e": "📺",
-"c": [
-"#614385",
-"#516395"
-],
-"kids": 1,
 "w": [
-"famiglia"
+"famiglia",
+"coppia",
+"solo"
 ],
-"d": "Serie in prima serata su Rai 1."
+"g": "Intrattenimento",
+"e": "🎤",
+"c": [
+"#c31432",
+"#240b36"
+],
+"d": "Intrattenimento in prima serata su Rai 1."
 },
 {
 "t": "Doc",
@@ -66,7 +68,7 @@
 ],
 "v": 7.8,
 "vc": 17,
-"pop": 23,
+"pop": 22,
 "l": "en",
 "gs": [
 18,
@@ -110,6 +112,40 @@
 "p": "/usqmtjFRjn5WJ6Vh2Ce8bzUfF1a.jpg",
 "tmdb": "tv/105845",
 "d": "Le vite degli inquilini di Palazzo Palladini si intrecciano come quelle di una grande famiglia. In questo vero e proprio condominio vecchio stile non si è solo vicini di…"
+},
+{
+"t": "Fuga in Normandia",
+"ty": "film",
+"s": "rai3",
+"time": "21:20",
+"dur": 160,
+"m": [
+"emozione"
+],
+"g": "Storico",
+"e": "📜",
+"c": [
+"#3e5151",
+"#decba4"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 6.7,
+"vc": 187,
+"pop": 5,
+"l": "en",
+"gs": [
+36,
+18,
+10752
+],
+"y": "2023",
+"p": "/4QtqIHc6PMtXDq4nE1WOZ5fg45E.jpg",
+"tmdb": "movie/944194",
+"d": "Ispirato a fatti realmente accaduti, il film mette in scena la “grande fuga” dell’ottantenne Bernie Jordan che, per il 70° anniversario dello sbarco in Normandia, scappa…"
 },
 {
 "t": "La ruota della fortuna",
@@ -221,7 +257,7 @@
 "amici"
 ],
 "v": 7.7,
-"vc": 21569,
+"vc": 21572,
 "pop": 25,
 "l": "en",
 "gs": [
@@ -255,7 +291,7 @@
 "amici"
 ],
 "v": 7.4,
-"vc": 19208,
+"vc": 19213,
 "pop": 51,
 "l": "en",
 "gs": [
@@ -336,7 +372,7 @@
 "amici"
 ],
 "v": 7.2,
-"vc": 11762,
+"vc": 11763,
 "pop": 4,
 "l": "en",
 "gs": [
@@ -417,7 +453,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13027,
+"vc": 13028,
 "pop": 72,
 "l": "en",
 "gs": [
@@ -483,7 +519,7 @@
 "amici"
 ],
 "v": 6.7,
-"vc": 16889,
+"vc": 16890,
 "pop": 15,
 "l": "en",
 "gs": [
@@ -583,7 +619,7 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 543,
+"vc": 544,
 "pop": 3,
 "l": "zh",
 "gs": [
@@ -617,7 +653,7 @@
 "amici"
 ],
 "v": 5.9,
-"vc": 1170,
+"vc": 1171,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -628,6 +664,39 @@
 "p": "/muqRVbqBPV5svZadE9e890EWrrE.jpg",
 "tmdb": "movie/749274",
 "d": "Cry Macho, adattamento cinematografico dell’omonimo romanzo di N. Richard Nash, racconta la storia di Mike Milo, un’ex stella del rodeo con un passato difficile che, per…"
+},
+{
+"t": "Cielo di piombo, ispettore Callaghan",
+"ty": "film",
+"s": "iris",
+"time": "23:10",
+"dur": 110,
+"m": [
+"tensione"
+],
+"g": "Crime",
+"e": "🕵️",
+"c": [
+"#232526",
+"#414345"
+],
+"w": [
+"solo",
+"coppia"
+],
+"v": 6.7,
+"vc": 1063,
+"pop": 4,
+"l": "en",
+"gs": [
+80,
+28,
+53
+],
+"y": "1976",
+"p": "/aMh3OtqrC6P0Q1SZRQxfLWUboyN.jpg",
+"tmdb": "movie/10649",
+"d": "Quando l'ispettore Harry Callaghan riesce a sventare una rapina con ostaggi in un negozio di liquori nel suo solito modo poco ortodosso, viene degradato e rispedito a…"
 },
 {
 "t": "Overland",
@@ -656,7 +725,7 @@
 "ty": "show",
 "s": "rai5",
 "time": "21:19",
-"dur": 200,
+"dur": 166,
 "m": [
 "relax"
 ],
@@ -749,30 +818,29 @@
 "m": [
 "tensione"
 ],
-"g": "Azione",
-"e": "💥",
+"g": "Crime",
+"e": "🕵️",
 "c": [
-"#cb2d3e",
-"#ef473a"
+"#232526",
+"#414345"
 ],
 "w": [
 "solo",
-"coppia",
-"amici"
+"coppia"
 ],
-"v": 7.8,
-"vc": 20,
-"pop": 8,
-"l": "it",
+"v": 7.2,
+"vc": 303,
+"pop": 32,
+"l": "de",
 "gs": [
-10759,
 80,
+9648,
 18
 ],
-"y": "2008",
-"p": "/iqpkxQLqxF7ZQUL6e4nAfLfprif.jpg",
-"tmdb": "tv/95926",
-"d": "Rex è stata una serie televisiva poliziesca di produzione italiana, sequel delle avventure della serie austriaca Il commissario Rex."
+"y": "1994",
+"p": "/rPBqVt6mFU0X5oBEMYPlfG568yN.jpg",
+"tmdb": "tv/994",
+"d": "Il commissario Rex (Kommissar Rex) è una serie televisiva poliziesca di produzione austriaca e tedesca.  La serie è incentrata sulle indagini svolte da una \"squadra…"
 },
 {
 "t": "Squadra Omicidi Barcellona",
@@ -917,7 +985,7 @@
 "amici"
 ],
 "v": 6.0,
-"vc": 2521,
+"vc": 2522,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -929,6 +997,42 @@
 "p": "/gJKHVjrugdHR1NhzBD9cnDsjgbG.jpg",
 "tmdb": "movie/12556",
 "d": "Connor Mead è un celebre fotografo di moda col vizio delle donne e della poligamia. Costretto suo malgrado a partecipare alle nozze del fratello minore, lo sciupafemmine…"
+},
+{
+"t": "In Sella All'avventura",
+"ty": "film",
+"s": "la5",
+"time": "23:04",
+"dur": 110,
+"m": [
+"emozione",
+"tensione"
+],
+"g": "Avventura",
+"e": "🗺️",
+"c": [
+"#f7971e",
+"#c94b4b"
+],
+"kids": 1,
+"w": [
+"famiglia",
+"coppia",
+"amici"
+],
+"v": 6.8,
+"vc": 36,
+"pop": 1,
+"l": "en",
+"gs": [
+12,
+10751,
+18
+],
+"y": "2018",
+"p": "/4NhR6k50ez0GgxOu2s1ImbtQiBi.jpg",
+"tmdb": "movie/537860",
+"d": "Lily, una ragazza di periferia, non è felice di dover passare l’estate nel ranch di sua zia, dove incontra Pistachio, un puledro scontroso e selvaggio. Una volta che…"
 },
 {
 "t": "Casa a prima vista",
@@ -1395,7 +1499,7 @@
 ],
 "v": 7.0,
 "vc": 22,
-"pop": 37,
+"pop": 40,
 "l": "en",
 "gs": [
 10762,
@@ -1857,7 +1961,7 @@
 "amici"
 ],
 "v": 5.3,
-"vc": 6998,
+"vc": 6999,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -1892,7 +1996,7 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 12800,
+"vc": 12802,
 "pop": 4,
 "l": "en",
 "gs": [
@@ -1992,7 +2096,7 @@
 "coppia"
 ],
 "v": 6.4,
-"vc": 6269,
+"vc": 6270,
 "pop": 8,
 "l": "en",
 "gs": [
@@ -2059,7 +2163,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 3132,
+"vc": 3133,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -2735,32 +2839,6 @@
 "teams": [
 "FREC",
 "Hungaroring - G1"
-]
-},
-{
-"t": "Leicester Riders - Sheffield Sharks",
-"ty": "sport",
-"s": "dazn",
-"time": "20:30",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"Leicester Riders",
-"Sheffield Sharks"
 ]
 }
 ]
