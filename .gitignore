@@ -49,3 +49,12 @@ dist/
 # Cache delle durate dei cataloghi (scripts/durate.py), nel workflow in actions/cache
 data/durate.json
 public/data/saghe.json
+
+# Video "Stasera in TV" (file generati)
+video/node_modules/
+video/public/voce/
+video/public/copione.json
+video/public/fonts/
+video/out/
+public/video/
+.video-scorta/

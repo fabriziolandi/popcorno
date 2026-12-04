@@ -1,0 +1,66 @@
+// Video "Stasera in TV" (4/12/2026): dalla guida di oggi il film consigliato in prima serata, 2 alternative
+// per voglie diverse e il copione (voce, testo a schermo, didascalia). Solo frasi a modello: niente LLM.
+// Vedi docs/superpowers/specs/2026-12-04-video-stasera-design.md
+import { MOODW, voglie } from "../src/lib/genres";
+import { votoPesato } from "../src/lib/scoring";
+import { isFree, SRC } from "../src/lib/sources";
+import type { Item } from "../src/lib/types";
+
+export type FilmVideo = { t: string; canale: string; ora: string; voto?: number; dur?: number; voglia: string; perche: string; e: string; c: [string, string] };
+export type Scena = { id: "gancio" | "principale" | "alt1" | "alt2" | "finale"; voce: string; testo: string; film?: FilmVideo };
+export type Copione = { data: string; scene: Scena[]; didascalia: string };
+
+export const DALLE = "20:30", ALLE = "21:45";
+const LINK = (src: string) => `https://popcorno.it/?utm_source=${src}&utm_campaign=stasera`;
+
+const adatto = (it: Item) =>
+  it.ty === "film" && !it.kids && !!it.time && it.time >= DALLE && it.time <= ALLE && !!SRC[it.s] && !it.t.includes("�");
+const punti = (it: Item) => votoPesato(it) + Math.min(3, Math.log10((it.pop || 0) + 1)) + (isFree(it) ? 1 : 0);
+const voglia = (it: Item) => voglie(it)[0] || "";
+
+/** Fino a 3 film: il primo è il consigliato, poi 2 alternative con voglie diverse quando possibile. */
+export function scegliFilm(items: Item[]): Item[] {
+  const ok = items.filter(adatto).sort((a, b) => punti(b) - punti(a));
+  const scelti: Item[] = [];
+  for (const it of ok) {
+    if (scelti.length === 3) break;
+    if (scelti.some((x) => x.t === it.t)) continue;
+    if (!scelti.length || !scelti.some((x) => voglia(x) === voglia(it))) scelti.push(it);
+  }
+  for (const it of ok) if (scelti.length < 3 && !scelti.includes(it) && !scelti.some((x) => x.t === it.t)) scelti.push(it);
+  return scelti;
+}
+
+const oraParlata = (o: string) => { const [h, m] = o.split(":").map(Number); return m ? `${h} e ${m}` : `${h}`; };
+const durata = (m: number) => {
+  const h = Math.floor(m / 60), r = m % 60;
+  const ore = h ? `${h} ${h === 1 ? "ora" : "ore"}` : "";
+  return [ore, r ? `${r} minuti` : ""].filter(Boolean).join(" e ");
+};
+const virgola = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",");
+
+function filmVideo(it: Item): FilmVideo {
+  const c = (it.c && it.c.length >= 2 ? [it.c[0], it.c[1]] : ["#2f377a", "#151a44"]) as [string, string];
+  return { t: it.t, canale: SRC[it.s].n, ora: it.time!, voglia: voglia(it), perche: MOODW[voglia(it)] || "", e: it.e || "🎬", c,
+    ...(it.v ? { voto: it.v } : {}), ...(it.dur ? { dur: it.dur } : {}) };
+}
+
+export function copione(pal: { data: string; items: Item[] }): Copione | null {
+  const scelti = scegliFilm(pal.items || []);
+  if (scelti.length < 2) return null;
+  const [p, ...alt] = scelti.map(filmVideo);
+  const scene: Scena[] = [{ id: "gancio", voce: "Non sai cosa guardare stasera? Te lo dico io.", testo: "Cosa guardi stasera? 🍿" }];
+  const perche = p.voglia ? `perfetto per ${MOODW[p.voglia]}` : "";
+  const fatti = [p.voto ? `ha voto ${virgola(p.voto)}` : "", p.dur ? `dura ${durata(p.dur)}` : ""].filter(Boolean).join(" e ");
+  scene.push({ id: "principale", film: p, testo: `${p.t} · ${p.ora} su ${p.canale}`,
+    voce: `Stasera ti consiglio ${p.t}, alle ${oraParlata(p.ora)} su ${p.canale}.` +
+      (fatti ? ` ${fatti[0].toUpperCase()}${fatti.slice(1)}${perche ? `: ${perche}.` : "."}` : perche ? ` ${perche[0].toUpperCase()}${perche.slice(1)}.` : "") });
+  alt.forEach((a, i) => scene.push({ id: i ? "alt2" : "alt1", film: a, testo: `${a.t} · ${a.ora} su ${a.canale}`,
+    voce: (a.voglia ? `Se vuoi ${MOODW[a.voglia]}: ` : "Oppure: ") + `${a.t}, alle ${oraParlata(a.ora)} su ${a.canale}.` }));
+  scene.push({ id: "finale", voce: "Non ti convince? Su popcorno punto it trovi quello giusto per te.", testo: "popcorno.it" });
+  const righe = [p, ...alt].map((f) => `${f.e} ${f.t} · ${f.ora} · ${f.canale}` + (f.voglia ? ` (per ${MOODW[f.voglia]})` : ""));
+  const didascalia = ["Cosa guardi stasera? 🍿", "", ...righe, "",
+    "Non ti convince? Popcorno trova quello giusto per te, gratis e senza account.",
+    `Instagram: ${LINK("instagram")}`, `TikTok: ${LINK("tiktok")}`, "", "#stasera #film #cosaguardo #tv #popcorno"].join("\n");
+  return { data: pal.data, scene, didascalia };
+}

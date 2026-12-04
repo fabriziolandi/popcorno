@@ -1,0 +1,84 @@
+// Video "Stasera in TV" (4/12/2026): scelta dei film e copione. Vedi docs/superpowers/specs/2026-12-04-video-stasera-design.md
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import type { Item } from "../src/lib/types";
+import { copione, scegliFilm } from "../video/scegli";
+
+const film = (t: string, time: string, p: Partial<Item> = {}): Item =>
+  ({ t, ty: "film", s: "iris", time, m: [], w: ["solo", "coppia"], g: "Drammatico", gs: [18], v: 7.5, vc: 2000, pop: 10, dur: 120, e: "🎬", c: ["#111111", "#222222"], ...p });
+const COMMEDIA = { g: "Commedia", gs: [35] }, AZIONE = { g: "Azione", gs: [28] };
+const pal = (items: Item[]) => ({ data: "2026-12-04", items });
+const parole = (s: string) => s.split(/\s+/).filter(Boolean).length;
+
+describe("scegliFilm", () => {
+  it("solo film di prima serata (20:30-21:45), niente serie, cartoni o titoli rotti", () => {
+    const l = scegliFilm([
+      film("Presto", "20:29"), film("Inizio", "20:30"), film("Fine", "21:45", COMMEDIA), film("Tardi", "21:46"),
+      film("Notte", "00:10"), film("Serie", "21:00", { ty: "serie" }), film("Cartone", "21:00", { kids: 1 }),
+      film("Cos'� l'amore?", "21:00"),
+    ]).map((x) => x.t);
+    expect(l.sort()).toEqual(["Fine", "Inizio"]);
+  });
+  it("a parità di voto vince il canale gratis", () => {
+    expect(scegliFilm([film("Sky", "21:00", { s: "skycin1" }), film("Iris", "21:00")])[0].t).toBe("Iris");
+  });
+  it("al massimo 3; le alternative hanno voglie diverse dal principale quando possibile", () => {
+    const l = scegliFilm([
+      film("Dramma 1", "21:00", { v: 8.5 }), film("Dramma 2", "21:00", { v: 8.4 }),
+      film("Risate", "21:00", { ...COMMEDIA, v: 7 }), film("Botte", "21:00", { ...AZIONE, v: 6.8 }),
+    ]).map((x) => x.t);
+    expect(l).toEqual(["Dramma 1", "Risate", "Botte"]);
+  });
+  it("se non ci sono voglie diverse si accetta la stessa", () => {
+    expect(scegliFilm([film("A", "21:00", { v: 8 }), film("B", "21:00", { v: 7 })]).map((x) => x.t)).toEqual(["A", "B"]);
+  });
+});
+
+describe("copione", () => {
+  it("con meno di 2 film: niente video", () => {
+    expect(copione(pal([film("Solo", "21:00")]))).toBeNull();
+    expect(copione(pal([]))).toBeNull();
+  });
+  it("scene nell'ordine giusto: 5 con 3 film, 4 con 2", () => {
+    const tre = copione(pal([film("A", "21:00"), film("B", "21:00", COMMEDIA), film("C", "21:00", AZIONE)]))!;
+    expect(tre.scene.map((s) => s.id)).toEqual(["gancio", "principale", "alt1", "alt2", "finale"]);
+    const due = copione(pal([film("A", "21:00"), film("B", "21:00", COMMEDIA)]))!;
+    expect(due.scene.map((s) => s.id)).toEqual(["gancio", "principale", "alt1", "finale"]);
+  });
+  it("il principale dice titolo, canale, ora, voto e durata", () => {
+    const c = copione(pal([film("Le ali della libertà", "21:13", { v: 8.7, dur: 167 }), film("B", "21:00", COMMEDIA)]))!;
+    const p = c.scene[1];
+    expect(p.voce).toContain("Le ali della libertà");
+    expect(p.voce).toContain("alle 21 e 13 su Iris");
+    expect(p.voce).toContain("voto 8,7");
+    expect(p.voce).toContain("2 ore e 47 minuti");
+    expect(p.film).toMatchObject({ t: "Le ali della libertà", canale: "Iris", ora: "21:13", voto: 8.7, dur: 167, perche: "emozionarti" });
+    expect(copione(pal([film("Tonda", "21:00", { v: 8.7 }), film("B", "21:00", COMMEDIA)]))!.scene[1].voce).toContain("alle 21 su Iris");
+  });
+  it("senza voto o durata non dice voto 0 né 0 minuti", () => {
+    const p = copione(pal([film("X", "21:00", { v: 0, dur: 0, pop: 100 }), film("B", "21:00", { ...COMMEDIA, v: 0 })]))!.scene[1];
+    expect(p.voce).not.toMatch(/voto|minuti|ore/);
+    expect(p.film?.voto).toBeUndefined();
+    expect(p.film?.dur).toBeUndefined();
+  });
+  it("le alternative dicono la voglia e l'orario", () => {
+    const c = copione(pal([film("A", "21:00"), film("Risate", "21:20", COMMEDIA)]))!;
+    expect(c.scene[2].voce).toBe("Se vuoi ridere: Risate, alle 21 e 20 su Iris.");
+  });
+  it("la didascalia ha i titoli, i link per Instagram e TikTok e gli hashtag", () => {
+    const d = copione(pal([film("A", "21:00"), film("B", "21:15", COMMEDIA), film("C", "21:30", { ...AZIONE, s: "rai4" })]))!.didascalia;
+    for (const x of ["A · 21:00 · Iris", "B · 21:15 · Iris", "C · 21:30 · Rai 4"]) expect(d).toContain(x);
+    expect(d).toContain("https://popcorno.it/?utm_source=instagram&utm_campaign=stasera");
+    expect(d).toContain("https://popcorno.it/?utm_source=tiktok&utm_campaign=stasera");
+    expect(d).toContain("#stasera #film #cosaguardo");
+  });
+  it("con la guida vera la voce dura tra 22 e 32 secondi", () => {
+    const vera = JSON.parse(readFileSync("tests/fixtures/oggi-video.json", "utf8"));
+    const c = copione(vera)!;
+    expect(c).not.toBeNull();
+    // edge-tts it-IT-DiegoNeural a +12% legge circa 2,5 parole al secondo (misura del 4/12)
+    const sec = c.scene.reduce((a, s) => a + parole(s.voce), 0) / 2.5;
+    expect(sec).toBeGreaterThan(22);
+    expect(sec).toBeLessThan(32);
+  });
+});
