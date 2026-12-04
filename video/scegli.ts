@@ -6,7 +6,7 @@ import { votoPesato } from "../src/lib/scoring";
 import { isFree, SRC } from "../src/lib/sources";
 import type { Item } from "../src/lib/types";
 
-export type FilmVideo = { t: string; canale: string; ora: string; voto?: number; dur?: number; voglia: string; e: string; c: [string, string] };
+export type FilmVideo = { t: string; canale: string; ora: string; voto?: number; dur?: number; voglia: string; perche: string; e: string; c: [string, string] };
 export type Scena = { id: "gancio" | "principale" | "alt1" | "alt2" | "finale"; voce: string; testo: string; film?: FilmVideo };
 export type Copione = { data: string; scene: Scena[]; didascalia: string };
 
@@ -41,7 +41,7 @@ const virgola = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",")
 
 function filmVideo(it: Item): FilmVideo {
   const c = (it.c && it.c.length >= 2 ? [it.c[0], it.c[1]] : ["#2f377a", "#151a44"]) as [string, string];
-  return { t: it.t, canale: SRC[it.s].n, ora: it.time!, voglia: voglia(it), e: it.e || "🎬", c,
+  return { t: it.t, canale: SRC[it.s].n, ora: it.time!, voglia: voglia(it), perche: MOODW[voglia(it)] || "", e: it.e || "🎬", c,
     ...(it.v ? { voto: it.v } : {}), ...(it.dur ? { dur: it.dur } : {}) };
 }
 

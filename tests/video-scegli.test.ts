@@ -52,7 +52,7 @@ describe("copione", () => {
     expect(p.voce).toContain("alle 21 e 13 su Iris");
     expect(p.voce).toContain("voto 8,7");
     expect(p.voce).toContain("2 ore e 47 minuti");
-    expect(p.film).toMatchObject({ t: "Le ali della libertà", canale: "Iris", ora: "21:13", voto: 8.7, dur: 167 });
+    expect(p.film).toMatchObject({ t: "Le ali della libertà", canale: "Iris", ora: "21:13", voto: 8.7, dur: 167, perche: "emozionarti" });
     expect(copione(pal([film("Tonda", "21:00", { v: 8.7 }), film("B", "21:00", COMMEDIA)]))!.scene[1].voce).toContain("alle 21 su Iris");
   });
   it("senza voto o durata non dice voto 0 né 0 minuti", () => {
