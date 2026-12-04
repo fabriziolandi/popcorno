@@ -153,14 +153,28 @@ jobs:
       # nel repository. Se fallisce (voce o Chrome), il sito si pubblica lo stesso, senza video.
       - name: Voce del video (edge-tts, mutagen; servono anche ai test)
         run: python3 -m pip install -q -r video/requirements.txt
+      # L'ultimo video buono di oggi (solo di oggi: la chiave ha la data), se questo giro non riesce a rifarlo.
+      - name: Video di stasera (scorta di oggi)
+        uses: actions/cache/restore@v4
+        with:
+          path: .video-scorta
+          key: video-${{ steps.oggi.outputs.d }}-${{ github.run_id }}
+          restore-keys: video-${{ steps.oggi.outputs.d }}-
       - name: Video di stasera (Instagram e TikTok)
+        id: video
         continue-on-error: true
         timeout-minutes: 10
         run: |
           sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
           npm ci --prefix video
-          npx tsx video/genera.ts
+          bash video/pubblica.sh .video-scorta
           ls -la public/video
+      - name: Video di stasera (salva la scorta)
+        if: steps.video.outcome == 'success' && hashFiles('.video-scorta/stasera.mp4') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .video-scorta
+          key: video-${{ steps.oggi.outputs.d }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Test
         run: npm test
       - name: Build
