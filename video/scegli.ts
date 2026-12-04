@@ -8,10 +8,18 @@ import type { Item } from "../src/lib/types";
 
 export type FilmVideo = { t: string; canale: string; ora: string; voto?: number; dur?: number; voglia: string; perche: string; e: string; c: [string, string] };
 export type Scena = { id: "gancio" | "principale" | "alt1" | "alt2" | "finale"; voce: string; testo: string; film?: FilmVideo };
-export type Copione = { data: string; scene: Scena[]; didascalia: string };
+export type Copione = { data: string; scene: Scena[]; didascalia: string; hashtag: string };
 
 export const DALLE = "20:30", ALLE = "21:45";
-const LINK = (src: string) => `https://popcorno.it/?utm_source=${src}&utm_campaign=stasera`;
+// Hashtag (4/12/2026): fissi, poi canali e film della sera; solo lettere e cifre minuscole, senza accenti.
+export const HASHTAG_FISSI = ["#cosaguardare", "#stasera", "#filmdavedere", "#consiglifilm", "#filmintv", "#popcorno"];
+export const HASHTAG_MAX = 15, HASHTAG_TITOLO_MAX = 22;
+const tag = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+export function hashtag(films: FilmVideo[]): string {
+  const titoli = films.map((f) => tag(f.t)).filter((x) => x.length >= 3 && x.length <= HASHTAG_TITOLO_MAX);
+  const canali = films.map((f) => tag(f.canale)).filter((x) => x.length >= 2);
+  return [...new Set([...HASHTAG_FISSI, ...titoli.map((x) => "#" + x), ...canali.map((x) => "#" + x)])].slice(0, HASHTAG_MAX).join(" ");
+}
 
 const adatto = (it: Item) =>
   it.ty === "film" && !it.kids && !!it.time && it.time >= DALLE && it.time <= ALLE && !!SRC[it.s] && !it.t.includes("�");
@@ -58,9 +66,9 @@ export function copione(pal: { data: string; items: Item[] }): Copione | null {
   alt.forEach((a, i) => scene.push({ id: i ? "alt2" : "alt1", film: a, testo: `${a.t} · ${a.ora} su ${a.canale}`,
     voce: (a.voglia ? `Se vuoi ${MOODW[a.voglia]}: ` : "Oppure: ") + `${a.t}, alle ${oraParlata(a.ora)} su ${a.canale}.` }));
   scene.push({ id: "finale", voce: "Non ti convince? Su popcorno punto it trovi quello giusto per te.", testo: "popcorno.it" });
-  const righe = [p, ...alt].map((f) => `${f.e} ${f.t} · ${f.ora} · ${f.canale}` + (f.voglia ? ` (per ${MOODW[f.voglia]})` : ""));
+  const righe = [p, ...alt].map((f) => `${f.e} ${f.t} · ${f.ora} · ${f.canale}` + (f.perche ? ` (se vuoi ${f.perche})` : ""));
+  const tags = hashtag([p, ...alt]);
   const didascalia = ["Cosa guardi stasera? 🍿", "", ...righe, "",
-    "Non ti convince? Popcorno trova quello giusto per te, gratis e senza account.",
-    `Instagram: ${LINK("instagram")}`, `TikTok: ${LINK("tiktok")}`, "", "#stasera #film #cosaguardo #tv #popcorno"].join("\n");
-  return { data: pal.data, scene, didascalia };
+    "Non ti convince? Su popcorno.it trovi quello giusto per te, gratis e senza account: link in bio 👆", "", tags].join("\n");
+  return { data: pal.data, scene, didascalia, hashtag: tags };
 }

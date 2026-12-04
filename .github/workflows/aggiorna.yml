@@ -46,7 +46,9 @@ jobs:
             video/package-lock.json
       - name: Data di oggi
         id: oggi
-        run: echo "d=$(TZ=Europe/Rome date +%F)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "d=$(TZ=Europe/Rome date +%F)" >> "$GITHUB_OUTPUT"
+          echo "h=$(TZ=Europe/Rome date +%H)" >> "$GITHUB_OUTPUT"
 
       - name: Guida TV di oggi (in chiaro, Sky, sport)
         if: github.event_name != 'push'
@@ -175,6 +177,32 @@ jobs:
         with:
           path: .video-scorta
           key: video-${{ steps.oggi.outputs.d }}-${{ github.run_id }}-${{ github.run_attempt }}
+      # Un'email al giorno all'utente con il video, il link e la didascalia con gli hashtag (video/mail.ts), dal primo
+      # giro dopo le 14 (di solito quello delle 15:10) in cui il video è riuscito. Senza i secret non invia.
+      - name: Email del video (già inviata oggi?)
+        id: mail_oggi
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@v4
+        with:
+          path: .mail-inviata
+          key: mail-${{ steps.oggi.outputs.d }}
+          lookup-only: true
+      - name: Email del video (Instagram e TikTok)
+        id: mail
+        if: github.ref == 'refs/heads/main' && steps.video.outcome == 'success' && steps.mail_oggi.outputs.cache-hit != 'true' && steps.oggi.outputs.h >= '14'
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          npx tsx video/mail.ts
+          if [ -n "$RESEND_API_KEY" ] && [ -n "$MAIL_TO" ] && [ -f public/video/stasera.mp4 ]; then mkdir -p .mail-inviata && date > .mail-inviata/ok; fi
+      - name: Email del video (segna come inviata)
+        if: steps.mail.outcome == 'success' && hashFiles('.mail-inviata/ok') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .mail-inviata
+          key: mail-${{ steps.oggi.outputs.d }}
       - name: Test
         run: npm test
       - name: Build

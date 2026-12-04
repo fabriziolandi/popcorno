@@ -65,12 +65,24 @@ describe("copione", () => {
     const c = copione(pal([film("A", "21:00"), film("Risate", "21:20", COMMEDIA)]))!;
     expect(c.scene[2].voce).toBe("Se vuoi ridere: Risate, alle 21 e 20 su Iris.");
   });
-  it("la didascalia ha i titoli, i link per Instagram e TikTok e gli hashtag", () => {
-    const d = copione(pal([film("A", "21:00"), film("B", "21:15", COMMEDIA), film("C", "21:30", { ...AZIONE, s: "rai4" })]))!.didascalia;
+  it("la didascalia ha i titoli, 'link in bio' (nei post i link non si cliccano) e gli hashtag", () => {
+    const c = copione(pal([film("A", "21:00"), film("B", "21:15", COMMEDIA), film("C", "21:30", { ...AZIONE, s: "rai4" })]))!;
+    const d = c.didascalia;
     for (const x of ["A · 21:00 · Iris", "B · 21:15 · Iris", "C · 21:30 · Rai 4"]) expect(d).toContain(x);
-    expect(d).toContain("https://popcorno.it/?utm_source=instagram&utm_campaign=stasera");
-    expect(d).toContain("https://popcorno.it/?utm_source=tiktok&utm_campaign=stasera");
-    expect(d).toContain("#stasera #film #cosaguardo");
+    expect(d).toContain("link in bio");
+    expect(d).not.toContain("https://");
+    expect(d.trim().split(String.fromCharCode(10)).at(-1)).toBe(c.hashtag);
+  });
+  it("hashtag: fissi, dei canali e dei film con titolo corto, senza accenti né doppioni, al massimo 15", () => {
+    const c = copione(pal([film("Le ali della libertà", "21:13"), film("Fuga in Normandia", "21:20", { ...COMMEDIA, s: "rai3" }),
+      film("Harry Potter e l'ordine della fenice", "21:23", { ...AZIONE, s: "i1" })]))!;
+    const h = c.hashtag.split(" ");
+    for (const x of ["#cosaguardare", "#stasera", "#filmdavedere", "#consiglifilm", "#filmintv", "#popcorno",
+      "#iris", "#rai3", "#italia1", "#lealidellaliberta", "#fugainnormandia"]) expect(h).toContain(x);
+    expect(h.some((x) => x.startsWith("#harrypotter"))).toBe(false);
+    expect(new Set(h).size).toBe(h.length);
+    expect(h.length).toBeLessThanOrEqual(15);
+    expect(h.every((x) => /^#[a-z0-9]+$/.test(x))).toBe(true);
   });
   it("con la guida vera la voce dura tra 22 e 32 secondi", () => {
     const vera = JSON.parse(readFileSync("tests/fixtures/oggi-video.json", "utf8"));
