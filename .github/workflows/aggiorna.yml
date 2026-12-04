@@ -41,6 +41,9 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            video/package-lock.json
       - name: Data di oggi
         id: oggi
         run: echo "d=$(TZ=Europe/Rome date +%F)" >> "$GITHUB_OUTPUT"
@@ -145,6 +148,19 @@ jobs:
           git pull --rebase --autostash "$repo" main && git push "$repo" HEAD:main
 
       - run: npm ci
+      # Video "Stasera in TV" per Instagram e TikTok (docs/superpowers/specs/2026-12-04-video-stasera-design.md):
+      # popcorno.it/video/stasera.mp4 e stasera.txt. Si rifà a ogni pubblicazione, perché public/video/ non è
+      # nel repository. Se fallisce (voce o Chrome), il sito si pubblica lo stesso, senza video.
+      - name: Voce del video (edge-tts, mutagen; servono anche ai test)
+        run: python3 -m pip install -q -r video/requirements.txt
+      - name: Video di stasera (Instagram e TikTok)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+          npm ci --prefix video
+          npx tsx video/genera.ts
+          ls -la public/video
       - name: Test
         run: npm test
       - name: Build
