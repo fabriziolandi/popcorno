@@ -121,8 +121,8 @@
 "coppia"
 ],
 "v": 6.6,
-"vc": 8318,
-"pop": 11,
+"vc": 8320,
+"pop": 12,
 "l": "en",
 "gs": [
 53,
@@ -267,7 +267,7 @@
 "amici"
 ],
 "v": 7.7,
-"vc": 23638,
+"vc": 23642,
 "pop": 26,
 "l": "en",
 "gs": [
@@ -371,7 +371,7 @@
 "amici"
 ],
 "v": 5.9,
-"vc": 626,
+"vc": 627,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -405,7 +405,7 @@
 "amici"
 ],
 "v": 7.3,
-"vc": 8611,
+"vc": 8613,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -571,7 +571,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 1800,
+"vc": 1801,
 "pop": 6,
 "l": "en",
 "gs": [
@@ -633,7 +633,7 @@
 "ty": "film",
 "s": "raimovie",
 "time": "21:10",
-"dur": 170,
+"dur": 169,
 "m": [
 "emozione"
 ],
@@ -661,38 +661,6 @@
 "p": "/kFyUFXX9dx5sXRYCqjXaM6z1zii.jpg",
 "tmdb": "movie/8741",
 "d": "Il film è tratto dall'omonimo romanzo di James Jones, vero reduce della guerra nel Pacifico ambientata durante la campagna americana a Guadalcanal tra il 1942 e il 1943,…"
-},
-{
-"t": "Taxi Driver",
-"ty": "film",
-"s": "raimovie",
-"time": "00:00",
-"dur": 110,
-"m": [
-"tensione"
-],
-"g": "Crime",
-"e": "🕵️",
-"c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 8.1,
-"vc": 14102,
-"pop": 18,
-"l": "en",
-"gs": [
-80,
-18
-],
-"y": "1976",
-"p": "/nun5m5ZnR5aSQPPpQdD38QvBHI9.jpg",
-"tmdb": "movie/103",
-"d": "New York: Travis Bickle, veterano del Vietnam in congedo, soffre d'insonnia e decide di impegnare le proprie notti facendo il tassista. Completamente disadattato ma…"
 },
 {
 "t": "Una piccola formalità",
@@ -767,7 +735,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 11383,
+"vc": 11385,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -1387,7 +1355,7 @@
 "coppia"
 ],
 "v": 5.9,
-"vc": 2308,
+"vc": 2309,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -1619,7 +1587,7 @@
 "amici"
 ],
 "v": 7.4,
-"vc": 6963,
+"vc": 6964,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -1652,7 +1620,7 @@
 "coppia"
 ],
 "v": 8.0,
-"vc": 27076,
+"vc": 27077,
 "pop": 26,
 "l": "en",
 "gs": [
@@ -1791,7 +1759,7 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 15421,
+"vc": 15422,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -1825,7 +1793,7 @@
 "amici"
 ],
 "v": 6.3,
-"vc": 6404,
+"vc": 6406,
 "pop": 9,
 "l": "en",
 "gs": [
@@ -1893,7 +1861,7 @@
 "amici"
 ],
 "v": 7.2,
-"vc": 17644,
+"vc": 17647,
 "pop": 15,
 "l": "en",
 "gs": [
@@ -2031,7 +1999,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 12418,
+"vc": 12420,
 "pop": 14,
 "l": "en",
 "gs": [
@@ -2257,7 +2225,7 @@
 ],
 "v": 7.7,
 "vc": 311,
-"pop": 1526,
+"pop": 751,
 "l": "en",
 "gs": [
 18
