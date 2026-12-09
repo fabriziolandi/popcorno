@@ -126,8 +126,8 @@
 "t": "La ruota della fortuna",
 "ty": "show",
 "s": "c5",
-"time": "20:38",
-"dur": 42,
+"time": "20:35",
+"dur": 45,
 "m": [
 "relax",
 "risate"
@@ -150,7 +150,7 @@
 "ty": "show",
 "s": "c5",
 "time": "21:20",
-"dur": 233,
+"dur": 236,
 "m": [
 "relax",
 "risate"
@@ -222,7 +222,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 6675,
+"vc": 6676,
 "pop": 26,
 "l": "en",
 "gs": [
@@ -256,7 +256,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 8093,
+"vc": 8094,
 "pop": 3,
 "l": "en",
 "gs": [
@@ -390,8 +390,8 @@
 "coppia"
 ],
 "v": 6.5,
-"vc": 6598,
-"pop": 8,
+"vc": 6599,
+"pop": 10,
 "l": "en",
 "gs": [
 53,
@@ -585,7 +585,7 @@
 "coppia"
 ],
 "v": 7.7,
-"vc": 4320,
+"vc": 4322,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -696,8 +696,8 @@
 "coppia"
 ],
 "v": 7.6,
-"vc": 6477,
-"pop": 17,
+"vc": 6478,
+"pop": 18,
 "l": "en",
 "gs": [
 53,
@@ -870,7 +870,7 @@
 "t": "Downton Abbey",
 "ty": "film",
 "s": "la5",
-"time": "21:15",
+"time": "21:16",
 "dur": 135,
 "m": [
 "emozione"
@@ -1323,45 +1323,11 @@
 "d": "Bing è un coniglietto di età prescolare che in ogni episodio affronta sfide che sembrano alla sua portata, ma che, al contrario, si rivelano spesso più grandi di lui.…"
 },
 {
-"t": "Batwheels",
-"ty": "serie",
-"s": "cartoonito",
-"time": "21:00",
-"dur": 30,
-"m": [
-"risate",
-"relax"
-],
-"g": "Per bambini",
-"e": "🧸",
-"c": [
-"#56ccf2",
-"#2f80ed"
-],
-"kids": 1,
-"w": [
-"famiglia"
-],
-"v": 7.0,
-"vc": 22,
-"pop": 51,
-"l": "en",
-"gs": [
-10762,
-16,
-35
-],
-"y": "2022",
-"p": "/nDNUuNNoFaZFNjSwWCG5XwaOf9f.jpg",
-"tmdb": "tv/155780",
-"d": "Quando i veicoli di Batman, Robin e Batgirl prendono vita, Gotham City si arricchisce di una giovane squadra anticrimine pronta a entrare in pista per mille avventure!"
-},
-{
 "t": "Simone",
 "ty": "serie",
 "s": "cartoonito",
-"time": "21:30",
-"dur": 10,
+"time": "21:20",
+"dur": 15,
 "m": [
 "risate",
 "emozione"
@@ -1412,8 +1378,8 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11232,
-"pop": 1281,
+"vc": 11234,
+"pop": 1052,
 "l": "en",
 "gs": [
 16,
@@ -1444,8 +1410,8 @@
 "coppia"
 ],
 "v": 6.6,
-"vc": 6939,
-"pop": 10,
+"vc": 6940,
+"pop": 12,
 "l": "en",
 "gs": [
 27,
@@ -1633,7 +1599,7 @@
 "coppia"
 ],
 "v": 6.5,
-"vc": 282,
+"vc": 281,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -1700,7 +1666,7 @@
 "amici"
 ],
 "v": 8.2,
-"vc": 14726,
+"vc": 14727,
 "pop": 27,
 "l": "en",
 "gs": [
@@ -1802,7 +1768,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 25158,
+"vc": 25161,
 "pop": 31,
 "l": "en",
 "gs": [
@@ -2136,7 +2102,7 @@
 "coppia"
 ],
 "v": 7.3,
-"vc": 10441,
+"vc": 10442,
 "pop": 23,
 "l": "en",
 "gs": [
@@ -2557,7 +2523,7 @@
 "t": "ATP Finals · Zverev - Alcaraz Singolare: Finale Tennis:",
 "ty": "sport",
 "s": "now",
-"time": "21:00",
+"time": "20:50",
 "dur": 110,
 "m": [
 "sport"
@@ -2772,7 +2738,7 @@
 ]
 },
 {
-"t": "Cbf Balducci Hr Macerata - Igor Gorgonzola Novara",
+"t": "ChorusLife Volley Bergamo - Il Bisonte Firenze",
 "ty": "sport",
 "s": "dazn",
 "time": "20:30",
@@ -2793,8 +2759,8 @@
 ],
 "d": "In diretta su DAZN.",
 "teams": [
-"Cbf Balducci Hr Macerata",
-"Igor Gorgonzola Novara"
+"ChorusLife Volley Bergamo",
+"Il Bisonte Firenze"
 ]
 }
 ]
