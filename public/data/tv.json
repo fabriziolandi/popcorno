@@ -256,7 +256,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 8094,
+"vc": 8095,
 "pop": 3,
 "l": "en",
 "gs": [
@@ -390,7 +390,7 @@
 "coppia"
 ],
 "v": 6.5,
-"vc": 6599,
+"vc": 6600,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -488,7 +488,7 @@
 "coppia"
 ],
 "v": 6.9,
-"vc": 3370,
+"vc": 3371,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -1378,7 +1378,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11234,
+"vc": 11236,
 "pop": 1052,
 "l": "en",
 "gs": [
@@ -1410,7 +1410,7 @@
 "coppia"
 ],
 "v": 6.6,
-"vc": 6940,
+"vc": 6941,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -2738,7 +2738,7 @@
 ]
 },
 {
-"t": "ChorusLife Volley Bergamo - Il Bisonte Firenze",
+"t": "Laica Cioccolato Uyba - Granda Volley Cuneo",
 "ty": "sport",
 "s": "dazn",
 "time": "20:30",
@@ -2759,8 +2759,8 @@
 ],
 "d": "In diretta su DAZN.",
 "teams": [
-"ChorusLife Volley Bergamo",
-"Il Bisonte Firenze"
+"Laica Cioccolato Uyba",
+"Granda Volley Cuneo"
 ]
 }
 ]
