@@ -697,7 +697,7 @@
 "coppia"
 ],
 "v": 7.2,
-"vc": 304,
+"vc": 305,
 "pop": 37,
 "l": "de",
 "gs": [
@@ -2566,6 +2566,32 @@
 "teams": [
 "Milan",
 "Sunderland"
+]
+},
+{
+"t": "Bayer Leverkusen - Besiktas",
+"ty": "sport",
+"s": "now",
+"time": "20:55",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Sport",
+"e": "🏟️",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su Sky Sport.",
+"teams": [
+"Bayer Leverkusen",
+"Besiktas"
 ]
 },
 {
