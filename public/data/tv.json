@@ -68,7 +68,7 @@
 ],
 "v": 7.8,
 "vc": 17,
-"pop": 27,
+"pop": 25,
 "l": "en",
 "gs": [
 18,
@@ -114,38 +114,39 @@
 "d": "Le vite degli inquilini di Palazzo Palladini si intrecciano come quelle di una grande famiglia. In questo vero e proprio condominio vecchio stile non si è solo vicini di…"
 },
 {
-"t": "Fuga in Normandia",
+"t": "La stranezza",
 "ty": "film",
 "s": "rai3",
 "time": "21:20",
 "dur": 105,
 "m": [
-"emozione"
+"risate",
+"relax"
 ],
-"g": "Storico",
-"e": "📜",
+"g": "Commedia",
+"e": "😂",
 "c": [
-"#3e5151",
-"#decba4"
+"#f7971e",
+"#ffd200"
 ],
 "w": [
 "solo",
 "coppia",
 "amici"
 ],
-"v": 6.7,
-"vc": 194,
-"pop": 4,
-"l": "en",
+"v": 6.9,
+"vc": 368,
+"pop": 1,
+"l": "it",
 "gs": [
+35,
 36,
-18,
-10752
+18
 ],
-"y": "2023",
-"p": "/4QtqIHc6PMtXDq4nE1WOZ5fg45E.jpg",
-"tmdb": "movie/944194",
-"d": "Ispirato a fatti realmente accaduti, il film mette in scena la “grande fuga” dell’ottantenne Bernie Jordan che, per il 70° anniversario dello sbarco in Normandia, scappa…"
+"y": "2022",
+"p": "/gtIhBUq4lnJrZyjuAkshXxW6Txi.jpg",
+"tmdb": "movie/930921",
+"d": "1920. In Sicilia per un breve soggiorno, Luigi Pirandello s’imbatte in un imprevisto che lo porterà a incontrare due singolari figure di teatranti, Onofrio \"Nofrio\"…"
 },
 {
 "t": "La ruota della fortuna",
@@ -257,7 +258,7 @@
 "amici"
 ],
 "v": 7.7,
-"vc": 21576,
+"vc": 21579,
 "pop": 23,
 "l": "en",
 "gs": [
@@ -336,7 +337,7 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 15022,
+"vc": 15023,
 "pop": 15,
 "l": "en",
 "gs": [
@@ -460,7 +461,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 8824,
+"vc": 8825,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -627,7 +628,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 3386,
+"vc": 3387,
 "pop": 9,
 "l": "en",
 "gs": [
@@ -771,7 +772,7 @@
 "amici"
 ],
 "v": 6.0,
-"vc": 1206,
+"vc": 1207,
 "pop": 6,
 "l": "en",
 "gs": [
@@ -893,7 +894,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 9686,
+"vc": 9687,
 "pop": 155,
 "l": "en",
 "gs": [
@@ -1382,7 +1383,7 @@
 ],
 "v": 7.0,
 "vc": 22,
-"pop": 49,
+"pop": 42,
 "l": "en",
 "gs": [
 10762,
@@ -1450,7 +1451,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11238,
+"vc": 11239,
 "pop": 684,
 "l": "en",
 "gs": [
@@ -1681,7 +1682,7 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 4801,
+"vc": 4803,
 "pop": 14,
 "l": "en",
 "gs": [
@@ -1850,7 +1851,7 @@
 "amici"
 ],
 "v": 6.2,
-"vc": 9605,
+"vc": 9607,
 "pop": 4,
 "l": "en",
 "gs": [
@@ -1884,7 +1885,7 @@
 "amici"
 ],
 "v": 7.2,
-"vc": 3408,
+"vc": 3409,
 "pop": 25,
 "l": "en",
 "gs": [
@@ -1984,7 +1985,7 @@
 "coppia"
 ],
 "v": 7.3,
-"vc": 9603,
+"vc": 9604,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -2185,7 +2186,7 @@
 "amici"
 ],
 "v": 7.2,
-"vc": 3193,
+"vc": 3195,
 "pop": 19,
 "l": "en",
 "gs": [
@@ -2275,7 +2276,7 @@
 "coppia"
 ],
 "v": 7.0,
-"vc": 432,
+"vc": 434,
 "pop": 17,
 "l": "en",
 "gs": [
@@ -2410,7 +2411,7 @@
 "coppia"
 ],
 "v": 8.0,
-"vc": 4441,
+"vc": 4443,
 "pop": 2097,
 "l": "en",
 "gs": [
@@ -2797,32 +2798,6 @@
 "teams": [
 "CIRT",
 "Brunello  - Power Stage"
-]
-},
-{
-"t": "Newcastle Eagles - Liverpool",
-"ty": "sport",
-"s": "dazn",
-"time": "20:30",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"Newcastle Eagles",
-"Liverpool"
 ]
 }
 ]
