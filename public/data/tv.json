@@ -23,111 +23,75 @@
 "d": "Intrattenimento in prima serata su Rai 1."
 },
 {
-"t": "Sarà Sanremo",
+"t": "Ballando con le Stelle",
 "ty": "show",
 "s": "rai1",
 "time": "21:30",
-"dur": 165,
+"dur": 150,
 "m": [
 "relax",
-"emozione"
+"risate"
 ],
 "w": [
 "famiglia",
 "coppia",
 "solo"
 ],
-"g": "Musica",
-"e": "🎵",
+"g": "Intrattenimento",
+"e": "🎤",
 "c": [
 "#c31432",
 "#240b36"
 ],
-"d": "Musica in prima serata su Rai 1."
+"d": "Intrattenimento in prima serata su Rai 1."
 },
 {
-"t": "Doc",
+"t": "FBI",
 "ty": "serie",
 "s": "rai2",
 "time": "21:20",
 "dur": 50,
 "m": [
-"emozione"
+"tensione"
 ],
-"g": "Drammatico",
-"e": "🎭",
+"g": "Crime",
+"e": "🕵️",
 "c": [
-"#41295a",
-"#2f0743"
-],
-"kids": 1,
-"w": [
-"famiglia",
-"coppia",
-"amici"
-],
-"v": 7.8,
-"vc": 17,
-"pop": 25,
-"l": "en",
-"gs": [
-18,
-10751
-],
-"y": "2001",
-"p": "/4hNOf5ulemoI7EqYg8fDVIclFzq.jpg",
-"tmdb": "tv/10042",
-"d": "Stagione 1 - Ep. 7. Clint Cassidy, un medico di una zona rurale del Montana, dai valori tradizionali e dai metodi semplici, si trasferisce nella frenetica New York per lavorare in una…"
-},
-{
-"t": "Un posto al sole",
-"ty": "serie",
-"s": "rai3",
-"time": "20:50",
-"dur": 30,
-"m": [
-"emozione",
-"relax"
-],
-"g": "Soap",
-"e": "💌",
-"c": [
-"#ee9ca7",
-"#ffdde1"
+"#232526",
+"#414345"
 ],
 "w": [
 "solo",
-"coppia",
-"amici"
+"coppia"
 ],
-"v": 0,
-"vc": 4,
-"pop": 3,
-"l": "it",
+"v": 7.9,
+"vc": 984,
+"pop": 123,
+"l": "en",
 "gs": [
-10766,
+80,
+10759,
 18
 ],
-"y": "1996",
-"p": "/usqmtjFRjn5WJ6Vh2Ce8bzUfF1a.jpg",
-"tmdb": "tv/105845",
-"d": "Le vite degli inquilini di Palazzo Palladini si intrecciano come quelle di una grande famiglia. In questo vero e proprio condominio vecchio stile non si è solo vicini di…"
+"y": "2018",
+"p": "/br3xWBUu7W0dXsMev0XXVvoMxuE.jpg",
+"tmdb": "tv/80748",
+"d": "Stagione 8 - Ep. 1. La serie è incentrata sul funzionamento interno dell'ufficio dell'FBI di New York, che mette a frutto tutta la capacità, l'intelletto e la tecnologia strabiliante del…"
 },
 {
-"t": "La stranezza",
+"t": "Homefront",
 "ty": "film",
-"s": "rai3",
-"time": "21:20",
-"dur": 105,
+"s": "r4",
+"time": "21:33",
+"dur": 132,
 "m": [
-"risate",
-"relax"
+"tensione"
 ],
-"g": "Commedia",
-"e": "😂",
+"g": "Azione",
+"e": "💥",
 "c": [
-"#f7971e",
-"#ffd200"
+"#cb2d3e",
+"#ef473a"
 ],
 "w": [
 "solo",
@@ -135,24 +99,55 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 368,
-"pop": 1,
-"l": "it",
+"vc": 4056,
+"pop": 7,
+"l": "en",
 "gs": [
-35,
-36,
-18
+28,
+53
 ],
-"y": "2022",
-"p": "/gtIhBUq4lnJrZyjuAkshXxW6Txi.jpg",
-"tmdb": "movie/930921",
-"d": "1920. In Sicilia per un breve soggiorno, Luigi Pirandello s’imbatte in un imprevisto che lo porterà a incontrare due singolari figure di teatranti, Onofrio \"Nofrio\"…"
+"y": "2013",
+"p": "/f2KGCg8BHj4SewPwaZ9a4GsYjW9.jpg",
+"tmdb": "movie/204082",
+"d": "Phil Broker è un ex-agente della DEA che si ritira e va a vivere con la famiglia in un paesino lontano e nascosto, per stare lontano da violenza ed affari sporchi. Ma…"
+},
+{
+"t": "Ocean's Thirteen",
+"ty": "film",
+"s": "r4",
+"time": "23:45",
+"dur": 110,
+"m": [
+"tensione"
+],
+"g": "Crime",
+"e": "🕵️",
+"c": [
+"#232526",
+"#414345"
+],
+"w": [
+"solo",
+"coppia"
+],
+"v": 6.7,
+"vc": 7272,
+"pop": 10,
+"l": "en",
+"gs": [
+80,
+53
+],
+"y": "2007",
+"p": "/2IKCjuu5dGMh44MWbfuBxRD2HNa.jpg",
+"tmdb": "movie/298",
+"d": "Reuben Tishkoff, grande amico di Danny Ocean, è stato colpito da un infarto a causa del tradimento operato da Willy Bank. Costui si vanta infatti dei numerosi premi \"5…"
 },
 {
 "t": "La ruota della fortuna",
 "ty": "show",
 "s": "c5",
-"time": "20:37",
+"time": "20:36",
 "dur": 44,
 "m": [
 "relax",
@@ -172,110 +167,11 @@
 "d": "Intrattenimento in prima serata su Canale 5."
 },
 {
-"t": "Il Gattopardo",
-"ty": "serie",
-"s": "c5",
-"time": "21:21",
-"dur": 91,
-"m": [
-"emozione"
-],
-"g": "Drammatico",
-"e": "🎭",
-"c": [
-"#41295a",
-"#2f0743"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.6,
-"vc": 101,
-"pop": 7,
-"l": "it",
-"gs": [
-18
-],
-"y": "2025",
-"p": "/v1Rxo43cl4CtqOKxkPaGJVpQEBV.jpg",
-"tmdb": "tv/225399",
-"d": "Prima TV. Stagione 1 - Ep. 3. Durante l'unificazione italiana del 1860, un principe siciliano affronta il conflitto tra gli antichi privilegi della sua famiglia e i rivoluzionari cambiamenti in atto."
-},
-{
-"t": "NCIS - Unità anticrimine",
-"ty": "serie",
-"s": "i1",
-"time": "20:32",
-"dur": 49,
-"m": [
-"tensione"
-],
-"g": "Crime",
-"e": "🕵️",
-"c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 7.6,
-"vc": 2639,
-"pop": 1009,
-"l": "en",
-"gs": [
-80,
-18,
-10759
-],
-"y": "2003",
-"p": "/mCA9VTvNNMalJ0WBoUcjxMh4UJV.jpg",
-"tmdb": "tv/4614",
-"d": "L'NCIS (Naval Criminal Investigative Service) è un nucleo di agenti investigativi speciali incaricati di indagare su crimini che coinvolgono personale della Marina…"
-},
-{
-"t": "Harry Potter e il principe mezzosangue",
-"ty": "film",
-"s": "i1",
-"time": "21:21",
-"dur": 176,
-"m": [
-"emozione",
-"tensione"
-],
-"g": "Avventura",
-"e": "🗺️",
-"c": [
-"#f7971e",
-"#c94b4b"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.7,
-"vc": 21579,
-"pop": 23,
-"l": "en",
-"gs": [
-12,
-14
-],
-"y": "2009",
-"p": "/qMKeEtsbOHTV4jYFG4dBgrePG3Z.jpg",
-"tmdb": "movie/767",
-"d": "Tempi oscuri minacciano il mondo dei maghi e quello dei babbani. Dopo il ritorno di Voldemort e la tragica morte di Sirius Black, Harry trova conforto, guida e…"
-},
-{
-"t": "Otto e mezzo",
+"t": "Tu si que vales",
 "ty": "show",
-"s": "la7",
-"time": "20:35",
-"dur": 40,
+"s": "c5",
+"time": "21:20",
+"dur": 236,
 "m": [
 "relax",
 "risate"
@@ -291,70 +187,82 @@
 "#c31432",
 "#240b36"
 ],
-"d": "Intrattenimento in prima serata su La7."
+"d": "Intrattenimento in prima serata su Canale 5."
 },
 {
-"t": "Italia per due: Consigli... 1^TV",
-"ty": "show",
-"s": "tv8",
-"time": "20:40",
-"dur": 60,
+"t": "NCIS - Unità anticrimine",
+"ty": "serie",
+"s": "i1",
+"time": "20:35",
+"dur": 51,
 "m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su TV8."
-},
-{
-"t": "Jumanji: Benvenuti nella giungla",
-"ty": "film",
-"s": "tv8",
-"time": "21:40",
-"dur": 130,
-"m": [
-"emozione",
 "tensione"
 ],
-"g": "Avventura",
-"e": "🗺️",
+"g": "Crime",
+"e": "🕵️",
 "c": [
-"#f7971e",
-"#c94b4b"
+"#232526",
+"#414345"
 ],
 "w": [
 "solo",
+"coppia"
+],
+"v": 7.6,
+"vc": 2640,
+"pop": 639,
+"l": "en",
+"gs": [
+80,
+18,
+10759
+],
+"y": "2003",
+"p": "/mCA9VTvNNMalJ0WBoUcjxMh4UJV.jpg",
+"tmdb": "tv/4614",
+"d": "L'NCIS (Naval Criminal Investigative Service) è un nucleo di agenti investigativi speciali incaricati di indagare su crimini che coinvolgono personale della Marina…"
+},
+{
+"t": "La bella e la bestia",
+"ty": "film",
+"s": "i1",
+"time": "21:26",
+"dur": 136,
+"m": [
+"emozione",
+"relax"
+],
+"g": "Romantico",
+"e": "💕",
+"c": [
+"#a8577e",
+"#f1a7a1"
+],
+"kids": 1,
+"w": [
+"famiglia",
 "coppia",
 "amici"
 ],
-"v": 6.8,
-"vc": 15023,
-"pop": 15,
+"v": 7.7,
+"vc": 11111,
+"pop": 20,
 "l": "en",
 "gs": [
-12,
-35,
-14
+10749,
+10751,
+16
 ],
-"y": "2017",
-"p": "/1aUjF5dyoDaZrHjpgFqQr6Szijx.jpg",
-"tmdb": "movie/353486",
-"d": "Mentre si trovano in punizione a scuola, Spencer, Fridge, Bethany e Martha scoprono un vecchio videogioco, Jumanji. Non appena avviano la partita, i quattro si ritrovano…"
+"y": "1991",
+"p": "/eIP4M3IGJrtfqFVpyDiKxjTSZb8.jpg",
+"tmdb": "movie/10020",
+"d": "In un villaggio della Francia del '700 vive la radiosa Belle appassionata alla lettura e un po' stanca della vita ripetitiva che le è toccato in sorte di condurre. Un…"
 },
 {
-"t": "Robin Hood - Principe dei ladri",
+"t": "Il cavaliere oscuro",
 "ty": "film",
-"s": "tv8",
-"time": "23:50",
+"s": "i1",
+"time": "23:42",
 "dur": 110,
 "m": [
 "tensione"
@@ -370,82 +278,95 @@
 "coppia",
 "amici"
 ],
-"v": 6.9,
-"vc": 3772,
-"pop": 10,
+"v": 8.5,
+"vc": 37645,
+"pop": 59,
 "l": "en",
 "gs": [
 28,
-12,
-18
+53,
+80
 ],
-"y": "1991",
-"p": "/2l7W3jvfiVfmpJDPpfJWg2YBGJm.jpg",
-"tmdb": "movie/8367",
-"d": "Sfuggito dalla prigionia dei Mori, il nobile Robin di Locksley torna in Inghilterra per trovare il padre ucciso e la sua terra espropriata da un malvagio oppressore, lo…"
+"y": "2008",
+"p": "/qIhsgno1mjbzUbs4H6DaRjhskAR.jpg",
+"tmdb": "movie/155",
+"d": "Il crimine organizzato a Gotham City ha le ore contate. Batman, il tenente Gordon, il nuovo Procuratore Distrettuale e alcuni improbabili epigoni dell'Uomo Pipistrello…"
 },
 {
-"t": "Fratelli di Crozza",
-"ty": "show",
-"s": "nove",
-"time": "21:30",
-"dur": 90,
+"t": "Quel piccolo grande miracolo di Natale",
+"ty": "film",
+"s": "tv8",
+"time": "21:40",
+"dur": 110,
 "m": [
-"relax",
-"risate"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Intrattenimento",
-"e": "🎤",
-"c": [
-"#c31432",
-"#240b36"
-],
-"d": "Intrattenimento in prima serata su Nove."
-},
-{
-"t": "THE BIG BANG THEORY",
-"ty": "serie",
-"s": "venti",
-"time": "20:39",
-"dur": 29,
-"m": [
-"risate",
+"emozione",
 "relax"
 ],
-"g": "Commedia",
-"e": "😂",
+"g": "Romantico",
+"e": "💕",
 "c": [
-"#f7971e",
-"#ffd200"
+"#a8577e",
+"#f1a7a1"
 ],
 "w": [
 "solo",
 "coppia",
 "amici"
 ],
-"v": 7.9,
-"vc": 13049,
-"pop": 77,
+"v": 6.5,
+"vc": 57,
+"pop": 2,
 "l": "en",
 "gs": [
-35
+10749,
+18,
+10770
 ],
-"y": "2007",
-"p": "/euKFiO5M125rpngFRBbSW83beeI.jpg",
-"tmdb": "tv/1418",
-"d": "Pasadena, California. Quattro giovani scienziati di diversi campi – il fisico sperimentale Leonard Hofstadter, il fisico teorico Sheldon Cooper, l'astrofisico Rajesh…"
+"y": "2018",
+"p": "/n5ZFJ9hJtG7ejf2wvsoXwB7MmbX.jpg",
+"tmdb": "movie/552004",
+"d": "Dopo aver scoperto di avere solo pochi mesi di vita qualora non si sottoponga a un trapianto di fegato, Heather Krueger combatte per la sua vita quando uno sconosciuto…"
+},
+{
+"t": "Delitti inquietanti",
+"ty": "film",
+"s": "venti",
+"time": "21:11",
+"dur": 106,
+"m": [
+"tensione"
+],
+"g": "Azione",
+"e": "💥",
+"c": [
+"#cb2d3e",
+"#ef473a"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 5.4,
+"vc": 462,
+"pop": 6,
+"l": "en",
+"gs": [
+28,
+35,
+80
+],
+"y": "1996",
+"p": "/fBLU9JE6Wmz15YQRXpYqIggEKaq.jpg",
+"tmdb": "movie/9625",
+"d": "Glimmer Man, in passato agente speciale dei servizi segreti, ha cambiato settore ed identità. Col nuovo nome di Jack Cole, lavora per la polizia di New York, pronto però…"
 },
 {
 "t": "The Bourne Ultimatum - Il ritorno dello sciacallo",
 "ty": "film",
 "s": "venti",
-"time": "21:08",
-"dur": 121,
+"time": "22:57",
+"dur": 110,
 "m": [
 "tensione"
 ],
@@ -461,8 +382,8 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 8825,
-"pop": 13,
+"vc": 8826,
+"pop": 14,
 "l": "en",
 "gs": [
 28,
@@ -475,45 +396,11 @@
 "d": "Jason Bourne è tornato. La sua angoscia è sempre alimentata dal bisogno di sapere chi e perché lo ha trasformato in una macchina per uccidere cancellandone l'identità. A…"
 },
 {
-"t": "Land of Bad",
-"ty": "film",
-"s": "venti",
-"time": "23:09",
-"dur": 110,
-"m": [
-"tensione"
-],
-"g": "Azione",
-"e": "💥",
-"c": [
-"#cb2d3e",
-"#ef473a"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.3,
-"vc": 1672,
-"pop": 8,
-"l": "en",
-"gs": [
-28,
-10752,
-53
-],
-"y": "2024",
-"p": "/7h1iR6gkBWO2zteRuP1zeCS0Fe0.jpg",
-"tmdb": "movie/969492",
-"d": "Quando una missione operativa speciale della Delta Force va terribilmente storta, il pilota di droni dell'Air Force Reaper ha 48 ore per rimediare a quella che si è…"
-},
-{
 "t": "Hawaii Five-0",
 "ty": "serie",
 "s": "rai4",
-"time": "20:36",
-"dur": 45,
+"time": "20:33",
+"dur": 46,
 "m": [
 "tensione"
 ],
@@ -542,77 +429,44 @@
 "d": "Crime poliziesco, remake della famosa serie anni '70 che segue le vicende di un gruppo d'élite della polizia Hawaiana che segue soltanto i crimini più sensazionali e…"
 },
 {
-"t": "Bastardi a mano armata",
+"t": "Force of Nature: Oltre l'inganno",
 "ty": "film",
 "s": "rai4",
-"time": "21:21",
-"dur": 90,
+"time": "21:19",
+"dur": 113,
 "m": [
 "tensione"
 ],
-"g": "Crime",
-"e": "🕵️",
+"g": "Mistero",
+"e": "🔎",
 "c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 5.1,
-"vc": 46,
-"pop": 1,
-"l": "it",
-"gs": [
-80,
-28
-],
-"y": "2021",
-"p": "/nIn9c32a4V9sNCWp0rnVGBeH6EQ.jpg",
-"tmdb": "movie/760568",
-"d": "Michele, un cinquantenne agiato e tranquillo, sta trascorrendo qualche giorno di vacanza con la moglie Damiana e la figlia Fiore in un elegante chalet di montagna. Una…"
-},
-{
-"t": "Werewolves",
-"ty": "film",
-"s": "rai4",
-"time": "22:51",
-"dur": 110,
-"m": [
-"tensione"
-],
-"g": "Azione",
-"e": "💥",
-"c": [
-"#cb2d3e",
-"#ef473a"
+"#141e30",
+"#243b55"
 ],
 "w": [
 "solo",
 "coppia",
 "amici"
 ],
-"v": 5.7,
-"vc": 549,
-"pop": 4,
+"v": 6.3,
+"vc": 309,
+"pop": 3,
 "l": "en",
 "gs": [
-28,
-27,
+9648,
 53
 ],
 "y": "2024",
-"p": "/xZv09zZ3Rhe84JFmJB7dzb7iSeJ.jpg",
-"tmdb": "movie/970450",
-"d": "Una Superluna ha innescato il gene latente in ogni essere umano sulla Terra, trasformando in lupo mannaro chiunque si fosse esposto alla luce lunare durante quella…"
+"p": "/hihkArfLaTOJbz4kUfMsM1ndZ3n.jpg",
+"tmdb": "movie/832262",
+"d": "Cinque donne partono per un'escursione di teambuilding sulle montagne boscose dell'Australia meridionale, ma ne tornano solo quattro. Manca Alice, un'informatrice in…"
 },
 {
-"t": "Fuga da Alcatraz",
+"t": "El Niño",
 "ty": "film",
-"s": "iris",
-"time": "21:14",
-"dur": 133,
+"s": "rai4",
+"time": "23:12",
+"dur": 110,
 "m": [
 "emozione"
 ],
@@ -627,24 +481,56 @@
 "coppia",
 "amici"
 ],
-"v": 7.5,
-"vc": 3387,
-"pop": 9,
-"l": "en",
+"v": 6.4,
+"vc": 270,
+"pop": 2,
+"l": "es",
 "gs": [
 18,
 53
 ],
-"y": "1979",
-"p": "/sOudSworUlSuRfASNnUtFkpw0KA.jpg",
-"tmdb": "movie/10734",
-"d": "Frank Morris, reo di molte fughe dalle carceri statunitensi, viene trasferito al penitenziario di Alcatraz, famoso per le condizioni che vi rendevano impossibile le…"
+"y": "2014",
+"p": "/cOSAcaVdqQoyX7VDigjAy94mMaO.jpg",
+"tmdb": "movie/247182",
+"d": "Due giovani, Niño e Compi, entrano nel mondo del traffico di droga nello Stretto di Gibilterra, mentre due agenti di polizia, Jesús ed Eva, cercano di sradicare il…"
 },
 {
-"t": "Coraggio... fatti ammazzare",
+"t": "L'ultimo appello",
 "ty": "film",
 "s": "iris",
-"time": "23:27",
+"time": "21:14",
+"dur": 144,
+"m": [
+"tensione"
+],
+"g": "Crime",
+"e": "🕵️",
+"c": [
+"#232526",
+"#414345"
+],
+"w": [
+"solo",
+"coppia"
+],
+"v": 5.9,
+"vc": 293,
+"pop": 4,
+"l": "en",
+"gs": [
+80,
+18
+],
+"y": "1996",
+"p": "/8B7uF7xmGGUDOjGdWK65wDppg0w.jpg",
+"tmdb": "movie/6346",
+"d": "In una prigione dello Stato del Mississippi, Sam Cayhall è in attesa si essere mandato a morte per l'assassinio di due bambini uccisi con una bomba anni prima, nel 1967.…"
+},
+{
+"t": "Rapimento e riscatto",
+"ty": "film",
+"s": "iris",
+"time": "23:38",
 "dur": 110,
 "m": [
 "tensione"
@@ -659,25 +545,25 @@
 "solo",
 "coppia"
 ],
-"v": 6.5,
-"vc": 1072,
-"pop": 3,
+"v": 6.1,
+"vc": 924,
+"pop": 4,
 "l": "en",
 "gs": [
 53,
-80,
-28
+28,
+18
 ],
-"y": "1983",
-"p": "/7jEDCipVdBfypZm0YZjqMUw2ZJQ.jpg",
-"tmdb": "movie/10650",
-"d": "Nello sfondo di San Francisco, la giovane Elisabeth Spencer e la sorella poco più che adolescente, subiscono atroci violenze da parte di una banda di giovani di San…"
+"y": "2000",
+"p": "/4v6lGQKphnHNz3AYb72M7xfVs0a.jpg",
+"tmdb": "movie/11983",
+"d": "Per liberare un importante manager americano, preso in ostaggio da alcuni guerriglieri colombiani, un negoziatore si reca in America Latina. Ed innamorandosi della…"
 },
 {
 "t": "Overland",
 "ty": "show",
 "s": "rai5",
-"time": "20:26",
+"time": "20:28",
 "dur": 55,
 "m": [
 "relax"
@@ -696,11 +582,11 @@
 "d": "Documentario in prima serata su Rai 5."
 },
 {
-"t": "Il Borgo dei Borghi",
+"t": "Genesis. One Night With Orchestra",
 "ty": "show",
 "s": "rai5",
-"time": "21:21",
-"dur": 163,
+"time": "21:23",
+"dur": 120,
 "m": [
 "relax"
 ],
@@ -718,44 +604,43 @@
 "d": "Documentario in prima serata su Rai 5."
 },
 {
-"t": "Sei mai stata sulla luna?",
+"t": "The Wolf of Wall Street",
 "ty": "film",
 "s": "raimovie",
 "time": "21:10",
-"dur": 115,
+"dur": 185,
 "m": [
-"risate",
-"relax"
+"tensione"
 ],
-"g": "Commedia",
-"e": "😂",
+"g": "Crime",
+"e": "🕵️",
 "c": [
-"#f7971e",
-"#ffd200"
+"#232526",
+"#414345"
 ],
 "w": [
 "solo",
-"coppia",
-"amici"
+"coppia"
 ],
-"v": 5.7,
-"vc": 267,
-"pop": 1,
-"l": "it",
+"v": 8.0,
+"vc": 27132,
+"pop": 32,
+"l": "en",
 "gs": [
-35,
-10749
+80,
+18,
+35
 ],
-"y": "2015",
-"p": "/fWRLpKGReqctrIBv2KGDciTryFW.jpg",
-"tmdb": "movie/320302",
-"d": "Guia è la direttrice di una rivista di quella moda che \"basta avere l'autorevolezza di definirla tale, e tale diventa\". Di padre pugliese e madre spagnola Guia è, nelle…"
+"y": "2013",
+"p": "/hwg3pXw2m4HfRGbyRMIP8laf5Lf.jpg",
+"tmdb": "movie/106646",
+"d": "Basato su una storia vera, The Wolf of Wall Street segue l’impressionante ascesa e la caduta di Jordan Belfort (interpretato dal tre volte candidato all’Academy Award®…"
 },
 {
-"t": "Secret Team 355",
+"t": "Raid - Una poliziotta fuori di testa",
 "ty": "film",
 "s": "raimovie",
-"time": "23:05",
+"time": "00:15",
 "dur": 110,
 "m": [
 "tensione"
@@ -771,91 +656,25 @@
 "coppia",
 "amici"
 ],
-"v": 6.0,
-"vc": 1207,
-"pop": 6,
-"l": "en",
+"v": 5.7,
+"vc": 973,
+"pop": 3,
+"l": "fr",
 "gs": [
 28,
-12,
-53
+35
 ],
-"y": "2022",
-"p": "/ktCs3WMQYPpJqszT1blGR4dGtps.jpg",
-"tmdb": "movie/522016",
-"d": "Quando un'arma top-secret cade nelle mani di alcuni mercenari, l'agente della CIA Mason \"Mace\" Brown (Jessica Chastain) dovrà unire le forze con la rivale tedesca Marie…"
+"y": "2017",
+"p": "/z0oARj96xudsJS9Y0CIeKCZxZ64.jpg",
+"tmdb": "movie/382597",
+"d": "Johanna Pasquali è una giovane poliziotta come le altre. Distratta e sognatrice, sul lavoro è simpatica ma totalmente inetta. Eppure è proprio la sua goffaggine a…"
 },
 {
-"t": "Il commissario Rex",
-"ty": "serie",
-"s": "raipremium",
-"time": "20:30",
-"dur": 50,
-"m": [
-"tensione"
-],
-"g": "Crime",
-"e": "🕵️",
-"c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 7.2,
-"vc": 305,
-"pop": 37,
-"l": "de",
-"gs": [
-80,
-9648,
-18
-],
-"y": "1994",
-"p": "/rPBqVt6mFU0X5oBEMYPlfG568yN.jpg",
-"tmdb": "tv/994",
-"d": "Il commissario Rex (Kommissar Rex) è una serie televisiva poliziesca di produzione austriaca e tedesca.  La serie è incentrata sulle indagini svolte da una \"squadra…"
-},
-{
-"t": "Squadra Omicidi Barcellona",
+"t": "Una piccola formalità",
 "ty": "serie",
 "s": "raipremium",
 "time": "21:20",
-"dur": 100,
-"m": [
-"tensione"
-],
-"g": "Crime",
-"e": "🕵️",
-"c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 0,
-"vc": 6,
-"pop": 3,
-"l": "de",
-"gs": [
-80,
-18
-],
-"y": "2017",
-"p": "/8y8xKYdddlP2T2wE6iHX7wffEdL.jpg",
-"tmdb": "tv/75068",
-"d": "Stagione 1 - Ep. 8. I commissari Xavi Bonet e Fina Valent indagano sulla morte del sub Tomas, un giovane geologo punto in maniera anomala da uno sciame di meduse velenose. Tomas era stato…"
-},
-{
-"t": "Squadra Omicidi Spalato",
-"ty": "serie",
-"s": "raipremium",
-"time": "23:00",
-"dur": 50,
+"dur": 60,
 "m": [
 "emozione"
 ],
@@ -870,14 +689,22 @@
 "coppia",
 "amici"
 ],
-"d": "Serie in prima serata su Rai Premium."
+"v": 0,
+"vc": 1,
+"pop": 1,
+"l": "it",
+"gs": [],
+"y": "2026",
+"p": "/xleGdlJ3sam9p8ZXHyWsJzJHVyr.jpg",
+"tmdb": "tv/344389",
+"d": "Stagione 1 - Ep. 3. Rachele, giornalista di una rivista di costume, sogna di occuparsi di grandi inchieste. Quando eredita i beni dello zio Massimo, mai conosciuto e considerato la pecora…"
 },
 {
-"t": "Friends",
-"ty": "serie",
+"t": "Men in Black: International",
+"ty": "film",
 "s": "cielo",
-"time": "20:55",
-"dur": 30,
+"time": "21:15",
+"dur": 130,
 "m": [
 "risate",
 "relax"
@@ -893,58 +720,60 @@
 "coppia",
 "amici"
 ],
-"v": 8.4,
-"vc": 9687,
-"pop": 155,
+"v": 5.9,
+"vc": 5650,
+"pop": 11,
 "l": "en",
 "gs": [
-35
+35,
+878,
+28
 ],
-"y": "1994",
-"p": "/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg",
-"tmdb": "tv/1668",
-"d": "Una delle commedie televisive più amate di sempre su un gruppo di sei amici trentenni, la trama si svolge prevalentemente in due appartamenti e un Coffee-Bar: Monica,…"
+"y": "2019",
+"p": "/1KKmgMdGe3QUv6AefjK7dmMgenL.jpg",
+"tmdb": "movie/479455",
+"d": "Al centro della trama di Men in Black: International ci saranno gli agenti H e M che lavorano per la sezione londinese dei Men in Black, con a capo il personaggio…"
 },
 {
-"t": "I delitti del BarLume",
-"ty": "serie",
-"s": "cielo",
-"time": "21:25",
-"dur": 105,
+"t": "Christmas Wedding Runaway",
+"ty": "film",
+"s": "la5",
+"time": "21:09",
+"dur": 97,
 "m": [
-"risate",
+"emozione",
 "relax"
 ],
-"g": "Commedia",
-"e": "😂",
+"g": "Romantico",
+"e": "💕",
 "c": [
-"#f7971e",
-"#ffd200"
+"#a8577e",
+"#f1a7a1"
 ],
 "w": [
 "solo",
 "coppia",
 "amici"
 ],
-"v": 7.7,
-"vc": 22,
-"pop": 5,
-"l": "it",
+"v": 5.8,
+"vc": 16,
+"pop": 1,
+"l": "en",
 "gs": [
-35,
-80
+10749,
+10770
 ],
-"y": "2013",
-"p": "/bF6kBL1AMldPVhihMOelAbHeU2V.jpg",
-"tmdb": "tv/232877",
-"d": "Stagione 2 - Ep. 1. Massimo è un ombroso barista, divorziato da poco, che si trova a indagare su alcuni delitti che avvengono nella sua cittadina toscana, Pineta. Il suo istinto…"
+"y": "2019",
+"p": "/gMGKJCTKwPsgPtoypx9kvKbg5JE.jpg",
+"tmdb": "movie/655397",
+"d": "Maggie, una sposa in fuga, è costretta a fare i conti con se stessa quando rimane intrappolata dalla neve in uno chalet di montagna in compagnia della nonna e di una…"
 },
 {
 "t": "Genie",
 "ty": "film",
 "s": "la5",
-"time": "21:15",
-"dur": 104,
+"time": "22:46",
+"dur": 110,
 "m": [
 "emozione",
 "tensione"
@@ -961,7 +790,7 @@
 "amici"
 ],
 "v": 6.5,
-"vc": 292,
+"vc": 293,
 "pop": 3,
 "l": "en",
 "gs": [
@@ -974,67 +803,11 @@
 "d": "Flora, un genio intrappolato da più di 2.000 anni in un antico portagioie, viene casualmente chiamata in servizio da Bernard, la cui vita si sta disfacendo intorno a lui."
 },
 {
-"t": "Tutto per una canzone",
-"ty": "film",
-"s": "la5",
-"time": "22:59",
-"dur": 110,
-"m": [
-"emozione"
-],
-"g": "Drammatico",
-"e": "🎭",
-"c": [
-"#41295a",
-"#2f0743"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.3,
-"vc": 48,
-"pop": 2,
-"l": "en",
-"gs": [
-10770,
-18,
-10749
-],
-"y": "2017",
-"p": "/g28joCQQBnymrGAXjUAbQgjGk0A.jpg",
-"tmdb": "movie/479613",
-"d": "Una popstar si ritrova per un imprevisto a passare le vacanze con una famiglia che vive in una fattoria, dove solamente il giovane Dillon conosce le sue canzoni."
-},
-{
-"t": "Casa a prima vista",
-"ty": "show",
-"s": "realtime",
-"time": "20:30",
-"dur": 65,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Real Time."
-},
-{
 "t": "Bake Off Italia: dolci in forno",
 "ty": "show",
 "s": "realtime",
-"time": "21:35",
-"dur": 105,
+"time": "20:40",
+"dur": 175,
 "m": [
 "relax",
 "risate"
@@ -1053,11 +826,11 @@
 "d": "Intrattenimento in prima serata su Real Time."
 },
 {
-"t": "Belli di papà",
+"t": "Le comiche 2",
 "ty": "film",
 "s": "cine34",
-"time": "21:00",
-"dur": 116,
+"time": "21:15",
+"dur": 111,
 "m": [
 "risate",
 "relax"
@@ -1073,23 +846,23 @@
 "coppia",
 "amici"
 ],
-"v": 5.9,
-"vc": 287,
+"v": 5.7,
+"vc": 239,
 "pop": 1,
 "l": "it",
 "gs": [
 35
 ],
-"y": "2015",
-"p": "/ilX68Cl2Jtxb1cT3cQpHUdyf5Os.jpg",
-"tmdb": "movie/363869",
-"d": "Vincenzo è un imprenditore di successo. Vedovo, rimasto improvvisamente solo, deve badare ai ﬁgli ventenni: Matteo, Chiara e Andrea, tre ragazzi che vivono una vita…"
+"y": "1991",
+"p": "/ApB86AZduFN4SWbSTFWsA0Fi1uJ.jpg",
+"tmdb": "movie/43648",
+"d": "Due stralunati individui usciti da un grande manifesto, dapprima sono infermieri su di una autoambulanza impazzita, poi in divisa da metronotte, danno la caccia ad un…"
 },
 {
-"t": "I migliori giorni",
+"t": "Scuola di ladri - Parte seconda",
 "ty": "film",
 "s": "cine34",
-"time": "22:56",
+"time": "23:06",
 "dur": 110,
 "m": [
 "risate",
@@ -1106,24 +879,24 @@
 "coppia",
 "amici"
 ],
-"v": 5.9,
-"vc": 176,
+"v": 5.3,
+"vc": 174,
 "pop": 1,
 "l": "it",
 "gs": [
 35
 ],
-"y": "2023",
-"p": "/nOeGIRZxI6M3HE1PJqxu2zkbekJ.jpg",
-"tmdb": "movie/1054693",
-"d": "A Natale tutti più buoni? A Capodanno tanti buoni propositi? A San Valentino amore amore amore e l’8 marzo viva le donne? Quattro episodi, ognuno incentrato su una…"
+"y": "1987",
+"p": "/9eOTFbEtimi0aGwHnOqxZfLr9YQ.jpg",
+"tmdb": "movie/38315",
+"d": "Quando escono, uno dal manicomio e l'altro dalla prigione, i due cugini Siraghi trovano ad attenderli lo zio Aliprando, organizzatore dei colpi precedenti, che li avvia…"
 },
 {
 "t": "Enigmi alieni",
 "ty": "show",
 "s": "focus",
-"time": "20:56",
-"dur": 54,
+"time": "21:20",
+"dur": 102,
 "m": [
 "relax"
 ],
@@ -1141,65 +914,110 @@
 "d": "Documentario in prima serata su Focus."
 },
 {
-"t": "Al confine della realta' - I casi italiani",
-"ty": "show",
-"s": "focus",
-"time": "21:50",
-"dur": 64,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Focus."
-},
-{
-"t": "Joseph",
+"t": "Jacobs: un veterinario per agente",
 "ty": "serie",
 "s": "giallo",
 "time": "21:10",
-"dur": 65,
+"dur": 105,
 "m": [
-"emozione"
+"tensione"
 ],
-"g": "Drammatico",
-"e": "🎭",
+"g": "Crime",
+"e": "🕵️",
 "c": [
-"#41295a",
-"#2f0743"
+"#232526",
+"#414345"
+],
+"w": [
+"solo",
+"coppia"
+],
+"v": 6.6,
+"vc": 26,
+"pop": 11,
+"l": "de",
+"gs": [
+80,
+18
+],
+"y": "2014",
+"p": "/urMmpyNfasSsFI5EVt3Z2IOfEjP.jpg",
+"tmdb": "tv/64838",
+"d": "Stagione 1 - Ep. 24. L’ex detective Hauke Jacobs: un uomo che ha deciso di rifarsi una vita e stabilirsi sul Mar Baltico per ragioni misteriose, finirà a vivere nel villaggio di Schwanitz…"
+},
+{
+"t": "Crociera con delitto",
+"ty": "serie",
+"s": "giallo",
+"time": "22:55",
+"dur": 50,
+"m": [
+"tensione"
+],
+"g": "Mistero",
+"e": "🔎",
+"c": [
+"#141e30",
+"#243b55"
 ],
 "w": [
 "solo",
 "coppia",
 "amici"
 ],
-"v": 0,
-"vc": 3,
-"pop": 3,
+"v": 6.1,
+"vc": 17,
+"pop": 9,
 "l": "en",
 "gs": [
-18
+9648,
+18,
+80
 ],
-"y": "1995",
-"p": "/2FxqgG0HAf4v3DZ779ZOfYQqIXN.jpg",
-"tmdb": "tv/78944",
-"d": "Stagione 1 - Ep. 1."
+"y": "2023",
+"p": "/38qxkbU6h3XCKTQpvUeVnyvvn1X.jpg",
+"tmdb": "tv/236572",
+"d": "Jack Grayling ha mollato tutto e ora fa il cantante in una nave da crociera. Ma in passato è stato un detective della polizia. Quando cominciano a verificarsi degli…"
+},
+{
+"t": "Colombo",
+"ty": "serie",
+"s": "topcrime",
+"time": "21:15",
+"dur": 121,
+"m": [
+"tensione"
+],
+"g": "Crime",
+"e": "🕵️",
+"c": [
+"#232526",
+"#414345"
+],
+"w": [
+"solo",
+"coppia"
+],
+"v": 8.0,
+"vc": 903,
+"pop": 99,
+"l": "en",
+"gs": [
+80,
+18,
+9648
+],
+"y": "1971",
+"p": "/zoDPuOKJn0cfAqAvlcI5PfM75hY.jpg",
+"tmdb": "tv/873",
+"d": "Stagione 2 - Ep. 2. Colombo (Columbo) è una serie televisiva statunitense di genere poliziesco interpretata da Peter Falk e prodotto negli Stati Uniti dal 1968 al 2003. La serie venne…"
 },
 {
 "t": "FBI: Most Wanted",
 "ty": "serie",
 "s": "topcrime",
-"time": "21:14",
-"dur": 53,
+"time": "23:16",
+"dur": 50,
 "m": [
 "tensione"
 ],
@@ -1215,7 +1033,7 @@
 ],
 "v": 7.6,
 "vc": 454,
-"pop": 67,
+"pop": 70,
 "l": "en",
 "gs": [
 80,
@@ -1224,14 +1042,14 @@
 "y": "2020",
 "p": "/uwTNBqFrEur3EtK8ofWbtGXMQOP.jpg",
 "tmdb": "tv/94372",
-"d": "Stagione 5 - Ep. 7. Una squadra speciale dell'FBI ha il compito di catturare i malviventi e terroristi più ricercati negli Stati Uniti, e che costituiscono una seria minaccia per la…"
+"d": "Una squadra speciale dell'FBI ha il compito di catturare i malviventi e terroristi più ricercati negli Stati Uniti, e che costituiscono una seria minaccia per la…"
 },
 {
 "t": "Captain Tsubasa",
 "ty": "serie",
 "s": "boing",
-"time": "21:45",
-"dur": 50,
+"time": "21:05",
+"dur": 25,
 "m": [
 "risate",
 "emozione"
@@ -1248,7 +1066,7 @@
 ],
 "v": 8.2,
 "vc": 755,
-"pop": 35,
+"pop": 34,
 "l": "ja",
 "gs": [
 16,
@@ -1261,43 +1079,113 @@
 "d": "Nuova trasposizione ambientata ai giorni del classico calcistico degli anni '80. Tsubasa Oozora è un bambino con un amore nel calcio pari soltanto alla sua abilità;…"
 },
 {
-"t": "Cercami a Parigi",
+"t": "Beyblade X",
 "ty": "serie",
-"s": "raigulp",
-"time": "20:55",
-"dur": 20,
+"s": "boing",
+"time": "21:30",
+"dur": 35,
 "m": [
+"risate",
 "emozione"
 ],
-"g": "Drammatico",
-"e": "🎭",
+"g": "Animazione",
+"e": "🎨",
 "c": [
-"#41295a",
-"#2f0743"
+"#56ccf2",
+"#2f80ed"
 ],
 "kids": 1,
 "w": [
 "famiglia"
 ],
-"v": 8.0,
-"vc": 138,
-"pop": 18,
-"l": "fr",
+"v": 7.1,
+"vc": 13,
+"pop": 53,
+"l": "ja",
 "gs": [
-18,
-10765,
+16,
+10759,
 35
 ],
-"y": "2018",
-"p": "/ngCjcKEcMSDncJDX7wT3y63WYhx.jpg",
-"tmdb": "tv/82199",
-"d": "Lena Grisky è una principessa russa che studia alla scuola di danza dell’Opéra di Parigi e accidentalmente viaggia nel tempo fino ai giorni nostri. Ma per mantenere il…"
+"y": "2023",
+"p": "/66wkm14IWdrY5LaKZDAbkD2T9Jt.jpg",
+"tmdb": "tv/226688",
+"d": "Il gioco si fa estremo! Un Blader dilettante si allea con un misterioso ex campione e insieme puntano alla vetta della X Tower."
 },
 {
-"t": "Goldrake U",
+"t": "Armorsaurs",
+"ty": "serie",
+"s": "boing",
+"time": "22:05",
+"dur": 50,
+"m": [
+"risate",
+"relax"
+],
+"g": "Per bambini",
+"e": "🧸",
+"c": [
+"#56ccf2",
+"#2f80ed"
+],
+"kids": 1,
+"w": [
+"famiglia"
+],
+"v": 0,
+"vc": 8,
+"pop": 5,
+"l": "en",
+"gs": [
+10762,
+10759,
+10765
+],
+"y": "2025",
+"p": "/nFmYB2voLxVn0UjoX9yZZ85wrYk.jpg",
+"tmdb": "tv/301715",
+"d": "I dinosauri sono tornati, e cinque adolescenti sono gli unici che possono creare un legame con loro. Spetta a questi eroi indossare le armature e guidare i loro…"
+},
+{
+"t": "La stella di Laura",
+"ty": "film",
+"s": "raigulp",
+"time": "20:55",
+"dur": 80,
+"m": [
+"risate",
+"emozione"
+],
+"g": "Animazione",
+"e": "🎨",
+"c": [
+"#56ccf2",
+"#2f80ed"
+],
+"kids": 1,
+"w": [
+"famiglia",
+"coppia",
+"amici"
+],
+"v": 6.5,
+"vc": 50,
+"pop": 1,
+"l": "de",
+"gs": [
+16,
+10751
+],
+"y": "2004",
+"p": "/vPDQh14SO0sqfcS1TlWHoCDq7dW.jpg",
+"tmdb": "movie/12697",
+"d": "Laura è una bambina di 7 anni che, dopo essersi trasferita in una nuova città con la sua famiglia, non riesce a trovare amici. Una notte, guardando il cielo, vede una…"
+},
+{
+"t": "Il campeggio",
 "ty": "serie",
 "s": "raigulp",
-"time": "21:50",
+"time": "22:15",
 "dur": 50,
 "m": [
 "risate",
@@ -1313,25 +1201,25 @@
 "w": [
 "famiglia"
 ],
-"v": 0,
-"vc": 9,
-"pop": 8,
-"l": "ja",
+"v": 7.7,
+"vc": 60,
+"pop": 53,
+"l": "en",
 "gs": [
 16,
-10759,
+35,
 10765
 ],
-"y": "2024",
-"p": "/csjNrSGvHbz3jCsNQ9dKnwS7RYT.jpg",
-"tmdb": "tv/232022",
-"d": "In seguito ad un devastante attacco da parte delle forze di Vega sul pianeta Fleed, Duke Fleed e Goldrake fuggirono sulla Terra. Quando arrivò lì, il dottor Amon, il…"
+"y": "2018",
+"p": "/syipk7iIpV4DTvGuBuEqrVbAbaY.jpg",
+"tmdb": "tv/81665",
+"d": "Oscar e Scricciola sono migliori amici e partecipano insieme al loro primo campeggio estivo…ma non sarà un’estate come le altre! L’isola è, infatti, abitata da creature…"
 },
 {
 "t": "Bing",
 "ty": "serie",
 "s": "raiyoyo",
-"time": "21:15",
+"time": "21:20",
 "dur": 15,
 "m": [
 "risate",
@@ -1362,11 +1250,32 @@
 "d": "Bing è un coniglietto di età prescolare che in ogni episodio affronta sfide che sembrano alla sua portata, ma che, al contrario, si rivelano spesso più grandi di lui.…"
 },
 {
+"t": "Buonanotte con Carolina Storie e letterine",
+"ty": "serie",
+"s": "raiyoyo",
+"time": "21:45",
+"dur": 50,
+"m": [
+"emozione"
+],
+"g": "Cartoni",
+"e": "📺",
+"c": [
+"#614385",
+"#516395"
+],
+"kids": 1,
+"w": [
+"famiglia"
+],
+"d": "Serie in prima serata su Rai Yoyo."
+},
+{
 "t": "Batwheels",
 "ty": "serie",
 "s": "cartoonito",
-"time": "21:05",
-"dur": 30,
+"time": "21:10",
+"dur": 25,
 "m": [
 "risate",
 "relax"
@@ -1383,7 +1292,7 @@
 ],
 "v": 7.0,
 "vc": 22,
-"pop": 42,
+"pop": 41,
 "l": "en",
 "gs": [
 10762,
@@ -1400,7 +1309,7 @@
 "ty": "serie",
 "s": "cartoonito",
 "time": "21:35",
-"dur": 15,
+"dur": 5,
 "m": [
 "risate",
 "emozione"
@@ -1417,7 +1326,7 @@
 ],
 "v": 8.2,
 "vc": 12,
-"pop": 9,
+"pop": 7,
 "l": "fr",
 "gs": [
 16,
@@ -1451,8 +1360,8 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11240,
-"pop": 684,
+"vc": 11242,
+"pop": 589,
 "l": "en",
 "gs": [
 16,
@@ -1464,11 +1373,46 @@
 "d": "I Simpson (The Simpsons) è una popolare sitcom animata creata dal fumettista statunitense Matt Groening alla fine degli anni ottanta per la Fox Broadcasting Company. È…"
 },
 {
-"t": "The Front Room",
+"t": "Tremors",
 "ty": "film",
 "s": "italia2",
 "time": "21:10",
-"dur": 114,
+"dur": 118,
+"m": [
+"risate",
+"relax"
+],
+"g": "Commedia",
+"e": "😂",
+"c": [
+"#f7971e",
+"#ffd200"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 7.0,
+"vc": 3811,
+"pop": 7,
+"l": "en",
+"gs": [
+35,
+27,
+878
+],
+"y": "1990",
+"p": "/7nUKLTDqMfuaAlzHJFFaufElyCh.jpg",
+"tmdb": "movie/9362",
+"d": "A Perfection, una località del Nevada la terra si sussulta misteriosamente, mentre il deserto è attraversato a velocità spaventosa da gigantesche zolle di terreno.…"
+},
+{
+"t": "The Front Room",
+"ty": "film",
+"s": "italia2",
+"time": "23:08",
+"dur": 110,
 "m": [
 "tensione"
 ],
@@ -1484,7 +1428,7 @@
 ],
 "v": 5.1,
 "vc": 159,
-"pop": 2,
+"pop": 3,
 "l": "en",
 "gs": [
 27
@@ -1492,46 +1436,37 @@
 "y": "2024",
 "p": "/w7korwejULOo8OETId219A2TJIB.jpg",
 "tmdb": "movie/1016848",
-"d": "Prima TV. Una giovane coppia, che ha appena scoperto di essere in attesa del loro primogenito, è costretta ad accogliere in casa una matrigna malata e difficoltosa, da molti anni…"
+"d": "Una giovane coppia, che ha appena scoperto di essere in attesa del loro primogenito, è costretta ad accogliere in casa una matrigna malata e difficoltosa, da molti anni…"
 },
 {
-"t": "Oscure presenze",
-"ty": "film",
-"s": "italia2",
-"time": "23:04",
-"dur": 110,
-"m": [
-"tensione"
-],
-"g": "Thriller",
-"e": "😬",
-"c": [
-"#232526",
-"#5b5e49"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 5.4,
-"vc": 889,
-"pop": 4,
-"l": "en",
-"gs": [
-53,
-27
-],
-"y": "2014",
-"p": "/a7z2W22EgxzeU4umOX8ijuPoK9g.jpg",
-"tmdb": "movie/203834",
-"d": "Dopo un terribile incidente d'auto che l'ha ridotta in sedia a rotelle e che ha ucciso il suo fidanzato Jessie, bisognosa di assistenza, torna nella casa natale in…"
-},
-{
-"t": "Border Control Turchia",
+"t": "Avamposti",
 "ty": "show",
 "s": "dmax",
-"time": "21:40",
-"dur": 210,
+"time": "20:25",
+"dur": 80,
+"m": [
+"relax",
+"risate"
+],
+"w": [
+"famiglia",
+"coppia",
+"solo"
+],
+"g": "Reality",
+"e": "🏠",
+"c": [
+"#ff512f",
+"#dd2476"
+],
+"d": "Reality in prima serata su DMAX."
+},
+{
+"t": "Blindati: viaggio nelle carceri Italia",
+"ty": "show",
+"s": "dmax",
+"time": "21:45",
+"dur": 80,
 "m": [
 "relax"
 ],
@@ -1552,8 +1487,8 @@
 "t": "Passato e Presente",
 "ty": "show",
 "s": "raistoria",
-"time": "20:35",
-"dur": 40,
+"time": "20:30",
+"dur": 45,
 "m": [
 "relax"
 ],
@@ -1571,18 +1506,47 @@
 "d": "Documentario in prima serata su Rai Storia."
 },
 {
-"t": "L'ascesa di Hitler",
-"ty": "show",
+"t": "Rocco e i suoi fratelli",
+"ty": "film",
 "s": "raistoria",
 "time": "21:15",
-"dur": 120,
+"dur": 170,
 "m": [
-"relax"
+"emozione"
+],
+"g": "Drammatico",
+"e": "🎭",
+"c": [
+"#41295a",
+"#2f0743"
 ],
 "w": [
-"famiglia",
+"solo",
 "coppia",
-"solo"
+"amici"
+],
+"v": 8.0,
+"vc": 694,
+"pop": 4,
+"l": "it",
+"gs": [
+18,
+10749,
+80
+],
+"y": "1960",
+"p": "/9O4pU1lyPdnLQOB7tHKgYV7Mno6.jpg",
+"tmdb": "movie/8422",
+"d": "La famiglia Parondi è arrivata dal Sud a Milano, dove vive in misere condizioni. Dei quattro fratelli, Rocco cerca fortuna nella boxe, ma il suo desiderio è quello di…"
+},
+{
+"t": "Il caso Braibanti",
+"ty": "film",
+"s": "raistoria",
+"time": "00:05",
+"dur": 110,
+"m": [
+"relax"
 ],
 "g": "Documentario",
 "e": "🌍",
@@ -1590,12 +1554,536 @@
 "#56ab2f",
 "#a8e063"
 ],
-"d": "Documentario in prima serata su Rai Storia."
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 0,
+"vc": 3,
+"pop": 0,
+"l": "it",
+"gs": [
+99
+],
+"y": "2020",
+"p": "/9XNr96mWp7IRt5NnzlW8upuPGNa.jpg",
+"tmdb": "movie/738980",
+"d": "Poeta, artista visivo, drammaturgo, studioso delle formiche, Aldo Braibanti (1922-2014), è stato una mente affascinante e  poliedrica, sfuggente a ogni facile etichetta,…"
+},
+{
+"t": "Uno Rosso",
+"ty": "film",
+"s": "skycin1",
+"time": "21:15",
+"dur": 125,
+"m": [
+"tensione"
+],
+"g": "Azione",
+"e": "💥",
+"c": [
+"#cb2d3e",
+"#ef473a"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 6.9,
+"vc": 3308,
+"pop": 27,
+"l": "en",
+"gs": [
+28,
+12,
+35
+],
+"y": "2024",
+"p": "/nFrFdjAiSepToRqVAAxR757WvXq.jpg",
+"tmdb": "movie/845781",
+"d": "Dopo che Babbo Natale - nome in codice: UNO ROSSO - viene rapito, il capo della sicurezza del Polo Nord (Dwayne Johnson) deve fare squadra con il più famigerato…",
+"also": [
+"skycoll"
+]
+},
+{
+"t": "Pelé",
+"ty": "film",
+"s": "skycin1",
+"time": "23:20",
+"dur": 110,
+"m": [
+"emozione"
+],
+"g": "Drammatico",
+"e": "🎭",
+"c": [
+"#41295a",
+"#2f0743"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 7.3,
+"vc": 1180,
+"pop": 4,
+"l": "en",
+"gs": [
+18
+],
+"y": "2016",
+"p": "/aJoDgK9PUClJOlpA1xUixj8dvsN.jpg",
+"tmdb": "movie/245913",
+"d": "È il 1950 e il Brasile intero ha la radio all'orecchio o gli occhi puntati al piccolo schermo: è una questione di orgoglio nazionale. La sconfitta in casa, per mano…"
+},
+{
+"t": "Diamanti",
+"ty": "film",
+"s": "skycin2",
+"time": "21:15",
+"dur": 135,
+"m": [
+"risate",
+"relax"
+],
+"g": "Commedia",
+"e": "😂",
+"c": [
+"#f7971e",
+"#ffd200"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 7.1,
+"vc": 337,
+"pop": 3,
+"l": "it",
+"gs": [
+35,
+18
+],
+"y": "2024",
+"p": "/l9Gwwr7nMQzCsOZ9B0b6FlOWTU6.jpg",
+"tmdb": "movie/1299046",
+"d": "Un regista convoca le sue attrici preferite, quelle con cui ha lavorato e quelle che ha amato. Vuole fare un film sulle donne ma non svela molto: le osserva, prende…"
+},
+{
+"t": "Napoli velata",
+"ty": "film",
+"s": "skycin2",
+"time": "23:30",
+"dur": 110,
+"m": [
+"tensione"
+],
+"g": "Thriller",
+"e": "😬",
+"c": [
+"#232526",
+"#5b5e49"
+],
+"w": [
+"solo",
+"coppia"
+],
+"v": 6.2,
+"vc": 479,
+"pop": 1,
+"l": "it",
+"gs": [
+53
+],
+"y": "2017",
+"p": "/yeBoqrhmXvg4y7nQQbida6KEI0J.jpg",
+"tmdb": "movie/485894",
+"d": "Questa è la storia di Adriana, una medico legale che vive e lavora a Napoli. Un giorno, durante un'ispezione nella chiesa di Santa Maria degli Angeli, incontra Andrea,…"
+},
+{
+"t": "Batman - Il ritorno",
+"ty": "film",
+"s": "skycoll",
+"time": "23:55",
+"dur": 110,
+"m": [
+"tensione"
+],
+"g": "Azione",
+"e": "💥",
+"c": [
+"#cb2d3e",
+"#ef473a"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 7.0,
+"vc": 7471,
+"pop": 14,
+"l": "en",
+"gs": [
+28,
+14
+],
+"y": "1992",
+"p": "/yXFDYjcMKKmtSc8ni3oUcRueI7Q.jpg",
+"tmdb": "movie/364",
+"d": "A Gotham City il giovane miliardario Bruce Wayne è il misterioso Batman, che agisce contro i malfattori. La sua identità è nota solo al fedele ed anziano domestico…"
+},
+{
+"t": "Wonder",
+"ty": "film",
+"s": "skyfam",
+"time": "21:00",
+"dur": 115,
+"m": [
+"risate",
+"relax"
+],
+"g": "Famiglia",
+"e": "👨‍👩‍👧",
+"c": [
+"#74ebd5",
+"#9face6"
+],
+"kids": 1,
+"w": [
+"famiglia",
+"coppia",
+"amici"
+],
+"v": 8.1,
+"vc": 8510,
+"pop": 12,
+"l": "en",
+"gs": [
+10751,
+18
+],
+"y": "2017",
+"p": "/9pMD8L0vEn5cgreXFX6IVinwzhs.jpg",
+"tmdb": "movie/406997",
+"d": "Nato con un'anomalia facciale che non gli ha mai consentito di frequentare una scuola normale, Auggie Pullman diventa il più improbabile degli eroi quando viene ammesso…"
+},
+{
+"t": "La mummia",
+"ty": "film",
+"s": "skyfam",
+"time": "22:55",
+"dur": 110,
+"m": [
+"emozione",
+"tensione"
+],
+"g": "Avventura",
+"e": "🗺️",
+"c": [
+"#f7971e",
+"#c94b4b"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 7.0,
+"vc": 10685,
+"pop": 19,
+"l": "en",
+"gs": [
+12,
+28,
+14
+],
+"y": "1999",
+"p": "/uosqdJCGaqtwXkrqC0DTbLIhQdg.jpg",
+"tmdb": "movie/564",
+"d": "Nel 1719 a. C. a Tebe in Egitto nasce un amore proibito tra il gran sacerdote Imhotep e l'amante del faraone. La ragazza per la disperazione si uccide e il sacerdote si…"
+},
+{
+"t": "Il mio nome è Nessuno",
+"ty": "film",
+"s": "skyact",
+"time": "21:00",
+"dur": 120,
+"m": [
+"risate",
+"relax"
+],
+"g": "Commedia",
+"e": "😂",
+"c": [
+"#f7971e",
+"#ffd200"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 7.3,
+"vc": 1120,
+"pop": 5,
+"l": "it",
+"gs": [
+35,
+37
+],
+"y": "1973",
+"p": "/eb1kvIacJADms3MMVqeXy4c4Y4o.jpg",
+"tmdb": "movie/9474",
+"d": "1899: un celebre pistolero, ormai vecchio, decide di lasciare il West e partire per l'Europa. Incontra un giovanotto che lo ammira e gli si mette alle costole,…"
+},
+{
+"t": "Memory",
+"ty": "film",
+"s": "skyact",
+"time": "23:00",
+"dur": 110,
+"m": [
+"tensione"
+],
+"g": "Azione",
+"e": "💥",
+"c": [
+"#cb2d3e",
+"#ef473a"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 6.7,
+"vc": 1752,
+"pop": 6,
+"l": "en",
+"gs": [
+28,
+53,
+80
+],
+"y": "2022",
+"p": "/hy2xd5yEPzFQTgzpEUrBInjVtPA.jpg",
+"tmdb": "movie/818397",
+"d": "Alex Lewis, sicario ormai prossimo al ritiro, viene chiamato a svolgere un’ultima missione. Ma quando scopre che il bersaglio è una giovane ragazza, rifiuta di portare a…"
+},
+{
+"t": "Piedone - Uno sbirro a Napoli",
+"ty": "serie",
+"s": "skysus",
+"time": "21:00",
+"dur": 200,
+"m": [
+"risate",
+"relax"
+],
+"g": "Commedia",
+"e": "😂",
+"c": [
+"#f7971e",
+"#ffd200"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 6.1,
+"vc": 17,
+"pop": 4,
+"l": "it",
+"gs": [
+35,
+10759,
+80
+],
+"y": "2024",
+"p": "/2AmJZd2W7Sv8O6p7bA1CdQHWuuj.jpg",
+"tmdb": "tv/276021",
+"d": "Stagione 2 - Ep. 3. Per Vincenzo Palmieri tornare a Napoli significa chiudere i conti con il passato. Allievo del popolare Commissario Rizzo, detto Piedone, dovrà conquistare la fiducia…"
+},
+{
+"t": "Il dilemma",
+"ty": "film",
+"s": "skyrom",
+"time": "21:00",
+"dur": 115,
+"m": [
+"risate",
+"relax"
+],
+"g": "Commedia",
+"e": "😂",
+"c": [
+"#f7971e",
+"#ffd200"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 5.4,
+"vc": 970,
+"pop": 4,
+"l": "en",
+"gs": [
+35,
+18
+],
+"y": "2011",
+"p": "/68mFqEHTUlFgn13AXUR8XH4y3tV.jpg",
+"tmdb": "movie/44564",
+"d": "Amici sul lavoro, amici nella vita. Ronny e Nick sono un team: la mente e il braccio, il genio dei motori e quello del marketing, uno inventa l'altro promuove e insieme…"
+},
+{
+"t": "Un uragano all'improvviso",
+"ty": "film",
+"s": "skyrom",
+"time": "22:55",
+"dur": 110,
+"m": [
+"risate",
+"relax"
+],
+"g": "Commedia",
+"e": "😂",
+"c": [
+"#f7971e",
+"#ffd200"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 5.4,
+"vc": 750,
+"pop": 3,
+"l": "en",
+"gs": [
+35,
+10749
+],
+"y": "2017",
+"p": "/9bBI3XU2isGutOpBpwsr9p5aRjB.jpg",
+"tmdb": "movie/339404",
+"d": "Due amiche si ritrovano a competere per lo stesso ragazzo durante una sosta forzata a St. Louis, dopo che il loro aereo ha subito una deviazione a causa di un uragano."
+},
+{
+"t": "La verità negata",
+"ty": "film",
+"s": "skydra",
+"time": "21:00",
+"dur": 130,
+"m": [
+"emozione"
+],
+"g": "Drammatico",
+"e": "🎭",
+"c": [
+"#41295a",
+"#2f0743"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 6.8,
+"vc": 725,
+"pop": 3,
+"l": "en",
+"gs": [
+18,
+36
+],
+"y": "2016",
+"p": "/t59tkQzxFXz0MDDBunmsc2cVFQd.jpg",
+"tmdb": "movie/402298",
+"d": "La professoressa Deborah Lipstadt intraprende una battaglia legale tesa a far luce sulla verità storica che David Irving, storico negazionista, continua a rifiutare.…"
+},
+{
+"t": "18 regali",
+"ty": "film",
+"s": "skydra",
+"time": "23:10",
+"dur": 110,
+"m": [
+"emozione"
+],
+"g": "Drammatico",
+"e": "🎭",
+"c": [
+"#41295a",
+"#2f0743"
+],
+"kids": 1,
+"w": [
+"famiglia",
+"coppia",
+"amici"
+],
+"v": 7.4,
+"vc": 720,
+"pop": 2,
+"l": "it",
+"gs": [
+18,
+10751
+],
+"y": "2020",
+"p": "/xvXSGXTN18Lvp3sGoFpzLgwyoOV.jpg",
+"tmdb": "movie/630220",
+"d": "Quella di Elisa Girotto è una storia d’amore. Potente, indelebile. Di un amore che ha la forza di non arrendersi quando tutto intorno crolla. Elisa aveva solo…"
+},
+{
+"t": "I delitti del BarLume",
+"ty": "serie",
+"s": "skycom",
+"time": "21:00",
+"dur": 105,
+"m": [
+"risate",
+"relax"
+],
+"g": "Commedia",
+"e": "😂",
+"c": [
+"#f7971e",
+"#ffd200"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 7.7,
+"vc": 22,
+"pop": 5,
+"l": "it",
+"gs": [
+35,
+80
+],
+"y": "2013",
+"p": "/bF6kBL1AMldPVhihMOelAbHeU2V.jpg",
+"tmdb": "tv/232877",
+"d": "Massimo è un ombroso barista, divorziato da poco, che si trova a indagare su alcuni delitti che avvengono nella sua cittadina toscana, Pineta. Il suo istinto…"
 },
 {
 "t": "Family Therapy",
 "ty": "film",
-"s": "skycin1",
+"s": "skycin24",
 "time": "21:15",
 "dur": 95,
 "m": [
@@ -1628,7 +2116,7 @@
 {
 "t": "I tre moschettieri - Milady",
 "ty": "film",
-"s": "skycin1",
+"s": "skycin24",
 "time": "22:50",
 "dur": 110,
 "m": [
@@ -1661,585 +2149,11 @@
 "d": "Constance viene rapita sotto gli occhi di D'Artagnan. In una frenetica ricerca per salvarla, il giovane moschettiere è costretto a unire le sue forze con quelle della…"
 },
 {
-"t": "Civil War",
-"ty": "film",
-"s": "skycin2",
-"time": "21:15",
-"dur": 110,
-"m": [
-"tensione",
-"emozione"
-],
-"g": "Guerra",
-"e": "🎖️",
-"c": [
-"#3a3a1c",
-"#6b6b3a"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.8,
-"vc": 4803,
-"pop": 14,
-"l": "en",
-"gs": [
-10752,
-28,
-18
-],
-"y": "2024",
-"p": "/vST6kIlOO2fJLtkonUErSpU83pk.jpg",
-"tmdb": "movie/929590",
-"d": "In un'America sull'orlo del collasso, attraverso terre desolate e città distrutte dall’esplosione di una guerra civile, un gruppo di reporter intraprende un viaggio in…"
-},
-{
-"t": "Anniversary",
-"ty": "film",
-"s": "skycin2",
-"time": "23:05",
-"dur": 110,
-"m": [
-"tensione"
-],
-"g": "Thriller",
-"e": "😬",
-"c": [
-"#232526",
-"#5b5e49"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 6.9,
-"vc": 281,
-"pop": 5,
-"l": "en",
-"gs": [
-53,
-18
-],
-"y": "2025",
-"p": "/sSdpXGBNt3mQzjZZVK6eV5NcPdc.jpg",
-"tmdb": "movie/1126336",
-"d": "Quando il figlio di Ellen e Paul presenta la sua nuova ragazza in un bel pomeriggio durante la festa per il loro venticinquesimo anniversario, nessuno sospetta che…"
-},
-{
-"t": "Un Natale con i fiocchi",
-"ty": "film",
-"s": "skycoll",
-"time": "21:15",
-"dur": 105,
-"m": [
-"risate",
-"relax"
-],
-"g": "Commedia",
-"e": "😂",
-"c": [
-"#f7971e",
-"#ffd200"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 5.3,
-"vc": 81,
-"pop": 0,
-"l": "it",
-"gs": [
-35,
-10770
-],
-"y": "2012",
-"p": "/jItE6YrtbNHfb2GMNdBIx8fXluH.jpg",
-"tmdb": "movie/153070",
-"d": "Dopo 30 anni, Lino Fiocchi rivede l’ex amico Alex Morelli in prossimità del Natale. Ingenuo poliziotto, Lino incontra Alex davanti a una banca mentre fa da palo per una…"
-},
-{
-"t": "Innamorarsi",
-"ty": "film",
-"s": "skycoll",
-"time": "23:00",
-"dur": 110,
-"m": [
-"emozione"
-],
-"g": "Drammatico",
-"e": "🎭",
-"c": [
-"#41295a",
-"#2f0743"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.6,
-"vc": 418,
-"pop": 3,
-"l": "en",
-"gs": [
-18,
-10749
-],
-"y": "1984",
-"p": "/weUCuUCjBo9xgWEETK4rO0Xvtv7.jpg",
-"tmdb": "movie/52744",
-"d": "Durante lo shopping di Natale, Frank and Molly si incontrano e si conoscono. Questo breve e fugace momento comincera' a cambiare le loro vite, quando si reincontraranno…"
-},
-{
-"t": "Tutti per 1 - 1 per tutti",
-"ty": "film",
-"s": "skyfam",
-"time": "21:00",
-"dur": 120,
-"m": [
-"emozione",
-"tensione"
-],
-"g": "Avventura",
-"e": "🗺️",
-"c": [
-"#f7971e",
-"#c94b4b"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 5.8,
-"vc": 164,
-"pop": 1,
-"l": "it",
-"gs": [
-10770,
-12,
-35
-],
-"y": "2020",
-"p": "/8PBmNXkiSskH6VzJ4FcmMH06QxK.jpg",
-"tmdb": "movie/715869",
-"d": "Sempre goliardici ma più arrugginiti, tornano i Moschettieri D’Artagnan, Porthos e Athos, richiamati dalla Regina Anna d’Austria per un’ultimissima missione segreta.…"
-},
-{
-"t": "Transformers - La vendetta del caduto",
-"ty": "film",
-"s": "skyfam",
-"time": "23:00",
-"dur": 110,
-"m": [
-"tensione",
-"emozione"
-],
-"g": "Fantascienza",
-"e": "🚀",
-"c": [
-"#0f2027",
-"#2c5364"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.2,
-"vc": 9607,
-"pop": 4,
-"l": "en",
-"gs": [
-878,
-28,
-12
-],
-"y": "2009",
-"p": "/u3WIXFRAtj3YaygUPSyjwA2Vhmj.jpg",
-"tmdb": "movie/8373",
-"d": "Sam Witwicky sta per partire per il college e si trova costretto a doversi separare per la prima volta dalla sua ragazza Mikaela e dalla sua famiglia, quando…"
-},
-{
-"t": "Mission: Impossible - The Final Reckoning",
-"ty": "film",
-"s": "skyact",
-"time": "21:00",
-"dur": 170,
-"m": [
-"tensione"
-],
-"g": "Azione",
-"e": "💥",
-"c": [
-"#cb2d3e",
-"#ef473a"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.2,
-"vc": 3409,
-"pop": 25,
-"l": "en",
-"gs": [
-28,
-53,
-12
-],
-"y": "2025",
-"p": "/bhBHcUBEGEuEu9iVEgDlSsQIn5l.jpg",
-"tmdb": "movie/575265",
-"d": "La fine del mondo è vicina ma Ethan Hunt non è lontano e riparte da dove aveva lasciato. Recuperata una preziosa chiave crociata, deve raggiungere adesso il Sevastopol,…"
-},
-{
-"t": "Batman Forever",
-"ty": "film",
-"s": "skyact",
-"time": "23:50",
-"dur": 110,
-"m": [
-"tensione"
-],
-"g": "Azione",
-"e": "💥",
-"c": [
-"#cb2d3e",
-"#ef473a"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 5.5,
-"vc": 5893,
-"pop": 10,
-"l": "en",
-"gs": [
-28,
-80,
-14
-],
-"y": "1995",
-"p": "/3RdMrYlo00Q17KRTwJhtvFNQRe0.jpg",
-"tmdb": "movie/414",
-"d": "Due criminali funestano Gotham City: \"Due Facce\", magistrato deturpato e impazzito, e l'Enigmista, scienziato folle e geniale con l'ossessione degli indovinelli. Bruce…"
-},
-{
-"t": "Verita' a tutti i costi",
-"ty": "film",
-"s": "skysus",
-"time": "21:00",
-"dur": 100,
-"m": [
-"tensione"
-],
-"g": "Azione",
-"e": "💥",
-"c": [
-"#cb2d3e",
-"#ef473a"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.2,
-"vc": 285,
-"pop": 4,
-"l": "en",
-"gs": [
-28,
-53
-],
-"y": "2024",
-"p": "/9CooFNMCy76bfb5BhyJjKYqc1GI.jpg",
-"tmdb": "movie/1093995",
-"d": "Dopo aver appreso che la morte di sua moglie non è stata un incidente, un ex capo stazione della CIA è costretto a tornare nel mondo dello spionaggio, collaborando con…"
-},
-{
-"t": "The Conjuring - Il caso Enfield",
-"ty": "film",
-"s": "skysus",
-"time": "22:40",
-"dur": 110,
-"m": [
-"tensione"
-],
-"g": "Horror",
-"e": "👻",
-"c": [
-"#1a0000",
-"#7a0000"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 7.3,
-"vc": 9604,
-"pop": 13,
-"l": "en",
-"gs": [
-27
-],
-"y": "2016",
-"p": "/6hSoHPK0KbfGZ7Aw1OQZ4nLgFm7.jpg",
-"tmdb": "movie/259693",
-"d": "Lorraine ed Ed Warren, esperti di paranormale, per una delle loro indagini più terrificanti si recano a Londra con lo scopo di aiutare una madre single che sta tentando…"
-},
-{
-"t": "Le cose non dette",
-"ty": "film",
-"s": "skyrom",
-"time": "21:00",
-"dur": 115,
-"m": [
-"emozione"
-],
-"g": "Drammatico",
-"e": "🎭",
-"c": [
-"#41295a",
-"#2f0743"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.9,
-"vc": 165,
-"pop": 3,
-"l": "it",
-"gs": [
-18
-],
-"y": "2026",
-"p": "/sK4MZKEzQk5ajgLKI8QnU129UdY.jpg",
-"tmdb": "movie/1473635",
-"d": "Tra Tangeri e Roma, le fragilità, i desideri, le insidie e i momenti di luce nei rapporti tra donne e uomini, madri e figlie, amanti e disincanti. La sottilissima linea…"
-},
-{
-"t": "Tumbledown - Gli imprevisti della vita",
-"ty": "film",
-"s": "skyrom",
-"time": "22:55",
-"dur": 110,
-"m": [
-"emozione",
-"relax"
-],
-"g": "Romantico",
-"e": "💕",
-"c": [
-"#a8577e",
-"#f1a7a1"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.2,
-"vc": 198,
-"pop": 2,
-"l": "en",
-"gs": [
-10749,
-35,
-18
-],
-"y": "2016",
-"p": "/cv8Oj2YU5u8BGg5Z2PUySZEy6vW.jpg",
-"tmdb": "movie/207936",
-"d": "Hannah ha iniziato a riprendersi dalla morte del marito, un musicista acclamato del quale sta scrivendo la biografia, quando incontra Andrew, uno sfacciato scrittore di…"
-},
-{
-"t": "Vita segreta di Maria Capasso",
-"ty": "film",
-"s": "skydra",
-"time": "21:00",
-"dur": 100,
-"m": [
-"emozione"
-],
-"g": "Drammatico",
-"e": "🎭",
-"c": [
-"#41295a",
-"#2f0743"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 5.9,
-"vc": 39,
-"pop": 1,
-"l": "it",
-"gs": [
-18,
-80,
-10749
-],
-"y": "2019",
-"p": "/ziWOgBQSTevMcFvUzFoZecm1zQ6.jpg",
-"tmdb": "movie/605257",
-"d": "Maria (Luisa Ranieri) ha sposato giovanissima un onesto lavoratore, fa l’estetista part time e ha tre figli. La sua è una vita come tante di quelle della periferia…"
-},
-{
-"t": "Monsieur Aznavour",
-"ty": "film",
-"s": "skydra",
-"time": "22:40",
-"dur": 110,
-"m": [
-"emozione"
-],
-"g": "Storico",
-"e": "📜",
-"c": [
-"#3e5151",
-"#decba4"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.2,
-"vc": 379,
-"pop": 3,
-"l": "fr",
-"gs": [
-36,
-10402,
-18
-],
-"y": "2024",
-"p": "/23FkaTaAosaTcTgyuJdTf7TvcJu.jpg",
-"tmdb": "movie/1002155",
-"d": "Dalla sua infanzia povera alla sua ascesa alla fama, dai suoi trionfi ai suoi fallimenti, da Parigi a New York, scopri il viaggio eccezionale di un artista. Intimo,…"
-},
-{
-"t": "I delitti del BarLume",
-"ty": "serie",
-"s": "skycom",
-"time": "21:00",
-"dur": 90,
-"m": [
-"risate",
-"relax"
-],
-"g": "Commedia",
-"e": "😂",
-"c": [
-"#f7971e",
-"#ffd200"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.7,
-"vc": 22,
-"pop": 5,
-"l": "it",
-"gs": [
-35,
-80
-],
-"y": "2013",
-"p": "/bF6kBL1AMldPVhihMOelAbHeU2V.jpg",
-"tmdb": "tv/232877",
-"d": "Stagione 1 - Ep. 2. Massimo è un ombroso barista, divorziato da poco, che si trova a indagare su alcuni delitti che avvengono nella sua cittadina toscana, Pineta. Il suo istinto…"
-},
-{
-"t": "Ballerina",
-"ty": "film",
-"s": "skycin24",
-"time": "21:15",
-"dur": 125,
-"m": [
-"tensione"
-],
-"g": "Azione",
-"e": "💥",
-"c": [
-"#cb2d3e",
-"#ef473a"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.2,
-"vc": 3195,
-"pop": 19,
-"l": "en",
-"gs": [
-28,
-53,
-80
-],
-"y": "2025",
-"p": "/fgzv2GA50AcvajcrIsShEOJ8G5v.jpg",
-"tmdb": "movie/541671",
-"d": "La giovanissima ballerina Rooney diventa una killer in seguito all'uccisione di tutta la sua famiglia. Una volta cresciuta e addestrata, la donna è assetata di vendetta…"
-},
-{
-"t": "Adaline - L'eterna giovinezza",
-"ty": "film",
-"s": "skycin24",
-"time": "23:20",
-"dur": 110,
-"m": [
-"emozione",
-"relax"
-],
-"g": "Romantico",
-"e": "💕",
-"c": [
-"#a8577e",
-"#f1a7a1"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.5,
-"vc": 7292,
-"pop": 9,
-"l": "en",
-"gs": [
-10749,
-14,
-18
-],
-"y": "2015",
-"p": "/dehVZaQuRTae4uQnOkQvGX8psgz.jpg",
-"tmdb": "movie/293863",
-"d": "Adeline, una giovane donna nata a cavallo del XX secolo, cessa misteriosamente di invecchiare in seguito a un incidente avvenuto in una gelida notte. Mentre custodisce…"
-},
-{
-"t": "Alessandro Borghese: 4 ristoranti",
+"t": "MasterChef Italia",
 "ty": "show",
 "s": "skyuno",
-"time": "21:15",
-"dur": 165,
+"time": "21:35",
+"dur": 85,
 "m": [
 "relax"
 ],
@@ -2257,43 +2171,11 @@
 "d": "Lifestyle in prima serata su Sky Uno."
 },
 {
-"t": "Task",
+"t": "Avvocato Ligas",
 "ty": "serie",
 "s": "skyatlantic",
-"time": "21:05",
-"dur": 70,
-"m": [
-"tensione"
-],
-"g": "Crime",
-"e": "🕵️",
-"c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 7.0,
-"vc": 434,
-"pop": 17,
-"l": "en",
-"gs": [
-80,
-18
-],
-"y": "2025",
-"p": "/9JdL1aQdAQiyYYQ2xCqbHaEcZt8.jpg",
-"tmdb": "tv/228305",
-"d": "Stagione 1 - Ep. 3. Nella periferia operaia di Philadelphia, un agente dell'FBI dirige una task force per porre fine a una serie di violente rapine compiute da un insospettabile padre di…"
-},
-{
-"t": "War: Il divorzio del secolo",
-"ty": "serie",
-"s": "skyatlantic",
-"time": "22:15",
-"dur": 50,
+"time": "21:15",
+"dur": 60,
 "m": [
 "emozione"
 ],
@@ -2308,23 +2190,52 @@
 "coppia",
 "amici"
 ],
-"v": 7.3,
-"vc": 61,
-"pop": 22,
-"l": "en",
+"v": 7.8,
+"vc": 22,
+"pop": 3,
+"l": "it",
 "gs": [
 18
 ],
 "y": "2026",
-"p": "/AtCR5LMuvwepTi1kipKq878Rbuq.jpg",
-"tmdb": "tv/298852",
-"d": "Due prestigiosi studi legali londinesi si scontrano in una scandalosa causa di divorzio che scuote il mondo forense, dando vita a un'aspra battaglia per la supremazia…",
-"also": [
-"skyserie"
-]
+"p": "/vZJsHSCcS42IK1SA9sR0Un10coE.jpg",
+"tmdb": "tv/314658",
+"d": "Stagione 1 - Ep. 5. Geniale ma controverso, l'avvocato Lorenzo Ligas lotta per i casi disperati di Milano con la tirocinante idealista Marta, cercando giustizia mentre affronta i propri…"
 },
 {
-"t": "NCIS - Unità anticrimine",
+"t": "The Gilded Age",
+"ty": "serie",
+"s": "skyserie",
+"time": "21:15",
+"dur": 60,
+"m": [
+"emozione"
+],
+"g": "Drammatico",
+"e": "🎭",
+"c": [
+"#41295a",
+"#2f0743"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 7.7,
+"vc": 316,
+"pop": 97,
+"l": "en",
+"gs": [
+18
+],
+"y": "2022",
+"p": "/tdsuFe0JVLqjxfptElRA9YFJcUE.jpg",
+"tmdb": "tv/81723",
+"d": "Stagione 4 - Ep. 6. New York, 1882: la giovane Marian si trasferisce dalle zie a New York e incontra la dura realtà dell'alta società."
+},
+{
+"t": "Law & Order - Unità vittime speciali",
 "ty": "serie",
 "s": "skyinv",
 "time": "20:25",
@@ -2342,77 +2253,9 @@
 "solo",
 "coppia"
 ],
-"v": 7.6,
-"vc": 2639,
-"pop": 1009,
-"l": "en",
-"gs": [
-80,
-18,
-10759
-],
-"y": "2003",
-"p": "/mCA9VTvNNMalJ0WBoUcjxMh4UJV.jpg",
-"tmdb": "tv/4614",
-"d": "L'NCIS (Naval Criminal Investigative Service) è un nucleo di agenti investigativi speciali incaricati di indagare su crimini che coinvolgono personale della Marina…"
-},
-{
-"t": "Piedone - Uno sbirro a Napoli",
-"ty": "serie",
-"s": "skyinv",
-"time": "21:15",
-"dur": 85,
-"m": [
-"risate",
-"relax"
-],
-"g": "Commedia",
-"e": "😂",
-"c": [
-"#f7971e",
-"#ffd200"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.1,
-"vc": 17,
-"pop": 3,
-"l": "it",
-"gs": [
-35,
-10759,
-80
-],
-"y": "2024",
-"p": "/2AmJZd2W7Sv8O6p7bA1CdQHWuuj.jpg",
-"tmdb": "tv/276021",
-"d": "Stagione 2 - Ep. 3. Per Vincenzo Palmieri tornare a Napoli significa chiudere i conti con il passato. Allievo del popolare Commissario Rizzo, detto Piedone, dovrà conquistare la fiducia…"
-},
-{
-"t": "Law & Order - Unità vittime speciali",
-"ty": "serie",
-"s": "skyinv",
-"time": "22:40",
-"dur": 50,
-"m": [
-"tensione"
-],
-"g": "Crime",
-"e": "🕵️",
-"c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
 "v": 8.0,
-"vc": 4443,
-"pop": 2097,
+"vc": 4445,
+"pop": 1895,
 "l": "en",
 "gs": [
 80,
@@ -2425,11 +2268,33 @@
 "d": "Le indagini dell'Unità Vittime Speciali, una nuova squadra speciale della Polizia di New York che si occupa di crimini a sfondo sessuale. In ogni episodio si segue da…"
 },
 {
-"t": "Matthew Perry:Tragedia a...",
+"t": "Agatha Christie's Tommy & Tuppence",
+"ty": "serie",
+"s": "skyinv",
+"time": "21:15",
+"dur": 50,
+"m": [
+"emozione"
+],
+"g": "Serie",
+"e": "📺",
+"c": [
+"#614385",
+"#516395"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"d": "Stagione 1 - Ep. 3."
+},
+{
+"t": "Killer Investigations",
 "ty": "show",
 "s": "skycrime",
-"time": "20:55",
-"dur": 120,
+"time": "21:10",
+"dur": 165,
 "m": [
 "tensione"
 ],
@@ -2447,11 +2312,11 @@
 "d": "Cronaca in prima serata su Sky Crime."
 },
 {
-"t": "In Missione Per Mussolini",
+"t": "Sul filo di lana - Roma 1960",
 "ty": "show",
 "s": "history",
 "time": "21:10",
-"dur": 125,
+"dur": 130,
 "m": [
 "relax"
 ],
@@ -2469,33 +2334,11 @@
 "d": "Documentario in prima serata su History."
 },
 {
-"t": "UFO Investigation",
-"ty": "show",
-"s": "skydocs",
-"time": "20:25",
-"dur": 50,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Sky Documentaries."
-},
-{
-"t": "Cremonini: Amateur Forever",
+"t": "Pearl Harbor: In tempo reale",
 "ty": "show",
 "s": "skydocs",
 "time": "21:15",
-"dur": 135,
+"dur": 100,
 "m": [
 "relax"
 ],
@@ -2513,11 +2356,11 @@
 "d": "Documentario in prima serata su Sky Documentaries."
 },
 {
-"t": "Montagne: I giganti della Terra",
+"t": "The Americas",
 "ty": "show",
 "s": "skynature",
-"time": "21:15",
-"dur": 115,
+"time": "20:25",
+"dur": 50,
 "m": [
 "relax"
 ],
@@ -2535,33 +2378,11 @@
 "d": "Documentario in prima serata su Sky Nature."
 },
 {
-"t": "Spirituality: Alla scoperta di un'altra Umbria",
-"ty": "show",
-"s": "skyarte",
-"time": "20:50",
-"dur": 25,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Sky Arte."
-},
-{
-"t": "Abba: 50 anni di musica",
+"t": "Cremonini: Amateur Forever",
 "ty": "show",
 "s": "skyarte",
 "time": "21:15",
-"dur": 110,
+"dur": 120,
 "m": [
 "relax"
 ],
@@ -2579,10 +2400,10 @@
 "d": "Documentario in prima serata su Sky Arte."
 },
 {
-"t": "Salernitana - Audace",
+"t": "Serie A · Como - Bologna",
 "ty": "sport",
-"s": "now",
-"time": "20:20",
+"s": "dazn",
+"time": "20:40",
 "dur": 110,
 "m": [
 "sport"
@@ -2592,101 +2413,26 @@
 "solo",
 "coppia"
 ],
-"g": "Sport",
-"e": "🏟️",
+"g": "Calcio",
+"e": "⚽",
 "c": [
 "#0b8793",
 "#360033"
 ],
-"d": "In diretta su Sky Sport.",
+"d": "In diretta su DAZN e Sky Sport.",
+"also": [
+"now"
+],
 "teams": [
-"Salernitana",
-"Audace"
+"Como",
+"Bologna"
 ]
 },
 {
-"t": "UEFA Champions League · Borussia Dortmund - Inter",
+"t": "Premier League · Manchester City - Chelsea",
 "ty": "sport",
 "s": "now",
-"time": "19:55",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su Sky Sport.",
-"teams": [
-"Borussia Dortmund",
-"Inter"
-]
-},
-{
-"t": "Amburgo - Schalke 04",
-"ty": "sport",
-"s": "now",
-"time": "20:25",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su Sky Sport.",
-"teams": [
-"Amburgo",
-"Schalke 04"
-]
-},
-{
-"t": "Virtus Bologna - Maccabi",
-"ty": "sport",
-"s": "now",
-"time": "20:20",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su Sky Sport.",
-"teams": [
-"Virtus Bologna",
-"Maccabi"
-]
-},
-{
-"t": "Serie C · Crotone - Scafatese",
-"ty": "sport",
-"s": "now",
-"time": "20:20",
+"time": "21:15",
 "dur": 110,
 "m": [
 "sport"
@@ -2704,12 +2450,38 @@
 ],
 "d": "In diretta su Sky Sport.",
 "teams": [
-"Crotone",
-"Scafatese"
+"Manchester City",
+"Chelsea"
 ]
 },
 {
-"t": "GP Austria: Gara F1",
+"t": "Eurolega · Panathinaikos Aktor - Olympiacos",
+"ty": "sport",
+"s": "now",
+"time": "21:25",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Basket",
+"e": "🏀",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su Sky Sport.",
+"teams": [
+"Panathinaikos Aktor",
+"Olympiacos"
+]
+},
+{
+"t": "GP Belgio: Gara F1",
 "ty": "sport",
 "s": "now",
 "time": "21:00",
@@ -2731,10 +2503,10 @@
 "d": "In diretta su Sky Sport."
 },
 {
-"t": "GP Germania: Sprint Race MotoGP",
+"t": "GP Gran Bretagna: Sprint Race MotoGP",
 "ty": "sport",
 "s": "now",
-"time": "21:05",
+"time": "20:50",
 "dur": 110,
 "m": [
 "sport"
@@ -2753,10 +2525,10 @@
 "d": "In diretta su Sky Sport."
 },
 {
-"t": "GP Germania: Gara MotoGP",
+"t": "GP Gran Bretagna: Gara MotoGP",
 "ty": "sport",
 "s": "now",
-"time": "21:45",
+"time": "21:30",
 "dur": 110,
 "m": [
 "sport"
@@ -2775,10 +2547,10 @@
 "d": "In diretta su Sky Sport."
 },
 {
-"t": "CIRT - Brunello  - Power Stage",
+"t": "CIRC - Rally di Bassano - Powerstage",
 "ty": "sport",
 "s": "now",
-"time": "21:16",
+"time": "20:23",
 "dur": 110,
 "m": [
 "sport"
@@ -2796,8 +2568,60 @@
 ],
 "d": "In diretta su Sky Sport.",
 "teams": [
-"CIRT",
-"Brunello  - Power Stage"
+"CIRC",
+"Rally di Bassano - Powerstage"
+]
+},
+{
+"t": "Cardiff - Bath",
+"ty": "sport",
+"s": "dazn",
+"time": "21:00",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Rugby",
+"e": "🏉",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su DAZN.",
+"teams": [
+"Cardiff",
+"Bath"
+]
+},
+{
+"t": "Betis - Racing Santander",
+"ty": "sport",
+"s": "dazn",
+"time": "21:00",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Sport",
+"e": "🏟️",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su DAZN.",
+"teams": [
+"Betis",
+"Racing Santander"
 ]
 }
 ]
