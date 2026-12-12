@@ -245,7 +245,7 @@
 "amici"
 ],
 "v": 7.7,
-"vc": 11112,
+"vc": 11113,
 "pop": 20,
 "l": "en",
 "gs": [
@@ -279,7 +279,7 @@
 "amici"
 ],
 "v": 8.5,
-"vc": 37649,
+"vc": 37650,
 "pop": 59,
 "l": "en",
 "gs": [
@@ -382,7 +382,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 8826,
+"vc": 8827,
 "pop": 14,
 "l": "en",
 "gs": [
@@ -721,7 +721,7 @@
 "amici"
 ],
 "v": 5.9,
-"vc": 5650,
+"vc": 5652,
 "pop": 11,
 "l": "en",
 "gs": [
@@ -2570,58 +2570,6 @@
 "teams": [
 "CIRC",
 "Rally di Bassano - Powerstage"
-]
-},
-{
-"t": "Breogán - Real Madrid",
-"ty": "sport",
-"s": "dazn",
-"time": "21:00",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"Breogán",
-"Real Madrid"
-]
-},
-{
-"t": "Bristol Bears - Munster",
-"ty": "sport",
-"s": "dazn",
-"time": "21:00",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Rugby",
-"e": "🏉",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"Bristol Bears",
-"Munster"
 ]
 }
 ]
