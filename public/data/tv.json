@@ -245,7 +245,7 @@
 "amici"
 ],
 "v": 7.7,
-"vc": 11111,
+"vc": 11112,
 "pop": 20,
 "l": "en",
 "gs": [
@@ -279,7 +279,7 @@
 "amici"
 ],
 "v": 8.5,
-"vc": 37645,
+"vc": 37649,
 "pop": 59,
 "l": "en",
 "gs": [
@@ -623,7 +623,7 @@
 "coppia"
 ],
 "v": 8.0,
-"vc": 27132,
+"vc": 27134,
 "pop": 32,
 "l": "en",
 "gs": [
@@ -1394,7 +1394,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 3811,
+"vc": 3812,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -1592,7 +1592,7 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 3308,
+"vc": 3309,
 "pop": 27,
 "l": "en",
 "gs": [
@@ -1726,7 +1726,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 7471,
+"vc": 7472,
 "pop": 14,
 "l": "en",
 "gs": [
@@ -1761,7 +1761,7 @@
 "amici"
 ],
 "v": 8.1,
-"vc": 8510,
+"vc": 8511,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -1795,7 +1795,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 10685,
+"vc": 10686,
 "pop": 19,
 "l": "en",
 "gs": [
@@ -2224,7 +2224,7 @@
 ],
 "v": 7.7,
 "vc": 316,
-"pop": 97,
+"pop": 92,
 "l": "en",
 "gs": [
 18
@@ -2573,33 +2573,7 @@
 ]
 },
 {
-"t": "Cardiff - Bath",
-"ty": "sport",
-"s": "dazn",
-"time": "21:00",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Rugby",
-"e": "🏉",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"Cardiff",
-"Bath"
-]
-},
-{
-"t": "Betis - Racing Santander",
+"t": "Breogán - Real Madrid",
 "ty": "sport",
 "s": "dazn",
 "time": "21:00",
@@ -2620,8 +2594,34 @@
 ],
 "d": "In diretta su DAZN.",
 "teams": [
-"Betis",
-"Racing Santander"
+"Breogán",
+"Real Madrid"
+]
+},
+{
+"t": "Bristol Bears - Munster",
+"ty": "sport",
+"s": "dazn",
+"time": "21:00",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Rugby",
+"e": "🏉",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su DAZN.",
+"teams": [
+"Bristol Bears",
+"Munster"
 ]
 }
 ]
