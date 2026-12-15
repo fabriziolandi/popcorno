@@ -43,7 +43,7 @@
 "amici"
 ],
 "v": 0,
-"vc": 5,
+"vc": 6,
 "pop": 1,
 "l": "it",
 "gs": [
@@ -116,8 +116,8 @@
 "t": "La ruota della fortuna",
 "ty": "show",
 "s": "c5",
-"time": "20:38",
-"dur": 42,
+"time": "20:43",
+"dur": 37,
 "m": [
 "relax",
 "risate"
@@ -140,7 +140,7 @@
 "ty": "show",
 "s": "c5",
 "time": "21:20",
-"dur": 181,
+"dur": 194,
 "m": [
 "relax",
 "risate"
@@ -359,7 +359,7 @@
 ],
 "v": 7.5,
 "vc": 4603,
-"pop": 12,
+"pop": 11,
 "l": "en",
 "gs": [
 28,
@@ -461,7 +461,7 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 1887,
+"vc": 1888,
 "pop": 8,
 "l": "en",
 "gs": [
@@ -558,7 +558,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 749,
+"vc": 751,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -597,7 +597,7 @@
 "ty": "film",
 "s": "rai5",
 "time": "21:21",
-"dur": 162,
+"dur": 163,
 "m": [
 "tensione"
 ],
@@ -629,7 +629,7 @@
 "t": "Body Odyssey",
 "ty": "film",
 "s": "rai5",
-"time": "00:03",
+"time": "00:04",
 "dur": 110,
 "m": [
 "emozione"
@@ -1608,7 +1608,7 @@
 "amici"
 ],
 "v": 8.2,
-"vc": 13618,
+"vc": 13619,
 "pop": 19,
 "l": "en",
 "gs": [
@@ -1701,7 +1701,7 @@
 ],
 "v": 6.6,
 "vc": 26,
-"pop": 1,
+"pop": 2,
 "l": "en",
 "gs": [
 10770,
@@ -2107,7 +2107,7 @@
 "amici"
 ],
 "v": 7.8,
-"vc": 5173,
+"vc": 5174,
 "pop": 29,
 "l": "en",
 "gs": [
@@ -2816,6 +2816,32 @@
 "teams": [
 "Adrenalin",
 "Battiti di pesca 1"
+]
+},
+{
+"t": "Sir Sicoma Monini Perugia - Sada Cruzeiro Volei",
+"ty": "sport",
+"s": "dazn",
+"time": "20:30",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Sport",
+"e": "🏟️",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su DAZN.",
+"teams": [
+"Sir Sicoma Monini Perugia",
+"Sada Cruzeiro Volei"
 ]
 }
 ]
