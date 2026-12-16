@@ -45,7 +45,7 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 7595,
+"vc": 7596,
 "pop": 15,
 "l": "en",
 "gs": [
@@ -450,7 +450,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 4603,
+"vc": 4604,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -519,7 +519,7 @@
 ],
 "v": 5.8,
 "vc": 3930,
-"pop": 7,
+"pop": 6,
 "l": "en",
 "gs": [
 878,
@@ -727,7 +727,7 @@
 ],
 "v": 7.2,
 "vc": 306,
-"pop": 35,
+"pop": 32,
 "l": "de",
 "gs": [
 80,
@@ -1163,7 +1163,7 @@
 "coppia"
 ],
 "v": 7.3,
-"vc": 750,
+"vc": 751,
 "pop": 323,
 "l": "en",
 "gs": [
@@ -1812,7 +1812,7 @@
 "amici"
 ],
 "v": 6.0,
-"vc": 8471,
+"vc": 8472,
 "pop": 8,
 "l": "en",
 "gs": [
@@ -1980,7 +1980,7 @@
 "coppia"
 ],
 "v": 7.5,
-"vc": 746,
+"vc": 747,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -2305,7 +2305,7 @@
 ],
 "v": 8.2,
 "vc": 1298,
-"pop": 116,
+"pop": 108,
 "l": "en",
 "gs": [
 18
@@ -2768,31 +2768,5 @@
 "#360033"
 ],
 "d": "In diretta su Sky Sport."
-},
-{
-"t": "Narconon Volley Melendugno - C.B.L. Costa Volpino",
-"ty": "sport",
-"s": "dazn",
-"time": "20:30",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"Narconon Volley Melendugno",
-"C.B.L. Costa Volpino"
-]
 }
 ]
