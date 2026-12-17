@@ -90,8 +90,8 @@
 "t": "La ruota della fortuna",
 "ty": "show",
 "s": "c5",
-"time": "20:39",
-"dur": 42,
+"time": "20:45",
+"dur": 36,
 "m": [
 "relax",
 "risate"
@@ -114,7 +114,7 @@
 "ty": "serie",
 "s": "c5",
 "time": "21:21",
-"dur": 95,
+"dur": 101,
 "m": [
 "risate",
 "relax"
@@ -457,7 +457,7 @@
 ],
 "v": 7.7,
 "vc": 1937,
-"pop": 122,
+"pop": 134,
 "l": "en",
 "gs": [
 80,
@@ -555,7 +555,7 @@
 "amici"
 ],
 "v": 4.0,
-"vc": 1245,
+"vc": 1246,
 "pop": 81,
 "l": "en",
 "gs": [
@@ -589,7 +589,7 @@
 "amici"
 ],
 "v": 7.4,
-"vc": 10250,
+"vc": 10252,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -1391,7 +1391,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11254,
+"vc": 11255,
 "pop": 424,
 "l": "en",
 "gs": [
@@ -1734,7 +1734,7 @@
 "amici"
 ],
 "v": 6.3,
-"vc": 2379,
+"vc": 2380,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -2003,7 +2003,7 @@
 "coppia"
 ],
 "v": 7.7,
-"vc": 7922,
+"vc": 7923,
 "pop": 11,
 "l": "en",
 "gs": [
@@ -2192,7 +2192,7 @@
 ],
 "v": 8.4,
 "vc": 2665,
-"pop": 115,
+"pop": 117,
 "l": "en",
 "gs": [
 80,
@@ -2709,7 +2709,7 @@
 ]
 },
 {
-"t": "Numia Vero Volley Milano - Fenerbahçe Medicana Istanbul",
+"t": "Nuvolì Altafratte Padova - CLAI Imola Volley",
 "ty": "sport",
 "s": "dazn",
 "time": "20:30",
@@ -2730,8 +2730,8 @@
 ],
 "d": "In diretta su DAZN.",
 "teams": [
-"Numia Vero Volley Milano",
-"Fenerbahçe Medicana Istanbul"
+"Nuvolì Altafratte Padova",
+"CLAI Imola Volley"
 ]
 }
 ]
