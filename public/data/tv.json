@@ -1,6 +1,6 @@
 [
 {
-"t": "Affari tuoi",
+"t": "Affari tuoi | Nella buona e nella cattiva sorte",
 "ty": "show",
 "s": "rai1",
 "time": "20:35",
@@ -257,7 +257,7 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 13983,
+"vc": 13985,
 "pop": 21,
 "l": "en",
 "gs": [
@@ -508,7 +508,7 @@
 ],
 "v": 6.3,
 "vc": 6429,
-"pop": 9,
+"pop": 8,
 "l": "en",
 "gs": [
 28,
@@ -608,7 +608,7 @@
 ],
 "v": 6.5,
 "vc": 209,
-"pop": 5,
+"pop": 4,
 "l": "cn",
 "gs": [
 28,
@@ -725,7 +725,7 @@
 "t": "Overland",
 "ty": "show",
 "s": "rai5",
-"time": "20:29",
+"time": "20:28",
 "dur": 53,
 "m": [
 "relax"
@@ -747,7 +747,7 @@
 "t": "Il Borgo dei Borghi",
 "ty": "show",
 "s": "rai5",
-"time": "21:22",
+"time": "21:21",
 "dur": 153,
 "m": [
 "relax"
@@ -984,7 +984,7 @@
 "y": "2013",
 "p": "/bF6kBL1AMldPVhihMOelAbHeU2V.jpg",
 "tmdb": "tv/232877",
-"d": "Massimo è un ombroso barista, divorziato da poco, che si trova a indagare su alcuni delitti che avvengono nella sua cittadina toscana, Pineta. Il suo istinto…"
+"d": "Stagione 3 - Ep. 1. Massimo è un ombroso barista, divorziato da poco, che si trova a indagare su alcuni delitti che avvengono nella sua cittadina toscana, Pineta. Il suo istinto…"
 },
 {
 "t": "Tutti insieme inevitabilmente",
@@ -1008,7 +1008,7 @@
 "amici"
 ],
 "v": 5.8,
-"vc": 1337,
+"vc": 1338,
 "pop": 8,
 "l": "en",
 "gs": [
@@ -1723,7 +1723,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 18793,
+"vc": 18794,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -1757,7 +1757,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 9706,
+"vc": 9707,
 "pop": 1,
 "l": "en",
 "gs": [
@@ -2717,7 +2717,7 @@
 ]
 },
 {
-"t": "Newcastle Eagles - Sheffield Sharks",
+"t": "Caledonia Gladiators - Surrey 89ers",
 "ty": "sport",
 "s": "dazn",
 "time": "20:30",
@@ -2738,8 +2738,8 @@
 ],
 "d": "In diretta su DAZN.",
 "teams": [
-"Newcastle Eagles",
-"Sheffield Sharks"
+"Caledonia Gladiators",
+"Surrey 89ers"
 ]
 },
 {
