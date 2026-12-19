@@ -116,8 +116,8 @@
 "t": "La ruota della fortuna",
 "ty": "show",
 "s": "c5",
-"time": "20:39",
-"dur": 41,
+"time": "20:43",
+"dur": 37,
 "m": [
 "relax",
 "risate"
@@ -140,7 +140,7 @@
 "ty": "show",
 "s": "c5",
 "time": "21:20",
-"dur": 231,
+"dur": 235,
 "m": [
 "relax",
 "risate"
@@ -248,7 +248,7 @@
 "amici"
 ],
 "v": 7.8,
-"vc": 25525,
+"vc": 25526,
 "pop": 20,
 "l": "en",
 "gs": [
@@ -574,7 +574,7 @@
 "amici"
 ],
 "v": 7.4,
-"vc": 9212,
+"vc": 9214,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -2571,6 +2571,58 @@
 "teams": [
 "GT CUP",
 "Misano - G2"
+]
+},
+{
+"t": "Conad Reggio Emilia - Abba Pineto",
+"ty": "sport",
+"s": "dazn",
+"time": "20:30",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Sport",
+"e": "🏟️",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su DAZN.",
+"teams": [
+"Conad Reggio Emilia",
+"Abba Pineto"
+]
+},
+{
+"t": "Charleroi - Genk",
+"ty": "sport",
+"s": "dazn",
+"time": "20:45",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Sport",
+"e": "🏟️",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su DAZN.",
+"teams": [
+"Charleroi",
+"Genk"
 ]
 }
 ]
