@@ -46,33 +46,11 @@
 "d": "Intrattenimento in prima serata su Rai 1."
 },
 {
-"t": "La leggendaria storia degli 883",
-"ty": "show",
-"s": "rai2",
-"time": "21:00",
-"dur": 53,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Rai 2."
-},
-{
 "t": "La vera storia degli 883",
 "ty": "serie",
 "s": "rai2",
-"time": "21:53",
-"dur": 52,
+"time": "21:00",
+"dur": 105,
 "m": [
 "emozione"
 ],
@@ -87,7 +65,7 @@
 "coppia",
 "amici"
 ],
-"d": "Stagione 1 - Ep. 2."
+"d": "Stagione 1 - Ep. 1."
 },
 {
 "t": "La ruota della fortuna",
@@ -243,7 +221,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 797,
+"vc": 798,
 "pop": 3,
 "l": "en",
 "gs": [
@@ -545,7 +523,7 @@
 "amici"
 ],
 "v": 7.3,
-"vc": 4092,
+"vc": 4093,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -667,7 +645,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 6384,
+"vc": 6385,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -769,7 +747,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 9716,
+"vc": 9717,
 "pop": 137,
 "l": "en",
 "gs": [
@@ -1349,7 +1327,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13074,
+"vc": 13075,
 "pop": 66,
 "l": "en",
 "gs": [
@@ -1504,7 +1482,7 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 11025,
+"vc": 11026,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -1571,7 +1549,7 @@
 "amici"
 ],
 "v": 6.1,
-"vc": 180,
+"vc": 181,
 "pop": 5,
 "l": "es",
 "gs": [
@@ -1772,7 +1750,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 41068,
+"vc": 41069,
 "pop": 72,
 "l": "en",
 "gs": [
@@ -1807,7 +1785,7 @@
 "amici"
 ],
 "v": 7.8,
-"vc": 14997,
+"vc": 15000,
 "pop": 19,
 "l": "en",
 "gs": [
@@ -1876,7 +1854,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 12576,
+"vc": 12577,
 "pop": 8,
 "l": "en",
 "gs": [
