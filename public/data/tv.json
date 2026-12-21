@@ -324,7 +324,7 @@
 "amici"
 ],
 "v": 7.8,
-"vc": 16369,
+"vc": 16374,
 "pop": 116,
 "l": "en",
 "gs": [
@@ -425,7 +425,7 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 9812,
+"vc": 9813,
 "pop": 17,
 "l": "en",
 "gs": [
@@ -506,7 +506,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13077,
+"vc": 13078,
 "pop": 65,
 "l": "en",
 "gs": [
@@ -1333,7 +1333,7 @@
 "solo",
 "coppia"
 ],
-"v": 7.2,
+"v": 7.1,
 "vc": 28,
 "pop": 4,
 "l": "en",
@@ -1368,7 +1368,7 @@
 "amici"
 ],
 "v": 7.7,
-"vc": 1775,
+"vc": 1776,
 "pop": 122,
 "l": "en",
 "gs": [
@@ -1862,7 +1862,7 @@
 "amici"
 ],
 "v": 7.8,
-"vc": 7215,
+"vc": 7216,
 "pop": 18,
 "l": "en",
 "gs": [
@@ -1966,7 +1966,7 @@
 "amici"
 ],
 "v": 7.1,
-"vc": 6127,
+"vc": 6129,
 "pop": 11,
 "l": "en",
 "gs": [
@@ -2821,32 +2821,6 @@
 "teams": [
 "CI Esport Hyper GT",
 "Daytona"
-]
-},
-{
-"t": "World Darts Championship - Giorno 11, Sessione 2",
-"ty": "sport",
-"s": "dazn",
-"time": "20:00",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"World Darts Championship",
-"Giorno 11, Sessione 2"
 ]
 }
 ]
