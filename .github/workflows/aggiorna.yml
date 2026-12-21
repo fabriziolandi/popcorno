@@ -49,6 +49,7 @@ jobs:
         run: |
           echo "d=$(TZ=Europe/Rome date +%F)" >> "$GITHUB_OUTPUT"
           echo "h=$(TZ=Europe/Rome date +%H)" >> "$GITHUB_OUTPUT"
+          echo "w=$(TZ=Europe/Rome date +%u)" >> "$GITHUB_OUTPUT"
 
       - name: Guida TV di oggi (in chiaro, Sky, sport)
         if: github.event_name != 'push'
@@ -242,6 +243,60 @@ jobs:
         with:
           path: .ig-pubblicato
           key: instagram-${{ steps.oggi.outputs.d }}
+
+      # Lo stesso Reel sulla pagina Facebook Popcorno (video/facebook.ts), con le stesse regole di Instagram.
+      # Stesso token della pagina (IG_ACCESS_TOKEN, con pages_manage_posts). FB_PAGE_ID non è segreto.
+      - name: Facebook (già pubblicato oggi?)
+        id: fb_oggi
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@v4
+        with:
+          path: .fb-pubblicato
+          key: facebook-${{ steps.oggi.outputs.d }}
+          lookup-only: true
+      - name: Facebook (Reel di stasera sulla pagina)
+        id: fb
+        if: github.ref == 'refs/heads/main' && steps.video.outcome == 'success' && steps.fb_oggi.outputs.cache-hit != 'true' && steps.oggi.outputs.h >= '18'
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: "1533767469820333"
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          npx tsx video/facebook.ts "https://popcorno.it/video/stasera.mp4?v=${{ github.run_id }}"
+          if [ -n "$IG_ACCESS_TOKEN" ]; then mkdir -p .fb-pubblicato && date > .fb-pubblicato/ok; fi
+      - name: Facebook (segna come pubblicato)
+        if: steps.fb.outcome == 'success' && hashFiles('.fb-pubblicato/ok') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .fb-pubblicato
+          key: facebook-${{ steps.oggi.outputs.d }}
+
+      # Sabato e domenica pomeriggio (w 6 e 7, dal giro delle 15:10, entro le 18) un post sulla pagina Facebook:
+      # "Cosa c'è al cinema oggi?", i film più in sala e il link a popcorno.it/cinema/ (video/cinema-weekend.ts).
+      - name: Facebook cinema del weekend (già pubblicato oggi?)
+        id: fbc_oggi
+        if: github.ref == 'refs/heads/main' && (steps.oggi.outputs.w == '6' || steps.oggi.outputs.w == '7')
+        uses: actions/cache/restore@v4
+        with:
+          path: .fbc-pubblicato
+          key: facebook-cinema-${{ steps.oggi.outputs.d }}
+          lookup-only: true
+      - name: Facebook cinema del weekend (post sulla pagina)
+        id: fbc
+        if: github.ref == 'refs/heads/main' && (steps.oggi.outputs.w == '6' || steps.oggi.outputs.w == '7') && steps.fbc_oggi.outputs.cache-hit != 'true' && steps.oggi.outputs.h >= '14' && steps.oggi.outputs.h < '18'
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: "1533767469820333"
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          npx tsx video/cinema-weekend.ts
+          if [ -n "$IG_ACCESS_TOKEN" ]; then mkdir -p .fbc-pubblicato && date > .fbc-pubblicato/ok; fi
+      - name: Facebook cinema del weekend (segna come pubblicato)
+        if: steps.fbc.outcome == 'success' && hashFiles('.fbc-pubblicato/ok') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .fbc-pubblicato
+          key: facebook-cinema-${{ steps.oggi.outputs.d }}
 
       # Gli altri rami vanno su un Worker separato, per non toccare popcorno.it.
       - name: Pubblica la prova su Cloudflare Workers
