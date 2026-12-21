@@ -215,6 +215,34 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy
 
+      # Reel su Instagram una volta al giorno (video/instagram.ts), dal primo giro dopo le 18 (di solito quello
+      # delle 18:20) in cui c'è il video: dopo la pubblicazione, perché Instagram lo scarica da popcorno.it
+      # (?v= evita la copia vecchia in cache). Senza i secret IG_USER_ID e IG_ACCESS_TOKEN non pubblica.
+      - name: Instagram (già pubblicato oggi?)
+        id: ig_oggi
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@v4
+        with:
+          path: .ig-pubblicato
+          key: instagram-${{ steps.oggi.outputs.d }}
+          lookup-only: true
+      - name: Instagram (Reel di stasera)
+        id: ig
+        if: github.ref == 'refs/heads/main' && steps.video.outcome == 'success' && steps.ig_oggi.outputs.cache-hit != 'true' && steps.oggi.outputs.h >= '18'
+        continue-on-error: true
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          npx tsx video/instagram.ts "https://popcorno.it/video/stasera.mp4?v=${{ github.run_id }}"
+          if [ -n "$IG_USER_ID" ] && [ -n "$IG_ACCESS_TOKEN" ]; then mkdir -p .ig-pubblicato && date > .ig-pubblicato/ok; fi
+      - name: Instagram (segna come pubblicato)
+        if: steps.ig.outcome == 'success' && hashFiles('.ig-pubblicato/ok') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .ig-pubblicato
+          key: instagram-${{ steps.oggi.outputs.d }}
+
       # Gli altri rami vanno su un Worker separato, per non toccare popcorno.it.
       - name: Pubblica la prova su Cloudflare Workers
         if: github.ref != 'refs/heads/main'
