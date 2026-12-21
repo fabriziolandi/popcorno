@@ -47,9 +47,19 @@ describe("scripts/cinema.py", () => {
   });
 
   it("le sale della stessa catena con gli stessi orari restano separate", () => {
-    const stessi: [string, string[]][] = [["Avengers", ["18:00", "21:00"]], ["Dune", ["17:00", "20:30"]]];
-    const u = run(`print(json.dumps(cinema.unisci(${JSON.stringify([sala("Uci Cinemas Roma Est Roma", stessi)])}, ${JSON.stringify([sala("Uci Cinemas Porta di Roma Roma", stessi)])}, "Roma")))`);
+    const est: [string, string[]][] = [["Avengers", ["18:00", "21:00"]], ["Dune", ["17:00", "20:30"]]];
+    const porta: [string, string[]][] = [["Avengers", ["18:00", "21:00"]], ["Dune", ["17:00", "22:00"]]];
+    const u = run(`print(json.dumps(cinema.unisci(${JSON.stringify([sala("Uci Cinemas Roma Est Roma", est)])}, ${JSON.stringify([sala("Uci Cinemas Porta di Roma Roma", porta)])}, "Roma")))`);
     expect(u).toHaveLength(2);
+  });
+
+  it("nomi della stessa sala scritti in modi diversi", () => {
+    const uguali = (a: string, b: string, c: string) => run(`print(json.dumps(cinema.stesso_nome(${JSON.stringify(a)}, ${JSON.stringify(b)}, ${JSON.stringify(c)})))`);
+    expect(uguali("Uci Cinemas Palermo Palermo", "UCI Cinemas Palermo", "Palermo")).toBe(true);
+    expect(uguali("Uci Cinemas Roma Est  Roma", "UCI Cinemas RomaEst  Roma", "Roma")).toBe(true);
+    expect(uguali("Oz Il Regno Del Cinema Brescia", "Oz Brescia", "Brescia")).toBe(true);
+    expect(uguali("Uci Cinemas Bicocca Milano", "UCI Cinemas Milano Fiori  Milano", "Milano")).toBe(false);
+    expect(uguali("Uci Cinemas Firenze Firenze", "The Space Cinema Firenze", "Firenze")).toBe(false);
   });
 
   it("lo stesso film ha lo stesso titolo in tutte le città: vince la forma più usata, non quella maiuscola", () => {
@@ -92,6 +102,54 @@ describe("scripts/cinema.py", () => {
     expect(u.map((x: { n: string }) => x.n)).toEqual(["The Space Cinema Torino - Parco Dora Torino", "The Space Cinema Beinasco"]);
     const fi = run(`print(json.dumps(cinema.unisci(${JSON.stringify([sala("Uci Cinemas Firenze Firenze", orari)])}, ${JSON.stringify([sala("The Space Cinema Firenze", orari)])}, "Firenze")))`);
     expect(fi).toHaveLength(2);
+  });
+
+  it("Webtic: titoli senza versione (O.V., 3D, Atmos, sala XL, durata) e versioni dello stesso film unite", () => {
+    const pulito = (t: string) => run(`print(json.dumps(cinema.pulisci_titolo(${JSON.stringify(t)})))`);
+    expect(pulito("(O.V. - XL) Avengers:Doomsday Infinity")).toBe("Avengers: Doomsday");
+    expect(pulito("3d - Avengers: Doomsday")).toBe("Avengers: Doomsday");
+    expect(pulito("Dune - Parte Tre (H 2.20)")).toBe("Dune - Parte Tre");
+    expect(pulito("Club Kid - V.M.14")).toBe("Club Kid");
+    expect(pulito("I Swear - È Più Forte Di Me")).toBe("I Swear - È Più Forte Di Me");
+    const ev = (Title: string, Type: string, giorni: [string, string[]][]) =>
+      ({ Title, Type, Days: giorni.map(([d, oo]) => ({ Day: d + "T00:00:00", Performances: oo.map((Time) => ({ Time })) })) });
+    const dati = { DS: { Scheduling: { Events: [
+      ev("Avengers: Doomsday (It)", "CINEMA", [["2026-12-26", ["21:00", "17:30"]], ["2026-12-27", ["16:00"]]]),
+      ev("(O.V.) Avengers: Doomsday", "CINEMA", [["2026-12-26", ["22:30"]]]),
+      ev("Amleto", "TEATRO", [["2026-12-26", ["20:30"]]]),
+      ev("Solo domani", "CINEMA", [["2026-12-27", ["18:00"]]]),
+    ] } } };
+    expect(run(`print(json.dumps(cinema.parse_wt(${JSON.stringify(dati)}, "2026-12-26")))`))
+      .toEqual([{ t: "Avengers: Doomsday", o: ["17:30", "21:00", "22:30"] }]);
+  });
+
+  it("Webtic: solo le sale con film, nella provincia giusta, senza The Space", () => {
+    const portale = { Data: {
+      WebticLocals: {
+        a: { LocalId: 1, Description: "CINESTAR CATANIA", Province: "Catania", ProvinceId: "CT", Town: "Catania" },
+        b: { LocalId: 2, Description: "TEATRO MASSIMO", Province: "Catania", ProvinceId: "CT", Town: "Catania" },
+        c: { LocalId: 3, Description: "The Space - Belpasso", Province: "Catania", ProvinceId: "CT", Town: "Belpasso" },
+        d: { LocalId: 4, Description: "CINEMA ODEON", Province: "Reggio nell'Emilia", ProvinceId: "RE", Town: "Reggio Emilia" },
+      },
+      WebticTitles: {
+        x: { ClassType: "Cinema", Provinces: [{ Locals: [{ LocalId: 1 }, { LocalId: 3 }, { LocalId: 4 }] }] },
+        y: { ClassType: "Teatro", Provinces: [{ Locals: [{ LocalId: 2 }] }] },
+      } } };
+    const r = run(`print(json.dumps([(s, l["LocalId"]) for s, l in cinema.sale_cinema_wt(${JSON.stringify(portale)}, {"catania": "catania"})]))`);
+    expect(r).toEqual([["catania", 1], ["reggio-emilia", 4]]);
+  });
+
+  it("i titoli di Webtic contano meno e quelli tagliati tornano interi", () => {
+    const tutte = [[
+      { n: "A", url: "https://movieplayer.it/x", f: [{ t: "Il re dei re - La più grande storia mai raccontata", o: ["18:00"] }, { t: "Avengers: Doomsday", o: ["21:00"] }] },
+      { n: "B", url: "https://www.webtic.it/app/1", f: [{ t: "Il Re Dei Re - La Più Grande Storia Mai", o: ["17:00"] }, { t: "Avengers: Doomsday", o: ["20:00"] }] },
+      { n: "C", url: "https://www.webtic.it/app/2", f: [{ t: "Nella Gioia E Nel Dolore", o: ["20:00"] }] },
+      { n: "D", url: "https://www.webtic.it/app/3", f: [{ t: "Nella Gioia E Nel Dolore", o: ["20:00"] }] },
+      { n: "E", url: "https://movieplayer.it/y", f: [{ t: "Nella gioia e nel dolore", o: ["19:00"] }] },
+    ]];
+    const r = run(`t = ${JSON.stringify(tutte)}\ncinema.titoli_comuni(t)\nprint(json.dumps([f["t"] for x in t[0] for f in x["f"]]))`);
+    expect(r).toEqual(["Il re dei re - La più grande storia mai raccontata", "Avengers: Doomsday",
+      "Il re dei re - La più grande storia mai raccontata", "Avengers: Doomsday", "Nella gioia e nel dolore", "Nella gioia e nel dolore", "Nella gioia e nel dolore"]);
   });
 
   it("ogni sala The Space ha una provincia tra quelle del sito", () => {

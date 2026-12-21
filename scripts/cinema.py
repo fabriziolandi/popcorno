@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Orari dei cinema di oggi nei capoluoghi di provincia, da movieplayer.it e dalle multisala The Space Cinema
-(sale unite, senza doppioni). mymovies.it e' pronto ma spento (CINEMA_MYMOVIES=1): ci ha bloccati, serve il permesso.
+"""Orari dei cinema di oggi nelle province, da movieplayer.it, dalle multisala The Space Cinema e dalle sale che
+vendono i biglietti con Webtic (sale unite, senza doppioni). mymovies.it e' pronto ma spento (CINEMA_MYMOVIES=1): ci ha bloccati, serve il permesso.
 Scrive public/data/cinema/<provincia>.json = {"citta","agg","sale":[{"n","ind","url","f":[{"t","o":["16:30",...]}]}]}
 e public/data/cinema/index.json = {"<provincia>": {"n": "Nome", "sale": N, "film": N}}.
 Uso: python3 scripts/cinema.py [cartella_uscita]"""
@@ -183,32 +183,42 @@ def spettacoli(sala):
 
 
 GENERICHE = set("cinema cinemas cine multisala multiscreen multiplex the space screen uci teatro film center sala "
-                "nuovo essai shop arena".split())
+                "nuovo essai shop arena il lo la le gli di del della dei de da in al alla c o".split())
+CATENE = {"space", "uci"}
 
 
 def parole(nome, citta=""):
     """Le parole che distinguono una sala: senza quelle generiche ('cinema', 'multisala', le catene) e la citta'."""
     via = set(nrm(citta).split())
-    return {p for p in nrm(nome).split() if len(p) >= 3 and p not in GENERICHE and p not in via}
+    return {p for p in nrm(nome).split() if len(p) >= 2 and p not in GENERICHE and p not in via}
 
 
-def stessa_catena(a, b):
-    return "space" in nrm(a).split() and "space" in nrm(b).split()
+def stesso_nome(a, b, citta=""):
+    """Due nomi che possono indicare la stessa sala. Se entrambi hanno parole proprie, ne serve una in comune
+    ('Roma Est' e 'RomaEst' valgono uguali); se uno ha solo catena e citta' ('UCI Cinemas Palermo'),
+    basta la stessa catena. 'UCI Bicocca' e 'UCI Milano Fiori' restano diverse."""
+    pa, pb = parole(a, citta), parole(b, citta)
+    if pa and pb:
+        unite_a, unite_b = "".join(sorted(pa)), "".join(sorted(pb))
+        return bool(pa & pb) or any(len(w) >= 3 and w in unite_b for w in pa) or any(len(w) >= 3 and w in unite_a for w in pb)
+    return bool(CATENE & set(nrm(a).split()) & set(nrm(b).split()))
 
 
 def unisci(prima, seconda, citta=""):
-    """Sale delle due fonti senza doppioni. Due sale possono essere la stessa se il nome ha una parola in comune
-    oltre alla citta' (King, Odeon, Porta...) o sono entrambe The Space, e almeno un terzo degli spettacoli
-    (film e ora) coincide: le sale della stessa catena hanno spesso gli stessi orari, quindi gli spettacoli da soli
-    non bastano. Le coppie si scelgono dalla piu' simile, e ogni sala si accoppia una volta sola (due The Space
-    della stessa provincia restano due). Della coppia resta la copia con piu' spettacoli."""
+    """Sale delle due fonti senza doppioni. Due sale sono la stessa se i nomi si somigliano (stesso_nome) e almeno
+    un terzo degli spettacoli (film e ora) coincide, oppure se sono della stessa catena con il 90% degli spettacoli
+    uguali (The Space 'Barilla Center' e 'Parma Centro'). Gli spettacoli da soli non bastano: le sale della stessa
+    catena hanno spesso gli stessi orari. Le coppie si scelgono dalla piu' simile e ogni sala si accoppia una volta
+    sola (due The Space della stessa provincia restano due). Della coppia resta la copia con piu' spettacoli."""
     coppie = []
     for j, s in enumerate(seconda):
-        sp, ps = spettacoli(s), parole(s["n"], citta)
+        sp = spettacoli(s)
         for i, x in enumerate(prima):
             sx = spettacoli(x)
             c = len(sp & sx)
-            if (ps & parole(x["n"], citta) or stessa_catena(s["n"], x["n"])) and sp and sx and c >= min(len(sp), len(sx)) / 3:
+            catena = CATENE & set(nrm(s["n"]).split()) & set(nrm(x["n"]).split())
+            if sp and sx and (stesso_nome(s["n"], x["n"], citta) and c >= min(len(sp), len(sx)) / 3
+                              or catena and c >= 0.9 * min(len(sp), len(sx))):
                 coppie.append((c, i, j))
     out, presi_i, presi_j = list(prima), set(), set()
     for c, i, j in sorted(coppie, reverse=True):
@@ -221,18 +231,24 @@ def unisci(prima, seconda, citta=""):
 
 def titoli_comuni(tutte):
     """Lo stesso film ha un solo titolo in tutte le citta' (es. 'Avengers: Doomsday' e 'Avengers - Doomsday'):
-    vince la forma piu' usata, meglio se non tutta maiuscola."""
-    conta = {}
+    vince la forma piu' usata, meglio se non tutta maiuscola.
+    Webtic scrive spesso Ogni Parola Maiuscola e taglia i titoli lunghi: le sue forme valgono meno, e un titolo
+    tagliato ('Il Re Dei Re - La Più Grande Storia Mai') diventa quello intero se c'e'."""
+    conta, altre = {}, set()
     for sale in tutte:
         for x in sale:
+            webtic = "webtic" in x.get("url", "")
             for f in x["f"]:
                 c = conta.setdefault(nrm(f["t"]), {})
-                c[f["t"]] = c.get(f["t"], 0) + 1
+                c[f["t"]] = c.get(f["t"], 0) + (1 if webtic else 10)
+                if not webtic: altre.add(nrm(f["t"]))
+    lunghi = sorted(altre, key=len, reverse=True)
+    intero = {k: k if k in altre else next((l for l in lunghi if len(k) >= 15 and l.startswith(k)), k) for k in conta}
     scelto = {k: maiuscole(max(v.items(), key=lambda kv: (not kv[0].isupper(), kv[1], kv[0]))[0]) for k, v in conta.items()}
     for sale in tutte:
         for x in sale:
             for f in x["f"]:
-                f["t"] = scelto[nrm(f["t"])]
+                f["t"] = scelto[intero[nrm(f["t"])]]
 
 
 def province():
@@ -247,7 +263,105 @@ def province():
     return [(s, nomi.get(s, s.replace("-", " ").title())) for s in links]
 
 
+# Terza fonte: Webtic, la biglietteria online di centinaia di sale (indipendenti, piccole catene, multisala).
+# Una richiesta per l'elenco delle sale e dei titoli, poi una per ogni sala che oggi ha film (non teatro o concerti).
+WT = "https://restapi.webtic.it"
+WT_HEADERS = {**UA, "Accept": "application/json", "Content-Type": "application/json",
+              "Origin": "https://www.webtic.it", "Referer": "https://www.webtic.it/"}
+# Sigla della provincia -> slug, dove il nome di Webtic e' diverso dal nostro (le altre si trovano per nome).
+WT_SIGLE = {"AO": "aosta", "BZ": "bolzano", "FC": "forli", "MB": "monza-e-brianza", "MS": "massa", "PU": "pesaro",
+            "RC": "reggio-calabria", "RE": "reggio-emilia", "VB": "verbania"}
+
+
+def post_wt(path, corpo):
+    for i in range(3):
+        try:
+            req = urllib.request.Request(WT + path, data=json.dumps(corpo).encode(), headers=WT_HEADERS, method="POST")
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception:
+            time.sleep(2 + 3 * i)
+    return None
+
+
+def nome_sala(t):
+    """'CINE CITY ARISTON CATANIA' -> 'Cine City Ariston Catania' (le sigle corte restano: 'UCI')."""
+    if not t.isupper(): return t
+    return " ".join(w if w in ("UCI", "VIP", "AMC") else w.capitalize() for w in t.split())
+
+
+def sale_cinema_wt(portale, slug_di):
+    """Le sale Webtic con almeno un film in programma: [(slug, sala)]. Salta The Space (ha la sua fonte)."""
+    dati = (portale or {}).get("Data") or {}
+    sale = dati.get("WebticLocals") or {}
+    con_film = {int(l["LocalId"]) for t in (dati.get("WebticTitles") or {}).values() if t.get("ClassType") == "Cinema"
+                for p in t.get("Provinces") or [] for l in p.get("Locals") or []}
+    out = []
+    for l in sale.values():
+        slug = WT_SIGLE.get(l.get("ProvinceId")) or slug_di.get(nrm(l.get("Province")))
+        if int(l["LocalId"]) in con_film and slug and "space" not in nrm(l.get("Description")).split():
+            out.append((slug, l))
+    return out
+
+
+# Le sale scrivono nel titolo la versione: '(O.V.) Dune', '3d - Avengers', 'Dune (It)', 'Exit 8 (H 1.35)',
+# 'Avengers: Doomsday Infinity Vision-Atmos'. Per Popcorno conta il film: le versioni si uniscono.
+TAG_DAVANTI = re.compile(r"^\s*(?:\([^)]{1,25}\)|(?:3d|2d|4dx|vos|ov|atmos|premiere|anteprima|cinemamma|imax|70mm energia|energia"
+                         r"|dolby vision \+ atmos|dolby atmos)\b\s*-?)\s*", re.I)
+TAG_DIETRO = re.compile(r"\s*(?:\([^)]{1,25}\)|-?\s*(?:3d|2d|4dx|ov|vos|imax|sala imax|in 4k|4k|laser.*|atmos.*|infinity.*|dolby.*"
+                        r"|original version.*|v\.?m\.? ?\d\d|sala xl|xl))\s*$", re.I)
+
+
+def pulisci_titolo(t):
+    t = re.sub(r"\s+", " ", t or "").strip()
+    for _ in range(4):
+        nuovo = TAG_DIETRO.sub("", TAG_DAVANTI.sub("", t)).strip(" -")
+        if nuovo == t or not nuovo: break
+        t = nuovo
+    return re.sub(r"(\w):(\w)", r"\1: \2", t)
+
+
+def parse_wt(dati, giorno=None):
+    """Film e orari di oggi dalla programmazione di una sala Webtic (getFullScheduling)."""
+    giorno = giorno or OGGI
+    films = []
+    for e in (((dati or {}).get("DS") or {}).get("Scheduling") or {}).get("Events") or []:
+        if str(e.get("Type", "")).upper() != "CINEMA": continue
+        orari = sorted({p["Time"][:5] for d in e.get("Days") or [] if str(d.get("Day", ""))[:10] == giorno
+                        for p in d.get("Performances") or [] if re.match(r"^\d\d:\d\d", str(p.get("Time", "")))})
+        t = pulisci_titolo(e.get("Title"))
+        if not (t and orari): continue
+        stesso = next((f for f in films if nrm(f["t"]) == nrm(t)), None)
+        if stesso:
+            stesso["o"] = sorted(set(stesso["o"]) | set(orari))
+        else:
+            films.append({"t": t, "o": orari})
+    return films
+
+
+def sale_wt(slug_di):
+    """Provincia -> sale Webtic con gli orari di oggi."""
+    elenco = sale_cinema_wt(post_wt("/WebticPortal/WebticPortalData", {}), slug_di)
+    print("Webtic: sale con film", len(elenco), file=sys.stderr)
+
+    def una(item):
+        slug, l = item
+        time.sleep(0.5)
+        f = parse_wt(post_wt("/Webtic/CallOldWebtic", {"OldWebticRequest": {"meta": {"QueryParams": {
+            "wtid": "getFullScheduling", "localid": l["LocalId"], "trackid": 33}}}}))
+        citta = (l.get("Town") or "").strip()
+        return slug, ({"n": nome_sala(l.get("Description", "").strip()), "ind": citta.title() if citta.isupper() else citta,
+                       "url": f"https://www.webtic.it/app/shopping/loadLocal/{l.get('ProvinceId')}/{l['LocalId']}", "f": f} if f else None)
+
+    out = {}
+    with ThreadPoolExecutor(3) as ex:
+        for slug, sala in ex.map(una, elenco):
+            if sala: out.setdefault(slug, []).append(sala)
+    return out
+
+
 SPACE_OGGI = {}
+WT_OGGI = {}
 
 
 def city(item):
@@ -262,6 +376,7 @@ def city(item):
         n, ind, f = parse_cinema(r)
         if f: sale.append({"n": n, "ind": ind, "url": BASE + c, "f": f})
     sale = unisci(sale, SPACE_OGGI.get(s, []), nome)
+    sale = unisci(sale, WT_OGGI.get(s, []), nome)
     if os.environ.get("CINEMA_MYMOVIES") == "1":
         try:
             sale = unisci(sale, sale_mm(s), nome)
@@ -279,6 +394,15 @@ def main():
     except Exception as e:  # senza The Space restano gli orari di movieplayer
         print(f"The Space: {e}", file=sys.stderr)
     print("The Space:", sum(len(v) for v in SPACE_OGGI.values()), "sale", file=sys.stderr)
+    note = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "citta.json"), encoding="utf-8"))
+    nomi = {**note, **dict(prov)}
+    try:
+        WT_OGGI.update(sale_wt({nrm(n): s for s, n in nomi.items()}))
+    except Exception as e:  # senza Webtic restano le altre fonti
+        print(f"Webtic: {e}", file=sys.stderr)
+    print("Webtic:", sum(len(v) for v in WT_OGGI.values()), "sale", file=sys.stderr)
+    # Le province che solo Webtic conosce (es. Caserta, Chieti) hanno comunque la loro pagina.
+    prov = prov + [(s, nomi.get(s, s.replace("-", " ").title())) for s in sorted(set(WT_OGGI) - {s for s, _ in prov})]
     index = {}
     with ThreadPoolExecutor(6) as ex:
         tutte = [x for x in ex.map(city, prov) if x[2]]
