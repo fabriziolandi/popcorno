@@ -23,27 +23,27 @@
 "d": "Intrattenimento in prima serata su Rai 1."
 },
 {
-"t": "Celebration",
+"t": "Doc Celebration Show",
 "ty": "show",
 "s": "rai1",
 "time": "21:30",
 "dur": 165,
 "m": [
 "relax",
-"emozione"
+"risate"
 ],
 "w": [
 "famiglia",
 "coppia",
 "solo"
 ],
-"g": "Musica",
-"e": "🎵",
+"g": "Intrattenimento",
+"e": "🎤",
 "c": [
 "#c31432",
 "#240b36"
 ],
-"d": "Musica in prima serata su Rai 1."
+"d": "Intrattenimento in prima serata su Rai 1."
 },
 {
 "t": "Tom & Jerry",
@@ -161,8 +161,8 @@
 "t": "The Impossible",
 "ty": "film",
 "s": "r4",
-"time": "21:32",
-"dur": 130,
+"time": "21:31",
+"dur": 131,
 "m": [
 "emozione"
 ],
@@ -212,7 +212,7 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 6772,
+"vc": 6773,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -227,8 +227,8 @@
 "t": "La ruota della fortuna",
 "ty": "show",
 "s": "c5",
-"time": "20:39",
-"dur": 41,
+"time": "20:43",
+"dur": 37,
 "m": [
 "relax",
 "risate"
@@ -251,7 +251,7 @@
 "ty": "show",
 "s": "c5",
 "time": "21:20",
-"dur": 203,
+"dur": 207,
 "m": [
 "relax",
 "risate"
@@ -324,8 +324,8 @@
 "amici"
 ],
 "v": 7.8,
-"vc": 16366,
-"pop": 106,
+"vc": 16369,
+"pop": 116,
 "l": "en",
 "gs": [
 878,
@@ -426,7 +426,7 @@
 ],
 "v": 6.9,
 "vc": 9812,
-"pop": 16,
+"pop": 17,
 "l": "en",
 "gs": [
 12,
@@ -506,7 +506,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13076,
+"vc": 13077,
 "pop": 65,
 "l": "en",
 "gs": [
@@ -639,7 +639,7 @@
 "coppia"
 ],
 "v": 6.1,
-"vc": 241,
+"vc": 242,
 "pop": 3,
 "l": "en",
 "gs": [
@@ -1016,7 +1016,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 9717,
+"vc": 9718,
 "pop": 136,
 "l": "en",
 "gs": [
@@ -1542,7 +1542,7 @@
 "ty": "serie",
 "s": "cartoonito",
 "time": "20:50",
-"dur": 40,
+"dur": 45,
 "m": [
 "risate",
 "emozione"
@@ -1574,7 +1574,7 @@
 "t": "Simone",
 "ty": "serie",
 "s": "cartoonito",
-"time": "21:30",
+"time": "21:35",
 "dur": 10,
 "m": [
 "risate",
@@ -2033,7 +2033,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 14147,
+"vc": 14148,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -2205,7 +2205,7 @@
 ],
 "v": 8.4,
 "vc": 14526,
-"pop": 18,
+"pop": 17,
 "l": "it",
 "gs": [
 35,
@@ -2415,7 +2415,7 @@
 "amici"
 ],
 "v": 8.6,
-"vc": 8136,
+"vc": 8139,
 "pop": 265,
 "l": "en",
 "gs": [
@@ -2448,7 +2448,7 @@
 ],
 "v": 7.7,
 "vc": 319,
-"pop": 81,
+"pop": 79,
 "l": "en",
 "gs": [
 18
@@ -2701,7 +2701,7 @@
 "t": "Umana Reyer Venezia - Armani Olimpia",
 "ty": "sport",
 "s": "now",
-"time": "20:25",
+"time": "20:00",
 "dur": 110,
 "m": [
 "sport"
