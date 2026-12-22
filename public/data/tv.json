@@ -198,7 +198,7 @@
 "ty": "serie",
 "s": "i1",
 "time": "20:37",
-"dur": 50,
+"dur": 51,
 "m": [
 "tensione"
 ],
@@ -230,8 +230,8 @@
 "t": "Miracolo nella 34ª strada",
 "ty": "film",
 "s": "i1",
-"time": "21:27",
-"dur": 140,
+"time": "21:28",
+"dur": 139,
 "m": [
 "emozione",
 "tensione"
@@ -249,7 +249,7 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 1245,
+"vc": 1246,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -359,7 +359,7 @@
 "coppia"
 ],
 "v": 6.4,
-"vc": 3265,
+"vc": 3266,
 "pop": 3,
 "l": "en",
 "gs": [
@@ -971,7 +971,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 9721,
+"vc": 9722,
 "pop": 130,
 "l": "en",
 "gs": [
@@ -1165,7 +1165,7 @@
 "ty": "film",
 "s": "cine34",
 "time": "21:00",
-"dur": 122,
+"dur": 123,
 "m": [
 "risate",
 "relax"
@@ -1197,7 +1197,7 @@
 "t": "Matrimonio alle Bahamas",
 "ty": "film",
 "s": "cine34",
-"time": "23:02",
+"time": "23:03",
 "dur": 110,
 "m": [
 "risate",
@@ -1613,7 +1613,7 @@
 "amici"
 ],
 "v": 7.3,
-"vc": 18909,
+"vc": 18905,
 "pop": 16,
 "l": "en",
 "gs": [
@@ -1712,7 +1712,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 28302,
+"vc": 28304,
 "pop": 39,
 "l": "en",
 "gs": [
@@ -1887,7 +1887,7 @@
 "amici"
 ],
 "v": 7.4,
-"vc": 2958,
+"vc": 2959,
 "pop": 4,
 "l": "en",
 "gs": [
@@ -2094,7 +2094,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 6514,
+"vc": 6516,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -2687,7 +2687,7 @@
 "t": "GT CUP - Paul Ricard - G2",
 "ty": "sport",
 "s": "now",
-"time": "21:50",
+"time": "21:34",
 "dur": 110,
 "m": [
 "sport"
@@ -2759,32 +2759,6 @@
 "teams": [
 "Adrenalin",
 "Battiti di pesca 1"
-]
-},
-{
-"t": "Antwerp Giants - AEK",
-"ty": "sport",
-"s": "dazn",
-"time": "19:30",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"Antwerp Giants",
-"AEK"
 ]
 }
 ]
