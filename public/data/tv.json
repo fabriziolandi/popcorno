@@ -56,98 +56,6 @@
 "d": "Mancano infatti pochi giorni al santo Natale e tutta la famiglia si sta riunendo come ogni anno nell’hotel di Lorenzo. Si prospettano delle tranquille e serene feste…"
 },
 {
-"t": "I pompieri di Topolino",
-"ty": "serie",
-"s": "rai2",
-"time": "21:10",
-"dur": 20,
-"m": [
-"emozione"
-],
-"g": "Cartoni",
-"e": "📺",
-"c": [
-"#614385",
-"#516395"
-],
-"kids": 1,
-"w": [
-"famiglia"
-],
-"d": "Serie in prima serata su Rai 2."
-},
-{
-"t": "Oceania 2",
-"ty": "film",
-"s": "rai2",
-"time": "21:30",
-"dur": 115,
-"m": [
-"emozione",
-"tensione"
-],
-"g": "Avventura",
-"e": "🗺️",
-"c": [
-"#f7971e",
-"#c94b4b"
-],
-"kids": 1,
-"w": [
-"famiglia",
-"coppia",
-"amici"
-],
-"v": 7.0,
-"vc": 3425,
-"pop": 16,
-"l": "en",
-"gs": [
-12,
-16,
-35
-],
-"y": "2024",
-"p": "/qdNQzzq4QnQDji90plwntjbuEGW.jpg",
-"tmdb": "movie/1241982",
-"d": "Prima TV. A tre anni dal suo primo viaggio, Vaiana è impegnata in un lungo viaggio alla ricerca di persone oltre le coste di Motunui. Assieme a Maui e a un nuovissimo equipaggio…"
-},
-{
-"t": "Natale a Biltmore",
-"ty": "film",
-"s": "rai2",
-"time": "23:25",
-"dur": 110,
-"m": [
-"emozione",
-"relax"
-],
-"g": "Romantico",
-"e": "💕",
-"c": [
-"#a8577e",
-"#f1a7a1"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.9,
-"vc": 83,
-"pop": 3,
-"l": "en",
-"gs": [
-10749,
-14,
-10770
-],
-"y": "2023",
-"p": "/zwlauOMw8cqRrl8CFbJ0a4KG38i.jpg",
-"tmdb": "movie/1064137",
-"d": "Lucy è una giovane scrittrice e deve realizzare il remake di un classico film natalizio. Per trovare l'ispirazione, si reca a Biltmore, dov'era stato girato il film e…"
-},
-{
 "t": "Un posto al sole",
 "ty": "serie",
 "s": "rai3",
@@ -203,7 +111,7 @@
 "amici"
 ],
 "v": 7.3,
-"vc": 7058,
+"vc": 7059,
 "pop": 11,
 "l": "en",
 "gs": [
@@ -216,39 +124,36 @@
 "d": "William Thacker vive a Londra nel quartiere Notting Hill, in una casa che divide con Spike, un giovane sfaccendato che si muove bene nel disordine e nella confusione.…"
 },
 {
-"t": "Love Actually - L'amore davvero",
+"t": "Gran Torino",
 "ty": "film",
 "s": "r4",
 "time": "00:00",
 "dur": 110,
 "m": [
-"risate",
-"relax"
+"emozione"
 ],
-"g": "Commedia",
-"e": "😂",
+"g": "Drammatico",
+"e": "🎭",
 "c": [
-"#f7971e",
-"#ffd200"
+"#41295a",
+"#2f0743"
 ],
 "w": [
 "solo",
 "coppia",
 "amici"
 ],
-"v": 7.1,
-"vc": 7824,
-"pop": 35,
+"v": 8.0,
+"vc": 12105,
+"pop": 7,
 "l": "en",
 "gs": [
-35,
-10749,
 18
 ],
-"y": "2003",
-"p": "/hSxpj6dqDlzoDWNWP3yfSU6nxp.jpg",
-"tmdb": "movie/508",
-"d": "Ambientato nella Londra contemporanea, il film racconta una storia nella quale si intrecciano un numero spettacolare di storie d'amore, alcune romantiche, alcune pazze,…"
+"y": "2008",
+"p": "/eUepSGWIJjXeMAlSnk4CSZKOTfg.jpg",
+"tmdb": "movie/13223",
+"d": "Walt Kowalski è un veterano della guerra in Corea e non sopporta che nell'abitazione di fianco alla sua viva una famiglia di asiatici. Le uniche sue passioni, oltre alla…"
 },
 {
 "t": "La ruota della fortuna",
@@ -611,7 +516,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 25268,
+"vc": 25272,
 "pop": 30,
 "l": "en",
 "gs": [
@@ -756,39 +661,6 @@
 "p": "/bsVAjDLllFLEkuS1HwU96bbvkw5.jpg",
 "tmdb": "movie/453",
 "d": "Il film si ispira alla vita di John Forbes Nash Jr. Di origini medio borghesi, Forbes nacque in una piccola città della Virginia occidentale il 13 giugno 1928 e, per…"
-},
-{
-"t": "State of Play",
-"ty": "film",
-"s": "iris",
-"time": "23:51",
-"dur": 110,
-"m": [
-"tensione"
-],
-"g": "Thriller",
-"e": "😬",
-"c": [
-"#232526",
-"#5b5e49"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 6.8,
-"vc": 2290,
-"pop": 4,
-"l": "en",
-"gs": [
-53,
-80,
-9648
-],
-"y": "2009",
-"p": "/vZJvGx0nGokBCqPMAf9SPdnTESM.jpg",
-"tmdb": "movie/16995",
-"d": "Cal McAffrey è un veterano della carta stampata, il suo è un giornalismo che va di persona alla fonte, che investiga, si pone domande, nel nome della verità e di una…"
 },
 {
 "t": "Overland",
@@ -1007,7 +879,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 9724,
+"vc": 9725,
 "pop": 116,
 "l": "en",
 "gs": [
@@ -1785,7 +1657,7 @@
 "coppia"
 ],
 "v": 6.5,
-"vc": 1700,
+"vc": 1701,
 "pop": 6,
 "l": "en",
 "gs": [
@@ -2055,7 +1927,7 @@
 "amici"
 ],
 "v": 6.2,
-"vc": 4046,
+"vc": 4047,
 "pop": 18,
 "l": "en",
 "gs": [
@@ -2089,7 +1961,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 4222,
+"vc": 4224,
 "pop": 11,
 "l": "ja",
 "gs": [
@@ -2356,7 +2228,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 28308,
+"vc": 28313,
 "pop": 40,
 "l": "en",
 "gs": [
@@ -2476,7 +2348,7 @@
 "amici"
 ],
 "v": 8.6,
-"vc": 8149,
+"vc": 8150,
 "pop": 213,
 "l": "en",
 "gs": [
@@ -2922,7 +2794,7 @@
 ]
 },
 {
-"t": "Limoges - Gravelines-Dunkerque",
+"t": "Cholet - Hapoel Holon",
 "ty": "sport",
 "s": "dazn",
 "time": "20:00",
@@ -2943,8 +2815,8 @@
 ],
 "d": "In diretta su DAZN.",
 "teams": [
-"Limoges",
-"Gravelines-Dunkerque"
+"Cholet",
+"Hapoel Holon"
 ]
 }
 ]
