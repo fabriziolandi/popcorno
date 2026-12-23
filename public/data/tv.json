@@ -99,7 +99,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 3424,
+"vc": 3425,
 "pop": 16,
 "l": "en",
 "gs": [
@@ -204,7 +204,7 @@
 ],
 "v": 7.3,
 "vc": 7058,
-"pop": 10,
+"pop": 11,
 "l": "en",
 "gs": [
 10749,
@@ -237,7 +237,7 @@
 "amici"
 ],
 "v": 7.1,
-"vc": 7823,
+"vc": 7824,
 "pop": 35,
 "l": "en",
 "gs": [
@@ -385,7 +385,7 @@
 "amici"
 ],
 "v": 6.1,
-"vc": 5038,
+"vc": 5039,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -578,7 +578,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13081,
+"vc": 13083,
 "pop": 53,
 "l": "en",
 "gs": [
@@ -611,7 +611,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 25266,
+"vc": 25268,
 "pop": 30,
 "l": "en",
 "gs": [
@@ -677,7 +677,7 @@
 "coppia"
 ],
 "v": 6.2,
-"vc": 2551,
+"vc": 2552,
 "pop": 14,
 "l": "en",
 "gs": [
@@ -745,7 +745,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 11723,
+"vc": 11724,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -1007,7 +1007,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 9723,
+"vc": 9724,
 "pop": 116,
 "l": "en",
 "gs": [
@@ -1619,7 +1619,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11271,
+"vc": 11274,
 "pop": 279,
 "l": "en",
 "gs": [
@@ -1652,7 +1652,7 @@
 "amici"
 ],
 "v": 6.0,
-"vc": 4391,
+"vc": 4392,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -1687,7 +1687,7 @@
 "amici"
 ],
 "v": 7.3,
-"vc": 18911,
+"vc": 18912,
 "pop": 17,
 "l": "en",
 "gs": [
@@ -1832,11 +1832,11 @@
 "d": "Massimo è un ombroso barista, divorziato da poco, che si trova a indagare su alcuni delitti che avvengono nella sua cittadina toscana, Pineta. Il suo istinto…"
 },
 {
-"t": "Lady Bird",
+"t": "Gran Torino",
 "ty": "film",
 "s": "skycin2",
 "time": "21:15",
-"dur": 100,
+"dur": 120,
 "m": [
 "emozione"
 ],
@@ -1851,51 +1851,49 @@
 "coppia",
 "amici"
 ],
-"v": 7.2,
-"vc": 9365,
-"pop": 9,
+"v": 8.0,
+"vc": 12105,
+"pop": 7,
 "l": "en",
 "gs": [
-18,
-35
+18
 ],
-"y": "2017",
-"p": "/m246CA5SSxUHYThD24ZW0PelJgv.jpg",
-"tmdb": "movie/391713",
-"d": "Christine \"Lady Bird\" McPherson combatte, ma è esattamente come sua madre: selvaggia, profondamente supponente e determinata, un’infermiera che lavora instancabilmente…"
+"y": "2008",
+"p": "/eUepSGWIJjXeMAlSnk4CSZKOTfg.jpg",
+"tmdb": "movie/13223",
+"d": "Walt Kowalski è un veterano della guerra in Corea e non sopporta che nell'abitazione di fianco alla sua viva una famiglia di asiatici. Le uniche sue passioni, oltre alla…"
 },
 {
-"t": "Killers of the Flower Moon",
+"t": "Million Dollar Baby",
 "ty": "film",
 "s": "skycin2",
-"time": "22:55",
+"time": "23:15",
 "dur": 110,
 "m": [
-"tensione"
+"emozione"
 ],
-"g": "Crime",
-"e": "🕵️",
+"g": "Drammatico",
+"e": "🎭",
 "c": [
-"#232526",
-"#414345"
+"#41295a",
+"#2f0743"
 ],
 "w": [
 "solo",
-"coppia"
+"coppia",
+"amici"
 ],
-"v": 7.4,
-"vc": 4578,
-"pop": 11,
+"v": 8.0,
+"vc": 10843,
+"pop": 8,
 "l": "en",
 "gs": [
-80,
-36,
 18
 ],
-"y": "2023",
-"p": "/l7CXClIApqEWrUaaSNFBMvFtKQ2.jpg",
-"tmdb": "movie/466420",
-"d": "All’inizio del XX secolo, la scoperta del petrolio trasformò l’esistenza degli Osage che diventarono da un giorno all’altro immensamente ricchi. L’improvviso benessere…"
+"y": "2004",
+"p": "/3ehWHEKe54gTpYoTZ19q2qRCCyH.jpg",
+"tmdb": "movie/70",
+"d": "Maggie Fitzgerald fa la cameriera, ha passato i trent'anni ma ancora sogna di affermarsi come boxeuse, e ha anche incontrato l'allenatore che fa al caso suo. Peccato che…"
 },
 {
 "t": "Chi ha incastrato Babbo Natale?",
@@ -1988,7 +1986,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 4018,
+"vc": 4019,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -2022,7 +2020,7 @@
 "amici"
 ],
 "v": 6.7,
-"vc": 7023,
+"vc": 7024,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -2124,7 +2122,7 @@
 "coppia"
 ],
 "v": 7.7,
-"vc": 4340,
+"vc": 4341,
 "pop": 9,
 "l": "en",
 "gs": [
@@ -2413,7 +2411,7 @@
 ],
 "v": 8.0,
 "vc": 626,
-"pop": 21,
+"pop": 19,
 "l": "it",
 "gs": [
 80,
@@ -2478,7 +2476,7 @@
 "amici"
 ],
 "v": 8.6,
-"vc": 8146,
+"vc": 8149,
 "pop": 213,
 "l": "en",
 "gs": [
@@ -2511,7 +2509,7 @@
 ],
 "v": 8.2,
 "vc": 1299,
-"pop": 93,
+"pop": 80,
 "l": "en",
 "gs": [
 18
@@ -2543,7 +2541,7 @@
 ],
 "v": 8.4,
 "vc": 2487,
-"pop": 120,
+"pop": 105,
 "l": "en",
 "gs": [
 18
