@@ -171,32 +171,46 @@
 "d": "Le vite degli inquilini di Palazzo Palladini si intrecciano come quelle di una grande famiglia. In questo vero e proprio condominio vecchio stile non si è solo vicini di…"
 },
 {
-"t": "Kina e Yuk alla scoperta del mondo",
-"ty": "show",
+"t": "Anastasia",
+"ty": "film",
 "s": "rai3",
 "time": "21:15",
-"dur": 95,
+"dur": 125,
 "m": [
-"relax"
+"risate",
+"emozione"
 ],
+"g": "Animazione",
+"e": "🎨",
+"c": [
+"#56ccf2",
+"#2f80ed"
+],
+"kids": 1,
 "w": [
 "famiglia",
 "coppia",
-"solo"
+"amici"
 ],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
+"v": 7.6,
+"vc": 5786,
+"pop": 8,
+"l": "en",
+"gs": [
+16,
+10751,
+14
 ],
-"d": "Documentario in prima serata su Rai 3."
+"y": "1997",
+"p": "/1EEMdXW63wY6iSM1Mp1A3RPzxKN.jpg",
+"tmdb": "movie/9444",
+"d": "Mentre la famiglia Romanov si accinge a festeggiare i 300 anni di regno, si presenta Rasputin a maledire la stirpe e a edificare, con l'aiuto del diavolo, l'impero del…"
 },
 {
 "t": "Polar Bear",
 "ty": "film",
 "s": "rai3",
-"time": "22:50",
+"time": "23:20",
 "dur": 110,
 "m": [
 "relax"
@@ -282,7 +296,7 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 2376,
+"vc": 2377,
 "pop": 9,
 "l": "en",
 "gs": [
@@ -363,7 +377,7 @@
 "amici"
 ],
 "v": 7.2,
-"vc": 3904,
+"vc": 3906,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -397,7 +411,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 12554,
+"vc": 12556,
 "pop": 16,
 "l": "en",
 "gs": [
@@ -523,7 +537,7 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 3179,
+"vc": 3180,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -638,7 +652,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13086,
+"vc": 13087,
 "pop": 50,
 "l": "en",
 "gs": [
@@ -671,7 +685,7 @@
 "amici"
 ],
 "v": 8.5,
-"vc": 28147,
+"vc": 28149,
 "pop": 41,
 "l": "en",
 "gs": [
@@ -1009,8 +1023,8 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 9725,
-"pop": 116,
+"vc": 9726,
+"pop": 115,
 "l": "en",
 "gs": [
 35
@@ -1655,7 +1669,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11275,
+"vc": 11277,
 "pop": 256,
 "l": "en",
 "gs": [
@@ -1721,7 +1735,7 @@
 "amici"
 ],
 "v": 6.0,
-"vc": 4393,
+"vc": 4394,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -1799,7 +1813,7 @@
 "amici"
 ],
 "v": 7.4,
-"vc": 14575,
+"vc": 14576,
 "pop": 20,
 "l": "en",
 "gs": [
@@ -1866,7 +1880,7 @@
 "amici"
 ],
 "v": 8.5,
-"vc": 10282,
+"vc": 10285,
 "pop": 51,
 "l": "it",
 "gs": [
@@ -1899,7 +1913,7 @@
 "amici"
 ],
 "v": 8.5,
-"vc": 29205,
+"vc": 29209,
 "pop": 51,
 "l": "en",
 "gs": [
@@ -2004,7 +2018,7 @@
 "amici"
 ],
 "v": 6.5,
-"vc": 7776,
+"vc": 7777,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -2039,7 +2053,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 10275,
+"vc": 10276,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -2072,7 +2086,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 2256,
+"vc": 2258,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -2106,7 +2120,7 @@
 "amici"
 ],
 "v": 7.2,
-"vc": 15351,
+"vc": 15352,
 "pop": 12,
 "l": "en",
 "gs": [
@@ -2140,8 +2154,8 @@
 "amici"
 ],
 "v": 7.2,
-"vc": 3503,
-"pop": 24,
+"vc": 3505,
+"pop": 25,
 "l": "en",
 "gs": [
 9648,
@@ -2242,7 +2256,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 18930,
+"vc": 18931,
 "pop": 25,
 "l": "en",
 "gs": [
@@ -2276,7 +2290,7 @@
 "amici"
 ],
 "v": 7.1,
-"vc": 190,
+"vc": 191,
 "pop": 2,
 "l": "en",
 "gs": [
@@ -2532,7 +2546,7 @@
 ],
 "v": 7.2,
 "vc": 88,
-"pop": 6,
+"pop": 7,
 "l": "en",
 "gs": [
 18,
@@ -2597,8 +2611,8 @@
 "amici"
 ],
 "v": 7.3,
-"vc": 65,
-"pop": 16,
+"vc": 66,
+"pop": 17,
 "l": "en",
 "gs": [
 18
@@ -2799,7 +2813,7 @@
 "t": "NBA · Golden State Warriors - Dallas Mavericks",
 "ty": "sport",
 "s": "now",
-"time": "20:15",
+"time": "20:40",
 "dur": 110,
 "m": [
 "sport"
