@@ -94,32 +94,11 @@
 "d": "Siamo alle soglie del Novecento. Come ogni inverno, San Pietroburgo si trasforma in un paesaggio da favola, con i suoi fiumi ghiacciati e i canali in festa. Nella città…"
 },
 {
-"t": "Gatto Silvestro",
-"ty": "serie",
-"s": "rai2",
-"time": "21:20",
-"dur": 10,
-"m": [
-"emozione"
-],
-"g": "Cartoni",
-"e": "📺",
-"c": [
-"#614385",
-"#516395"
-],
-"kids": 1,
-"w": [
-"famiglia"
-],
-"d": "Serie in prima serata su Rai 2."
-},
-{
 "t": "La vera storia degli 883",
 "ty": "serie",
 "s": "rai2",
-"time": "21:30",
-"dur": 57,
+"time": "21:20",
+"dur": 67,
 "m": [
 "emozione"
 ],
@@ -175,7 +154,7 @@
 "ty": "show",
 "s": "rai3",
 "time": "21:15",
-"dur": 110,
+"dur": 165,
 "m": [
 "relax"
 ],
@@ -193,109 +172,11 @@
 "d": "Documentario in prima serata su Rai 3."
 },
 {
-"t": "Nino - 18 giorni",
-"ty": "film",
-"s": "rai3",
-"time": "23:05",
-"dur": 110,
-"m": [
-"relax"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 0,
-"vc": 1,
-"pop": 0,
-"l": "it",
-"gs": [
-99
-],
-"y": "2025",
-"p": "/bmbiW6g4t4d72WwWH5IuecUAmn6.jpg",
-"tmdb": "movie/1517145",
-"d": "Nino D’Angelo, negli anni ’80 è stato il caschetto biondo più famoso d’Italia dopo Raffaella Carrà. Oggi non ha più il caschetto e non fa più quelle canzoni che lo…"
-},
-{
-"t": "Un boss in salotto",
-"ty": "film",
-"s": "r4",
-"time": "21:33",
-"dur": 119,
-"m": [
-"risate",
-"relax"
-],
-"g": "Commedia",
-"e": "😂",
-"c": [
-"#f7971e",
-"#ffd200"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.0,
-"vc": 548,
-"pop": 1,
-"l": "it",
-"gs": [
-35
-],
-"y": "2014",
-"p": "/2bBb7H7LMycRYb3omVbzlEoxihR.jpg",
-"tmdb": "movie/247218",
-"d": "Cristina vive in un piccolo centro del Nord dove si è costruita una famiglia e una vita perfetta. Quando un giorno viene convocata in Questura, scopre che suo fratello…"
-},
-{
-"t": "L'aereo più pazzo del mondo",
-"ty": "film",
-"s": "r4",
-"time": "23:32",
-"dur": 110,
-"m": [
-"risate",
-"relax"
-],
-"g": "Commedia",
-"e": "😂",
-"c": [
-"#f7971e",
-"#ffd200"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.3,
-"vc": 5468,
-"pop": 14,
-"l": "en",
-"gs": [
-35
-],
-"y": "1980",
-"p": "/h1sgwrVRNWp2zcixyioSiO3jsN1.jpg",
-"tmdb": "movie/813",
-"d": "Ted è un ex pilota militare abbandonato dalla fidanzata, una hostess su aerei di linea. Per riconquistarla, Ted s'imbarca sul volo in cui lei è in servizio ma le…"
-},
-{
 "t": "La ruota della fortuna",
 "ty": "show",
 "s": "c5",
-"time": "20:38",
-"dur": 42,
+"time": "20:42",
+"dur": 38,
 "m": [
 "relax",
 "risate"
@@ -318,7 +199,7 @@
 "ty": "show",
 "s": "c5",
 "time": "21:20",
-"dur": 212,
+"dur": 217,
 "m": [
 "relax",
 "risate"
@@ -391,8 +272,8 @@
 "amici"
 ],
 "v": 8.1,
-"vc": 9500,
-"pop": 134,
+"vc": 9511,
+"pop": 144,
 "l": "en",
 "gs": [
 878,
@@ -606,7 +487,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13101,
+"vc": 13102,
 "pop": 53,
 "l": "en",
 "gs": [
@@ -674,7 +555,7 @@
 "amici"
 ],
 "v": 6.4,
-"vc": 2770,
+"vc": 2771,
 "pop": 8,
 "l": "en",
 "gs": [
@@ -895,7 +776,7 @@
 ],
 "v": 6.9,
 "vc": 394,
-"pop": 3,
+"pop": 4,
 "l": "en",
 "gs": [
 35,
@@ -1291,7 +1172,7 @@
 "ty": "film",
 "s": "cine34",
 "time": "21:00",
-"dur": 141,
+"dur": 142,
 "m": [
 "risate",
 "relax"
@@ -1323,7 +1204,7 @@
 "t": "Che ora è?",
 "ty": "film",
 "s": "cine34",
-"time": "23:21",
+"time": "23:22",
 "dur": 110,
 "m": [
 "risate",
@@ -1357,7 +1238,7 @@
 "t": "Storie segrete",
 "ty": "show",
 "s": "focus",
-"time": "20:29",
+"time": "20:30",
 "dur": 51,
 "m": [
 "relax"
@@ -1379,8 +1260,8 @@
 "t": "L'America vista dal cielo",
 "ty": "show",
 "s": "focus",
-"time": "21:20",
-"dur": 130,
+"time": "21:21",
+"dur": 131,
 "m": [
 "relax"
 ],
@@ -1467,7 +1348,7 @@
 "t": "CSI: Miami",
 "ty": "serie",
 "s": "topcrime",
-"time": "21:16",
+"time": "21:15",
 "dur": 52,
 "m": [
 "emozione"
@@ -1485,7 +1366,7 @@
 ],
 "v": 7.7,
 "vc": 1776,
-"pop": 97,
+"pop": 121,
 "l": "en",
 "gs": [
 18,
@@ -1707,7 +1588,7 @@
 "famiglia"
 ],
 "v": 8.8,
-"vc": 5706,
+"vc": 5705,
 "pop": 88,
 "l": "ja",
 "gs": [
@@ -1742,7 +1623,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13101,
+"vc": 13102,
 "pop": 53,
 "l": "en",
 "gs": [
@@ -1842,7 +1723,7 @@
 ],
 "v": 7.7,
 "vc": 22,
-"pop": 3,
+"pop": 4,
 "l": "it",
 "gs": [
 35,
@@ -1878,7 +1759,7 @@
 ],
 "v": 6.7,
 "vc": 1197,
-"pop": 4,
+"pop": 5,
 "l": "en",
 "gs": [
 18
@@ -1910,8 +1791,8 @@
 "amici"
 ],
 "v": 8.5,
-"vc": 4973,
-"pop": 43,
+"vc": 4984,
+"pop": 45,
 "l": "en",
 "gs": [
 10402,
@@ -2050,7 +1931,7 @@
 "amici"
 ],
 "v": 7.1,
-"vc": 578,
+"vc": 580,
 "pop": 8,
 "l": "en",
 "gs": [
@@ -2084,8 +1965,8 @@
 "amici"
 ],
 "v": 6.8,
-"vc": 7419,
-"pop": 14,
+"vc": 7420,
+"pop": 15,
 "l": "en",
 "gs": [
 28,
@@ -2184,7 +2065,7 @@
 "amici"
 ],
 "v": 6.9,
-"vc": 7359,
+"vc": 7361,
 "pop": 11,
 "l": "en",
 "gs": [
@@ -2287,7 +2168,7 @@
 ],
 "v": 6.7,
 "vc": 3197,
-"pop": 9,
+"pop": 10,
 "l": "en",
 "gs": [
 28,
@@ -2354,7 +2235,7 @@
 ],
 "v": 7.0,
 "vc": 910,
-"pop": 5,
+"pop": 8,
 "l": "en",
 "gs": [
 18,
@@ -2385,7 +2266,7 @@
 "coppia"
 ],
 "v": 6.7,
-"vc": 8108,
+"vc": 8109,
 "pop": 11,
 "l": "en",
 "gs": [
@@ -2722,7 +2603,7 @@
 "t": "Serie A · Olimpia Milano - Maxima Roma Lega Basket",
 "ty": "sport",
 "s": "dazn",
-"time": "21:10",
+"time": "21:20",
 "dur": 110,
 "m": [
 "sport"
@@ -2797,6 +2678,32 @@
 "teams": [
 "Sintesi",
 "Roma-Inter Women 26/27"
+]
+},
+{
+"t": "World Darts Championship - Giorno 15, Sessione 2",
+"ty": "sport",
+"s": "dazn",
+"time": "20:00",
+"dur": 110,
+"m": [
+"sport"
+],
+"w": [
+"amici",
+"solo",
+"coppia"
+],
+"g": "Sport",
+"e": "🏟️",
+"c": [
+"#0b8793",
+"#360033"
+],
+"d": "In diretta su DAZN.",
+"teams": [
+"World Darts Championship",
+"Giorno 15, Sessione 2"
 ]
 }
 ]
