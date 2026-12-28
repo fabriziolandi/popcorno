@@ -43,3 +43,14 @@ describe("post del weekend sui cinema", () => {
     await expect(pubblicaPostPagina({ pagina: "1", token: "t", testo: "x", link: "y" }, f)).rejects.toThrow("Facebook: risposta 403");
   });
 });
+
+describe("file di servizio nella cartella degli orari", () => {
+  it("ignora i file senza sale (_schede.json, _tmdb.json)", () => {
+    const citta = [
+      { citta: "Roma", sale: [{ f: [{ t: "Dune" }, { t: "Wicked" }] }, { f: [{ t: "Dune" }] }] },
+      { m693134: { d: "trama" } },
+      { "dune|2026": 123 },
+    ] as never[];
+    expect(filmPiuInSala(citta, 2)).toEqual(["Dune", "Wicked"]);
+  });
+});

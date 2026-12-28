@@ -11,9 +11,10 @@ export const LINK = "https://popcorno.it/cinema/";
 type Citta = { citta: string; sale: { f: { t: string }[] }[] };
 
 // I titoli proiettati nel maggior numero di sale, in tutte le città insieme.
+// Nella cartella ci sono anche file di servizio senza sale (_schede.json, _tmdb.json): si saltano.
 export function filmPiuInSala(citta: Citta[], quanti = 4): string[] {
   const conta = new Map<string, number>();
-  for (const c of citta) for (const s of c.sale) for (const t of new Set(s.f.map((x) => x.t))) conta.set(t, (conta.get(t) ?? 0) + 1);
+  for (const c of citta) for (const s of Array.isArray(c?.sale) ? c.sale : []) for (const t of new Set(s.f.map((x) => x.t))) conta.set(t, (conta.get(t) ?? 0) + 1);
   return [...conta].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, quanti).map(([t]) => t);
 }
 
@@ -44,8 +45,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(0);
   }
   const cartella = resolve(fileURLToPath(import.meta.url), "../../public/data/cinema");
-  const file = existsSync(cartella) ? readdirSync(cartella).filter((n) => n.endsWith(".json") && n !== "index.json") : [];
-  const citta = file.map((n) => JSON.parse(readFileSync(resolve(cartella, n), "utf8")) as Citta);
+  const file = existsSync(cartella) ? readdirSync(cartella).filter((n) => n.endsWith(".json") && n !== "index.json" && !n.startsWith("_")) : [];
+  const citta = file.map((n) => JSON.parse(readFileSync(resolve(cartella, n), "utf8")) as Citta).filter((c) => Array.isArray(c?.sale));
   const film = filmPiuInSala(citta);
   if (film.length < 3) {
     console.log("niente post del cinema: oggi mancano gli orari");
