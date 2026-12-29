@@ -4,9 +4,13 @@
 import { MOODW, voglie } from "../src/lib/genres";
 import { votoPesato } from "../src/lib/scoring";
 import { isFree, SRC } from "../src/lib/sources";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Item } from "../src/lib/types";
 
-export type FilmVideo = { t: string; canale: string; ora: string; voto?: number; dur?: number; voglia: string; perche: string; e: string; c: [string, string] };
+export type FilmVideo = { t: string; canale: string; ora: string; voto?: number; dur?: number; voglia: string; perche: string; e: string; c: [string, string]; sale?: number };
+// Un file degli orari di public/data/cinema/ (scripts/cinema.py).
+export type CittaOrari = { citta: string; sale: { f: { t: string }[] }[] };
 // Formati del video (28/12/2026): mercoledì "Che voglia hai?", venerdì "Al cinema questo weekend", gli altri giorni
 // "Stasera in TV". Vedi docs/superpowers/specs/2026-12-28-video-formati-design.md
 export type Formato = "stasera" | "voglie" | "cinema";
@@ -107,7 +111,7 @@ export function copioneStasera(pal: { data: string; items: Item[] }): Copione | 
 
 export const GANCI_VOGLIE: Frase[] = [
   { voce: "Che voglia hai stasera? Per ogni voglia c'è un film in TV: scegli la tua.", testo: "Che voglia hai stasera?", sotto: "Un film per ogni voglia" },
-  { voce: "Stasera cosa ti va? Ridere, emozionarti o un brivido? Ecco un film in TV per ogni voglia.", testo: "Stasera cosa ti va?", sotto: "Scegli la tua voglia" },
+  { voce: "Stasera cosa ti va? Ho scelto un film in TV per ogni voglia: trova la tua.", testo: "Stasera cosa ti va?", sotto: "Scegli la tua voglia" },
   { voce: "Dimmi che voglia hai e ti dico cosa guardare stasera in TV.", testo: "Dimmi che voglia hai", sotto: "e ti dico cosa guardare" },
 ];
 export const FINALI_VOGLIE: Frase[] = [
@@ -138,8 +142,57 @@ export function copioneVoglie(pal: { data: string; items: Item[] }): Copione | n
   return { data: pal.data, formato: "voglie", scene, didascalia, hashtag: tags };
 }
 
+export const normTitolo = tag;
+
+// Gli orari delle città; index.json e i file di servizio (_schede.json, _tmdb.json) non sono città.
+export function leggiOrari(cartella: string): CittaOrari[] {
+  if (!existsSync(cartella)) return [];
+  return readdirSync(cartella).filter((n) => n.endsWith(".json") && n !== "index.json" && !n.startsWith("_"))
+    .map((n) => JSON.parse(readFileSync(join(cartella, n), "utf8")))
+    .filter((c) => Array.isArray(c?.sale));
+}
+
+export const GANCI_CINEMA: Frase[] = [
+  { voce: "Cosa vedere al cinema questo weekend? Ecco i film più programmati nelle sale italiane.", testo: "Al cinema questo weekend", sotto: "i film in più sale in Italia" },
+  { voce: "Weekend al cinema? Questi sono i film che trovi in più sale in Italia.", testo: "Weekend al cinema?", sotto: "i film in più sale" },
+  { voce: "Esci questo weekend? Ecco cosa danno nei cinema italiani.", testo: "Si esce?", sotto: "ecco cosa danno al cinema" },
+];
+const FINALE_CINEMA: Frase = { voce: "Orari e sale della tua città, aggiornati ogni giorno, su popcorno punto it barra cinema.",
+  testo: "Orari della tua città", sotto: "sale e orari aggiornati ogni giorno" };
+const inSale = (n: number) => `in ${n} ${n === 1 ? "sala" : "sale"}`;
+
+// Venerdì: i 3 film in più sale (orari di oggi), con la scheda di oggi.json; servono 3 film e 10 città.
+export function copioneCinema(pal: { data: string; cinema?: Item[] }, citta: CittaOrari[]): Copione | null {
+  const valide = citta.filter((c) => Array.isArray(c?.sale));
+  if (valide.length < 10) return null;
+  const conta = new Map<string, number>();
+  for (const c of valide) for (const s of c.sale) for (const k of new Set((s.f || []).map((x) => normTitolo(x.t)))) conta.set(k, (conta.get(k) ?? 0) + 1);
+  const schede = new Map<string, Item>();
+  for (const it of pal.cinema || []) if (!schede.has(normTitolo(it.t))) schede.set(normTitolo(it.t), it);
+  const primi = [...conta].filter(([k]) => schede.has(k))
+    .sort((a, b) => b[1] - a[1] || (schede.get(b[0])!.pop || 0) - (schede.get(a[0])!.pop || 0)).slice(0, 3);
+  if (primi.length < 3) return null;
+  const film: FilmVideo[] = primi.map(([k, n]) => {
+    const it = schede.get(k)!;
+    return { t: it.t, canale: "", ora: "", voglia: "", perche: "", e: it.e || "🎬", sale: n,
+      c: (it.c && it.c.length >= 2 ? [it.c[0], it.c[1]] : ["#2f377a", "#151a44"]) as [string, string],
+      ...(it.v ? { voto: it.v } : {}), ...(it.dur ? { dur: it.dur } : {}) };
+  });
+  const ids = ["principale", "alt1", "alt2"] as const, prima = ["Il più programmato è", "Poi", "E"];
+  const scene: Scena[] = [{ id: "gancio", ...scegliFrase(pal.data, "gancio", GANCI_CINEMA) }];
+  film.forEach((f, i) => scene.push({ id: ids[i], film: f, etichetta: i ? "Anche in sala" : "Il più programmato", testo: `${f.t} · ${inSale(f.sale!)}`,
+    voce: `${prima[i]} ${f.t}, ${inSale(f.sale!)} in Italia.` + (f.voto ? ` Voto ${virgola(f.voto)}.` : "") }));
+  scene.push({ id: "finale", ...FINALE_CINEMA });
+  const tags = [...new Set([...HASHTAG_FISSI.filter((x) => x !== "#filmintv" && x !== "#stasera"), "#alcinema", "#filmalcinema", "#weekend",
+    ...film.map((f) => "#" + tag(f.t)).filter((x) => x.length >= 4 && x.length <= HASHTAG_TITOLO_MAX + 1)])].slice(0, HASHTAG_MAX).join(" ");
+  const didascalia = [scegliFrase(pal.data, "apertura", ["Cosa danno al cinema questo weekend? 🍿", "Weekend al cinema? 🎬", "Si esce? Ecco i film in più sale 🎟️"]), "",
+    ...film.map((f) => `${f.e} ${f.t} · ${inSale(f.sale!)}`), "",
+    `Orari di oggi in ${valide.length} città su popcorno.it/cinema 👉 link in bio`, "", tags].join("\n");
+  return { data: pal.data, formato: "cinema", scene, didascalia, hashtag: tags };
+}
+
 // Il copione del giorno: il formato dipende dal giorno della settimana; se mancano i dati, Stasera in TV.
-export function copione(pal: { data: string; items: Item[] }): Copione | null {
+export function copione(pal: { data: string; items: Item[]; cinema?: Item[] }, citta: CittaOrari[] = []): Copione | null {
   const g = giornoSettimana(pal.data);
-  return (g === 3 ? copioneVoglie(pal) : null) ?? copioneStasera(pal);
+  return (g === 3 ? copioneVoglie(pal) : g === 5 ? copioneCinema(pal, citta) : null) ?? copioneStasera(pal);
 }

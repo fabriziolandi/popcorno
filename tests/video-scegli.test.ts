@@ -1,8 +1,10 @@
 // Video "Stasera in TV" (4/12/2026): scelta dei film e copione. Vedi docs/superpowers/specs/2026-12-04-video-stasera-design.md
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Item } from "../src/lib/types";
-import { copione, copioneStasera, copioneVoglie, FINALI_STASERA, GANCI_STASERA, giornoSettimana, scegliFilm, scegliFrase } from "../video/scegli";
+import { copione, copioneStasera, copioneVoglie, leggiOrari, normTitolo, FINALI_STASERA, GANCI_STASERA, giornoSettimana, scegliFilm, scegliFrase } from "../video/scegli";
 
 const film = (t: string, time: string, p: Partial<Item> = {}): Item =>
   ({ t, ty: "film", s: "iris", time, m: [], w: ["solo", "coppia"], g: "Drammatico", gs: [18], v: 7.5, vc: 2000, pop: 10, dur: 120, e: "🎬", c: ["#111111", "#222222"], ...p });
@@ -139,5 +141,46 @@ describe("mercoledì: Che voglia hai?", () => {
   });
   it("gli altri giorni resta Stasera in TV", () => {
     expect(copione({ data: "2026-12-29", items: tre })!.formato).toBe("stasera");
+  });
+});
+
+describe("venerdì: Al cinema questo weekend", () => {
+  const cin = (t: string, p: Partial<Item> = {}): Item => ({ ...film(t, ""), ty: "cinema", s: "cinema", ...p });
+  const schede = [cin("Dune: Parte Tre", { v: 8.1, e: "🏜️" }), cin("Avengers: Doomsday", { pop: 900 }), cin("Wicked"), cin("Rara")];
+  const sale = (t: string, n: number) => Array.from({ length: n }, () => ({ f: [{ t }] }));
+  const citta = (n = 10) => Array.from({ length: n }, (_, i) => ({ citta: "C" + i, sale: i ? [] : [] as { f: { t: string }[] }[] }));
+  const orari = (n = 10) => {
+    const c = citta(n);
+    c[0].sale = [...sale("DUNE - PARTE TRE", 12), ...sale("Avengers: Doomsday", 10), ...sale("Wicked", 8), ...sale("Rara", 1)];
+    return c;
+  };
+  const tv = [film("A", "21:00"), film("B", "21:00", COMMEDIA)];
+  it("i 3 film in più sale, con il titolo della scheda e il numero di sale", () => {
+    const c = copione({ data: "2027-01-01", items: tv, cinema: schede }, [...orari(), { m1: { d: "x" } } as never])!;
+    expect(c.formato).toBe("cinema");
+    const f = c.scene.filter((s) => s.film).map((s) => s.film!);
+    expect(f.map((x) => [x.t, x.sale])).toEqual([["Dune: Parte Tre", 12], ["Avengers: Doomsday", 10], ["Wicked", 8]]);
+    expect(c.scene[1].voce).toContain("in 12 sale");
+    expect(c.didascalia).toContain("🏜️ Dune: Parte Tre · in 12 sale");
+    expect(c.didascalia).toContain("10 città");
+    expect(c.didascalia).toContain("popcorno.it/cinema");
+    expect(c.hashtag).toContain("#alcinema");
+  });
+  it("con meno di 10 città o senza orari torna Stasera in TV", () => {
+    expect(copione({ data: "2027-01-01", items: tv, cinema: schede }, orari(9))!.formato).toBe("stasera");
+    expect(copione({ data: "2027-01-01", items: tv, cinema: schede }, [])!.formato).toBe("stasera");
+    expect(copione({ data: "2027-01-01", items: tv, cinema: schede })!.formato).toBe("stasera");
+  });
+  it("normTitolo: minuscole, senza accenti né punteggiatura", () => {
+    expect(normTitolo("DUNE - PARTE TRE")).toBe(normTitolo("Dune: Parte Tre"));
+    expect(normTitolo("Perché sì")).toBe("perchesi");
+  });
+  it("leggiOrari: salta index.json e i file di servizio; cartella mancante = nessun orario", () => {
+    const dir = mkdtempSync(join(tmpdir(), "orari-"));
+    writeFileSync(join(dir, "roma.json"), JSON.stringify({ citta: "Roma", sale: [] }));
+    writeFileSync(join(dir, "index.json"), JSON.stringify({ citta: {} }));
+    writeFileSync(join(dir, "_schede.json"), JSON.stringify({ m1: {} }));
+    expect(leggiOrari(dir).map((c) => c.citta)).toEqual(["Roma"]);
+    expect(leggiOrari(join(dir, "manca"))).toEqual([]);
   });
 });

@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { copione } from "./scegli";
+import { copione, leggiOrari } from "./scegli";
 
 const VIDEO = dirname(fileURLToPath(import.meta.url));
 const RADICE = resolve(VIDEO, "..");
@@ -23,7 +23,8 @@ function lancia(cmd: string, args: string[], cwd: string) {
 mkdirSync(out, { recursive: true });
 for (const f of ["stasera.mp4", "stasera.txt"]) rmSync(join(out, f), { force: true });
 
-const c = copione(JSON.parse(readFileSync(oggi, "utf8")));
+// Gli orari dei cinema (per il venerdì) stanno accanto a oggi.json; se mancano, il venerdì torna "Stasera in TV".
+const c = copione(JSON.parse(readFileSync(oggi, "utf8")), leggiOrari(join(dirname(oggi), "cinema")));
 if (!c) {
   console.log("niente video stasera: meno di 2 film adatti in prima serata");
   process.exit(0);
