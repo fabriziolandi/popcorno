@@ -7,8 +7,39 @@ import { isFree, SRC } from "../src/lib/sources";
 import type { Item } from "../src/lib/types";
 
 export type FilmVideo = { t: string; canale: string; ora: string; voto?: number; dur?: number; voglia: string; perche: string; e: string; c: [string, string] };
-export type Scena = { id: "gancio" | "principale" | "alt1" | "alt2" | "finale"; voce: string; testo: string; film?: FilmVideo };
-export type Copione = { data: string; scene: Scena[]; didascalia: string; hashtag: string };
+// Formati del video (28/12/2026): mercoledì "Che voglia hai?", venerdì "Al cinema questo weekend", gli altri giorni
+// "Stasera in TV". Vedi docs/superpowers/specs/2026-12-28-video-formati-design.md
+export type Formato = "stasera" | "voglie" | "cinema";
+// etichetta: la scritta grande sopra la card; sotto: la seconda riga di gancio e chiusura.
+export type Scena = { id: "gancio" | "principale" | "alt1" | "alt2" | "finale"; voce: string; testo: string; sotto?: string; etichetta?: string; film?: FilmVideo };
+export type Copione = { data: string; formato: Formato; scene: Scena[]; didascalia: string; hashtag: string };
+export type Frase = { voce: string; testo: string; sotto: string };
+
+// La stessa data dà sempre la stessa frase: il video si rigenera più volte al giorno con lo stesso testo.
+export function scegliFrase<T>(data: string, chiave: string, frasi: T[]): T {
+  let h = 2166136261;
+  for (const ch of data + "|" + chiave) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return frasi[h % frasi.length];
+}
+// 1 = lunedì … 7 = domenica, della data "YYYY-MM-DD" (a mezzogiorno: nessun dubbio di fuso).
+export function giornoSettimana(data: string): number {
+  return new Date(data + "T12:00:00Z").getUTCDay() || 7;
+}
+
+export const GANCI_STASERA: Frase[] = [
+  { voce: "Non sai cosa guardare stasera? Te lo dico io.", testo: "Non sai cosa guardare stasera?", sotto: "Te lo dico io" },
+  { voce: "Divano pronto? Ecco i film di stasera in TV.", testo: "Divano pronto?", sotto: "Ecco i film di stasera" },
+  { voce: "Basta zapping: stasera in TV c'è questo.", testo: "Basta zapping", sotto: "Ecco cosa c'è stasera" },
+  { voce: "I film di stasera, scelti tra tutti i canali.", testo: "I film di stasera", sotto: "scelti tra tutti i canali" },
+  { voce: "Popcorn pronti? Ti dico cosa vedere stasera.", testo: "Popcorn pronti?", sotto: "Ti dico cosa vedere" },
+];
+export const FINALI_STASERA: Frase[] = [
+  { voce: "Non ti convince? Su popcorno punto it trovi quello giusto per te.", testo: "Non ti convince?", sotto: "trova quello giusto per te" },
+  { voce: "Vuoi altro? Su popcorno punto it lo scegli in tre domande.", testo: "Vuoi altro?", sotto: "scegli in tre domande" },
+  { voce: "Tutta la guida di stasera, canale per canale, è su popcorno punto it.", testo: "Tutta la guida", sotto: "di stasera, canale per canale" },
+  { voce: "Ancora indeciso? Altri film per stasera su popcorno punto it.", testo: "Ancora indeciso?", sotto: "altri film per stasera" },
+];
+export const APERTURE_STASERA = ["Cosa guardi stasera? 🍿", "Il film di stasera è servito 🍿", "Tre idee per la serata 🎬", "Stasera divano e film? Ecco cosa c'è 📺"];
 
 export const DALLE = "20:30", ALLE = "21:45";
 // Hashtag (4/12/2026): fissi, poi canali e film della sera; solo lettere e cifre minuscole, senza accenti.
@@ -53,11 +84,11 @@ function filmVideo(it: Item): FilmVideo {
     ...(it.v ? { voto: it.v } : {}), ...(it.dur ? { dur: it.dur } : {}) };
 }
 
-export function copione(pal: { data: string; items: Item[] }): Copione | null {
+export function copioneStasera(pal: { data: string; items: Item[] }): Copione | null {
   const scelti = scegliFilm(pal.items || []);
   if (scelti.length < 2) return null;
   const [p, ...alt] = scelti.map(filmVideo);
-  const scene: Scena[] = [{ id: "gancio", voce: "Non sai cosa guardare stasera? Te lo dico io.", testo: "Cosa guardi stasera? 🍿" }];
+  const scene: Scena[] = [{ id: "gancio", ...scegliFrase(pal.data, "gancio", GANCI_STASERA) }];
   const perche = p.voglia ? `perfetto per ${MOODW[p.voglia]}` : "";
   const fatti = [p.voto ? `ha voto ${virgola(p.voto)}` : "", p.dur ? `dura ${durata(p.dur)}` : ""].filter(Boolean).join(" e ");
   scene.push({ id: "principale", film: p, testo: `${p.t} · ${p.ora} su ${p.canale}`,
@@ -65,10 +96,16 @@ export function copione(pal: { data: string; items: Item[] }): Copione | null {
       (fatti ? ` ${fatti[0].toUpperCase()}${fatti.slice(1)}${perche ? `: ${perche}.` : "."}` : perche ? ` ${perche[0].toUpperCase()}${perche.slice(1)}.` : "") });
   alt.forEach((a, i) => scene.push({ id: i ? "alt2" : "alt1", film: a, testo: `${a.t} · ${a.ora} su ${a.canale}`,
     voce: (a.voglia ? `Se vuoi ${MOODW[a.voglia]}: ` : "Oppure: ") + `${a.t}, alle ${oraParlata(a.ora)} su ${a.canale}.` }));
-  scene.push({ id: "finale", voce: "Non ti convince? Su popcorno punto it trovi quello giusto per te.", testo: "popcorno.it" });
+  const fin = scegliFrase(pal.data, "finale", FINALI_STASERA);
+  scene.push({ id: "finale", ...fin });
   const righe = [p, ...alt].map((f) => `${f.e} ${f.t} · ${f.ora} · ${f.canale}` + (f.perche ? ` (se vuoi ${f.perche})` : ""));
   const tags = hashtag([p, ...alt]);
-  const didascalia = ["Cosa guardi stasera? 🍿", "", ...righe, "",
+  const didascalia = [scegliFrase(pal.data, "apertura", APERTURE_STASERA), "", ...righe, "",
     "Non ti convince? Su popcorno.it trovi quello giusto per te, gratis e senza account: link in bio 👆", "", tags].join("\n");
-  return { data: pal.data, scene, didascalia, hashtag: tags };
+  return { data: pal.data, formato: "stasera", scene, didascalia, hashtag: tags };
+}
+
+// Il copione del giorno: il formato dipende dal giorno della settimana.
+export function copione(pal: { data: string; items: Item[] }): Copione | null {
+  return copioneStasera(pal);
 }

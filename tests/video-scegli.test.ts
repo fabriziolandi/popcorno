@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Item } from "../src/lib/types";
-import { copione, scegliFilm } from "../video/scegli";
+import { copione, copioneStasera, FINALI_STASERA, GANCI_STASERA, giornoSettimana, scegliFilm, scegliFrase } from "../video/scegli";
 
 const film = (t: string, time: string, p: Partial<Item> = {}): Item =>
   ({ t, ty: "film", s: "iris", time, m: [], w: ["solo", "coppia"], g: "Drammatico", gs: [18], v: 7.5, vc: 2000, pop: 10, dur: 120, e: "🎬", c: ["#111111", "#222222"], ...p });
@@ -92,5 +92,30 @@ describe("copione", () => {
     const sec = c.scene.reduce((a, s) => a + parole(s.voce), 0) / 2.5;
     expect(sec).toBeGreaterThan(22);
     expect(sec).toBeLessThan(32);
+  });
+});
+
+describe("frasi a rotazione e formato (28/12/2026)", () => {
+  const SETTE = ["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"];
+  const tre = [film("A", "21:00"), film("B", "21:00", COMMEDIA), film("C", "21:00", AZIONE)];
+  it("scegliFrase: stessa data e chiave, stessa frase; in una settimana almeno 2 frasi diverse", () => {
+    const f = ["a", "b", "c"];
+    expect(scegliFrase("2026-12-28", "gancio", f)).toBe(scegliFrase("2026-12-28", "gancio", f));
+    expect(new Set(SETTE.map((d) => scegliFrase(d, "gancio", f))).size).toBeGreaterThanOrEqual(2);
+  });
+  it("giornoSettimana: 1 lunedì … 7 domenica", () => {
+    expect(giornoSettimana("2026-12-28")).toBe(1);
+    expect(giornoSettimana("2026-12-30")).toBe(3);
+    expect(giornoSettimana("2027-01-01")).toBe(5);
+    expect(giornoSettimana("2027-01-03")).toBe(7);
+  });
+  it("Stasera in TV: formato 'stasera', gancio e chiusura dalle raccolte, che cambiano nei giorni", () => {
+    const c = copioneStasera({ data: "2026-12-28", items: tre })!;
+    expect(c.formato).toBe("stasera");
+    expect(GANCI_STASERA.map((g) => g.testo)).toContain(c.scene[0].testo);
+    expect(FINALI_STASERA.map((g) => g.voce)).toContain(c.scene.at(-1)!.voce);
+    expect(new Set(SETTE.map((d) => copioneStasera({ data: d, items: tre })!.scene[0].testo)).size).toBeGreaterThanOrEqual(2);
+    expect(GANCI_STASERA.length).toBeGreaterThanOrEqual(5);
+    expect(FINALI_STASERA.length).toBeGreaterThanOrEqual(4);
   });
 });
