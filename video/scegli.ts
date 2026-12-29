@@ -105,7 +105,41 @@ export function copioneStasera(pal: { data: string; items: Item[] }): Copione | 
   return { data: pal.data, formato: "stasera", scene, didascalia, hashtag: tags };
 }
 
-// Il copione del giorno: il formato dipende dal giorno della settimana.
+export const GANCI_VOGLIE: Frase[] = [
+  { voce: "Che voglia hai stasera? Per ogni voglia c'è un film in TV: scegli la tua.", testo: "Che voglia hai stasera?", sotto: "Un film per ogni voglia" },
+  { voce: "Stasera cosa ti va? Ridere, emozionarti o un brivido? Ecco un film in TV per ogni voglia.", testo: "Stasera cosa ti va?", sotto: "Scegli la tua voglia" },
+  { voce: "Dimmi che voglia hai e ti dico cosa guardare stasera in TV.", testo: "Dimmi che voglia hai", sotto: "e ti dico cosa guardare" },
+];
+export const FINALI_VOGLIE: Frase[] = [
+  { voce: "Hai un'altra voglia? Fai il quiz su popcorno punto it: tre domande e trovi il film giusto per te.", testo: "Hai un'altra voglia?", sotto: "fai il quiz: 3 domande e trovi il tuo film" },
+  { voce: "Nessuna ti somiglia? Su popcorno punto it c'è il quiz: tre domande, gratis e senza account.", testo: "Nessuna ti somiglia?", sotto: "fai il quiz: 3 domande e trovi il tuo film" },
+];
+const vuoi = (v: string) => `Vuoi ${MOODW[v]}?`;
+
+// Mercoledì: tre film di prima serata con tre voglie diverse; senza tre voglie il formato non c'è (null).
+export function copioneVoglie(pal: { data: string; items: Item[] }): Copione | null {
+  const scelti: Item[] = [];
+  for (const it of (pal.items || []).filter(adatto).sort((a, b) => punti(b) - punti(a))) {
+    if (scelti.length === 3) break;
+    const v = voglia(it);
+    if (v && MOODW[v] && !scelti.some((x) => x.t === it.t || voglia(x) === v)) scelti.push(it);
+  }
+  if (scelti.length < 3) return null;
+  const film = scelti.map(filmVideo);
+  const ids = ["principale", "alt1", "alt2"] as const;
+  const scene: Scena[] = [{ id: "gancio", ...scegliFrase(pal.data, "gancio", GANCI_VOGLIE) }];
+  film.forEach((f, i) => scene.push({ id: ids[i], film: f, etichetta: vuoi(f.voglia), testo: `${f.t} · ${f.ora} su ${f.canale}`,
+    voce: `${vuoi(f.voglia)} ${f.t}, alle ${oraParlata(f.ora)} su ${f.canale}.` }));
+  scene.push({ id: "finale", ...scegliFrase(pal.data, "finale", FINALI_VOGLIE) });
+  const tags = [...new Set([...hashtag(film).split(" ").slice(0, HASHTAG_MAX - 1), "#chevogliahai"])].join(" ");
+  const didascalia = [scegliFrase(pal.data, "apertura", ["Che voglia hai stasera? 🍿", "Dimmi che voglia hai 👇", "Una voglia, un film 🎬"]), "",
+    ...film.map((f) => `${f.e} ${vuoi(f.voglia)} ${f.t} · ${f.ora} · ${f.canale}`), "",
+    "Nessuna fa per te? Fai il quiz su popcorno.it: 3 domande, gratis e senza account. Link in bio 👆", "", tags].join("\n");
+  return { data: pal.data, formato: "voglie", scene, didascalia, hashtag: tags };
+}
+
+// Il copione del giorno: il formato dipende dal giorno della settimana; se mancano i dati, Stasera in TV.
 export function copione(pal: { data: string; items: Item[] }): Copione | null {
-  return copioneStasera(pal);
+  const g = giornoSettimana(pal.data);
+  return (g === 3 ? copioneVoglie(pal) : null) ?? copioneStasera(pal);
 }

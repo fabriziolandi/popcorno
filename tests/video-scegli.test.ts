@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Item } from "../src/lib/types";
-import { copione, copioneStasera, FINALI_STASERA, GANCI_STASERA, giornoSettimana, scegliFilm, scegliFrase } from "../video/scegli";
+import { copione, copioneStasera, copioneVoglie, FINALI_STASERA, GANCI_STASERA, giornoSettimana, scegliFilm, scegliFrase } from "../video/scegli";
 
 const film = (t: string, time: string, p: Partial<Item> = {}): Item =>
   ({ t, ty: "film", s: "iris", time, m: [], w: ["solo", "coppia"], g: "Drammatico", gs: [18], v: 7.5, vc: 2000, pop: 10, dur: 120, e: "🎬", c: ["#111111", "#222222"], ...p });
@@ -117,5 +117,27 @@ describe("frasi a rotazione e formato (28/12/2026)", () => {
     expect(new Set(SETTE.map((d) => copioneStasera({ data: d, items: tre })!.scene[0].testo)).size).toBeGreaterThanOrEqual(2);
     expect(GANCI_STASERA.length).toBeGreaterThanOrEqual(5);
     expect(FINALI_STASERA.length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe("mercoledì: Che voglia hai?", () => {
+  const tre = [film("A", "21:00"), film("B", "21:10", COMMEDIA), film("C", "21:20", AZIONE)];
+  it("tre voglie diverse: formato 'voglie', un'etichetta 'Vuoi …?' per film", () => {
+    const c = copione({ data: "2026-12-30", items: tre })!;
+    expect(c.formato).toBe("voglie");
+    const film3 = c.scene.filter((s) => s.film);
+    expect(film3).toHaveLength(3);
+    expect(film3.every((s) => /^Vuoi .+\?$/.test(s.etichetta!))).toBe(true);
+    expect(new Set(film3.map((s) => s.etichetta)).size).toBe(3);
+    expect(film3.find((s) => s.film!.t === "B")!.voce).toBe("Vuoi ridere? B, alle 21 e 10 su Iris.");
+    expect(c.didascalia).toContain("Vuoi ridere? B · 21:10 · Iris");
+    expect(c.hashtag).toContain("#chevogliahai");
+    expect(c.scene.at(-1)!.sotto).toContain("quiz");
+  });
+  it("con due voglie sole torna Stasera in TV", () => {
+    expect(copione({ data: "2026-12-30", items: [film("A", "21:00"), film("A2", "21:00"), film("B", "21:00", COMMEDIA)] })!.formato).toBe("stasera");
+  });
+  it("gli altri giorni resta Stasera in TV", () => {
+    expect(copione({ data: "2026-12-29", items: tre })!.formato).toBe("stasera");
   });
 });
