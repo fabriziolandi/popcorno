@@ -96,7 +96,7 @@
 "t": "Codice d'onore",
 "ty": "film",
 "s": "r4",
-"time": "21:33",
+"time": "21:39",
 "dur": 165,
 "m": [
 "emozione"
@@ -481,7 +481,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13105,
+"vc": 13108,
 "pop": 53,
 "l": "en",
 "gs": [
@@ -547,7 +547,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 16343,
+"vc": 16348,
 "pop": 15,
 "l": "en",
 "gs": [
@@ -1095,7 +1095,7 @@
 "amici"
 ],
 "v": 5.8,
-"vc": 1353,
+"vc": 1357,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -1572,7 +1572,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11292,
+"vc": 11295,
 "pop": 256,
 "l": "en",
 "gs": [
@@ -1704,7 +1704,7 @@
 "amici"
 ],
 "v": 6.3,
-"vc": 3413,
+"vc": 3414,
 "pop": 13,
 "l": "en",
 "gs": [
@@ -1803,7 +1803,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 7895,
+"vc": 7897,
 "pop": 9,
 "l": "en",
 "gs": [
@@ -1976,7 +1976,7 @@
 "amici"
 ],
 "v": 6.3,
-"vc": 6452,
+"vc": 6454,
 "pop": 9,
 "l": "en",
 "gs": [
@@ -2041,7 +2041,7 @@
 "amici"
 ],
 "v": 8.7,
-"vc": 24287,
+"vc": 24291,
 "pop": 59,
 "l": "en",
 "gs": [
@@ -2109,7 +2109,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 4197,
+"vc": 4198,
 "pop": 8,
 "l": "en",
 "gs": [
@@ -2915,32 +2915,6 @@
 "teams": [
 "Adrenaline",
 "Battiti di pesca"
-]
-},
-{
-"t": "World Darts Championship - Giorno 16, Sessione 2",
-"ty": "sport",
-"s": "dazn",
-"time": "20:00",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"World Darts Championship",
-"Giorno 16, Sessione 2"
 ]
 }
 ]
