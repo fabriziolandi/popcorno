@@ -59,62 +59,6 @@
 "d": "Dopo la morte del nonno, la ventenne Alma decide di tornare nella sua casa d'infanzia, una piccola isola nel cuore della maestosa foresta canadese. Mentre è lì, salva…"
 },
 {
-"t": "Togo - Una grande amicizia",
-"ty": "film",
-"s": "rai1",
-"time": "23:30",
-"dur": 110,
-"m": [
-"emozione",
-"tensione"
-],
-"g": "Avventura",
-"e": "🗺️",
-"c": [
-"#f7971e",
-"#c94b4b"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 8.1,
-"vc": 2427,
-"pop": 7,
-"l": "en",
-"gs": [
-12,
-36,
-18
-],
-"y": "2019",
-"p": "/eKpJTvldlQbY9yfveGOZz5Hq1nX.jpg",
-"tmdb": "movie/606856",
-"d": "Togo, che deve il proprio nome all’husky siberiano protagonista della trama, porta in scena la storia e la missione di questo cane da slitta che nel 1925 riuscì ad…"
-},
-{
-"t": "Gatto Silvestro",
-"ty": "serie",
-"s": "rai2",
-"time": "21:20",
-"dur": 10,
-"m": [
-"emozione"
-],
-"g": "Cartoni",
-"e": "📺",
-"c": [
-"#614385",
-"#516395"
-],
-"kids": 1,
-"w": [
-"famiglia"
-],
-"d": "Serie in prima serata su Rai 2."
-},
-{
 "t": "Un posto al sole",
 "ty": "serie",
 "s": "rai3",
@@ -326,6 +270,72 @@
 "d": "Documentario in prima serata su La7."
 },
 {
+"t": "Che - Guerriglia",
+"ty": "film",
+"s": "la7",
+"time": "21:15",
+"dur": 160,
+"m": [
+"emozione"
+],
+"g": "Drammatico",
+"e": "🎭",
+"c": [
+"#41295a",
+"#2f0743"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 6.6,
+"vc": 730,
+"pop": 3,
+"l": "en",
+"gs": [
+18,
+36,
+10752
+],
+"y": "2008",
+"p": "/2vjRe8558aHvGGbO5zRHk7bzibs.jpg",
+"tmdb": "movie/8880",
+"d": "Guerrilla è il secondo episodio della pellicola realizzata dal regista americano Steven Soderbergh sulla storia di Ernesto Guevara. Dopo la rivoluzione cubana, il Che è…"
+},
+{
+"t": "Pelé",
+"ty": "film",
+"s": "la7",
+"time": "23:55",
+"dur": 110,
+"m": [
+"emozione"
+],
+"g": "Drammatico",
+"e": "🎭",
+"c": [
+"#41295a",
+"#2f0743"
+],
+"w": [
+"solo",
+"coppia",
+"amici"
+],
+"v": 7.3,
+"vc": 1182,
+"pop": 2,
+"l": "en",
+"gs": [
+18
+],
+"y": "2016",
+"p": "/aJoDgK9PUClJOlpA1xUixj8dvsN.jpg",
+"tmdb": "movie/245913",
+"d": "È il 1950 e il Brasile intero ha la radio all'orecchio o gli occhi puntati al piccolo schermo: è una questione di orgoglio nazionale. La sconfitta in casa, per mano…"
+},
+{
 "t": "Foodish",
 "ty": "show",
 "s": "tv8",
@@ -503,7 +513,7 @@
 "amici"
 ],
 "v": 7.7,
-"vc": 23802,
+"vc": 23804,
 "pop": 25,
 "l": "en",
 "gs": [
@@ -537,7 +547,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 16342,
+"vc": 16343,
 "pop": 15,
 "l": "en",
 "gs": [
@@ -914,8 +924,8 @@
 "coppia",
 "amici"
 ],
-"v": 6.8,
-"vc": 32,
+"v": 6.7,
+"vc": 33,
 "pop": 1,
 "l": "en",
 "gs": [
@@ -1652,7 +1662,7 @@
 "d": "Documentario in prima serata su Rai Storia."
 },
 {
-"t": "Speciali Storia",
+"t": "Il sole tramonta alle spalle",
 "ty": "show",
 "s": "raistoria",
 "time": "21:15",
@@ -1864,7 +1874,7 @@
 "amici"
 ],
 "v": 7.1,
-"vc": 5993,
+"vc": 5994,
 "pop": 44,
 "l": "en",
 "gs": [
@@ -1998,7 +2008,7 @@
 "coppia"
 ],
 "v": 6.9,
-"vc": 1951,
+"vc": 1953,
 "pop": 9,
 "l": "en",
 "gs": [
@@ -2031,7 +2041,7 @@
 "amici"
 ],
 "v": 8.7,
-"vc": 24286,
+"vc": 24287,
 "pop": 59,
 "l": "en",
 "gs": [
@@ -2100,7 +2110,7 @@
 ],
 "v": 6.6,
 "vc": 4197,
-"pop": 9,
+"pop": 8,
 "l": "en",
 "gs": [
 35,
@@ -2166,7 +2176,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 10879,
+"vc": 10880,
 "pop": 23,
 "l": "en",
 "gs": [
@@ -2908,7 +2918,7 @@
 ]
 },
 {
-"t": "Forest Green - Solihull Moors",
+"t": "World Darts Championship - Giorno 16, Sessione 2",
 "ty": "sport",
 "s": "dazn",
 "time": "20:00",
@@ -2929,8 +2939,8 @@
 ],
 "d": "In diretta su DAZN.",
 "teams": [
-"Forest Green",
-"Solihull Moors"
+"World Darts Championship",
+"Giorno 16, Sessione 2"
 ]
 }
 ]
