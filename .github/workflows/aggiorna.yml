@@ -229,7 +229,7 @@ jobs:
           lookup-only: true
       - name: Instagram (Reel di stasera)
         id: ig
-        if: github.ref == 'refs/heads/main' && steps.video.outcome == 'success' && steps.ig_oggi.outputs.cache-hit != 'true' && steps.oggi.outputs.h >= '18'
+        if: github.ref == 'refs/heads/main' && steps.video.outcome == 'success' && steps.ig_oggi.outputs.cache-hit != 'true' && steps.oggi.outputs.h >= '19'
         continue-on-error: true
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -256,7 +256,7 @@ jobs:
           lookup-only: true
       - name: Facebook (Reel di stasera sulla pagina)
         id: fb
-        if: github.ref == 'refs/heads/main' && steps.video.outcome == 'success' && steps.fb_oggi.outputs.cache-hit != 'true' && steps.oggi.outputs.h >= '18'
+        if: github.ref == 'refs/heads/main' && steps.video.outcome == 'success' && steps.fb_oggi.outputs.cache-hit != 'true' && steps.oggi.outputs.h >= '19'
         continue-on-error: true
         env:
           FB_PAGE_ID: "1533767469820333"

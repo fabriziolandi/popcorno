@@ -10,7 +10,8 @@
     "crons": [
       "40 6 * * *",  // 07:40: guida e orari dei cinema
       "10 14 * * *", // 15:10: guida definitiva della sera
-      "20 17 * * *"  // 18:20: riserva
+      "20 17 * * *", // 18:20: riserva
+      "30 18 * * *"  // 19:30: Reel di stasera su Instagram e Facebook (20:30 con l'ora legale)
     ]
   }
 }
