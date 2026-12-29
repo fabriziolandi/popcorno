@@ -6,7 +6,8 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { copione, leggiOrari } from "./scegli";
+import { leggiOrari } from "./orari";
+import { copione } from "./scegli";
 
 const VIDEO = dirname(fileURLToPath(import.meta.url));
 const RADICE = resolve(VIDEO, "..");

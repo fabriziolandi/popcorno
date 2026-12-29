@@ -4,8 +4,6 @@
 import { MOODW, voglie } from "../src/lib/genres";
 import { votoPesato } from "../src/lib/scoring";
 import { isFree, SRC } from "../src/lib/sources";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { Item } from "../src/lib/types";
 
 export type FilmVideo = { t: string; canale: string; ora: string; voto?: number; dur?: number; voglia: string; perche: string; e: string; c: [string, string]; sale?: number };
@@ -144,18 +142,10 @@ export function copioneVoglie(pal: { data: string; items: Item[] }): Copione | n
 
 export const normTitolo = tag;
 
-// Gli orari delle città; index.json e i file di servizio (_schede.json, _tmdb.json) non sono città.
-export function leggiOrari(cartella: string): CittaOrari[] {
-  if (!existsSync(cartella)) return [];
-  return readdirSync(cartella).filter((n) => n.endsWith(".json") && n !== "index.json" && !n.startsWith("_"))
-    .map((n) => JSON.parse(readFileSync(join(cartella, n), "utf8")))
-    .filter((c) => Array.isArray(c?.sale));
-}
-
 export const GANCI_CINEMA: Frase[] = [
   { voce: "Cosa vedere al cinema questo weekend? Ecco i film più programmati nelle sale italiane.", testo: "Al cinema questo weekend", sotto: "i film in più sale in Italia" },
   { voce: "Weekend al cinema? Questi sono i film che trovi in più sale in Italia.", testo: "Weekend al cinema?", sotto: "i film in più sale" },
-  { voce: "Esci questo weekend? Ecco cosa danno nei cinema italiani.", testo: "Si esce?", sotto: "ecco cosa danno al cinema" },
+  { voce: "Esci questo weekend? Ecco cosa danno nei cinema italiani.", testo: "Si esce?", sotto: "ecco cosa danno in sala" },
 ];
 const FINALE_CINEMA: Frase = { voce: "Orari e sale della tua città, aggiornati ogni giorno, su popcorno punto it barra cinema.",
   testo: "Orari della tua città", sotto: "sale e orari aggiornati ogni giorno" };

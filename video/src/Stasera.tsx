@@ -5,7 +5,7 @@ import type { Copione, Scena } from "../scegli";
 import { Finale } from "./scene/Finale";
 import { Film } from "./scene/Film";
 import { Gancio } from "./scene/Gancio";
-import { C, caricaFont, MARGINE, TESTO, TITOLI } from "./stile";
+import { ACCENTO, C, caricaFont, MARGINE, TESTO, TITOLI } from "./stile";
 
 export type ScenaVideo = Scena & { durata?: number };
 export type CopioneVideo = Omit<Copione, "scene"> & { scene: ScenaVideo[] };
@@ -13,11 +13,11 @@ export type CopioneVideo = Omit<Copione, "scene"> & { scene: ScenaVideo[] };
 const giorno = (data: string) =>
   new Date(data + "T12:00:00").toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
 
-const Fondo: React.FC = () => {
+const Fondo: React.FC<{ accento: string }> = ({ accento }) => {
   const f = useCurrentFrame();
   const y = 18 + Math.sin(f / 90) * 4;
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(circle at 70% ${y}%, rgba(255,181,71,.28), transparent 45%),
+    <AbsoluteFill style={{ background: `radial-gradient(circle at 70% ${y}%, ${accento}47, transparent 45%),
       radial-gradient(circle at 10% 95%, rgba(255,77,109,.18), transparent 40%), linear-gradient(${C.notte}, ${C.fondo})` }} />
   );
 };
@@ -61,7 +61,7 @@ export const Stasera: React.FC<{ copione: CopioneVideo }> = ({ copione }) => {
   let da = 0;
   return (
     <AbsoluteFill style={{ backgroundColor: C.fondo }}>
-      <Fondo />
+      <Fondo accento={ACCENTO[copione.formato || "stasera"]} />
       <Testata data={copione.data} />
       {copione.scene.map((s) => {
         const durata = Math.ceil((s.durata || 3) * fps), from = da;
@@ -70,9 +70,9 @@ export const Stasera: React.FC<{ copione: CopioneVideo }> = ({ copione }) => {
           <Sequence key={s.id} from={from} durationInFrames={durata} name={s.id}>
             <Audio src={staticFile(`voce/${s.id}.mp3`)} />
             <Dissolvenza durata={durata}>
-              {s.id === "gancio" && <Gancio data={copione.data} />}
-              {s.film && <Film film={s.film} principale={s.id === "principale"} />}
-              {s.id === "finale" && <Finale />}
+              {s.id === "gancio" && <Gancio data={copione.data} titolo={s.testo} sotto={s.sotto} formato={copione.formato || "stasera"} />}
+              {s.film && <Film film={s.film} principale={s.id === "principale"} etichetta={s.etichetta} formato={copione.formato || "stasera"} />}
+              {s.id === "finale" && <Finale titolo={s.testo} sotto={s.sotto} formato={copione.formato || "stasera"} />}
             </Dissolvenza>
             <Sottotitoli voce={s.voce} sec={(s.durata || 3) - 0.35} />
           </Sequence>

@@ -3,7 +3,7 @@ import { Composition, staticFile } from "remotion";
 import { Stasera, type CopioneVideo } from "./Stasera";
 
 export const FPS = 30;
-const vuoto: CopioneVideo = { data: "2026-12-04", didascalia: "", scene: [] };
+const vuoto: CopioneVideo = { data: "2026-12-04", formato: "stasera", didascalia: "", hashtag: "", scene: [] };
 
 // Il copione (con le durate della voce) lo scrive video/genera.mjs in video/public/copione.json.
 export const RemotionRoot: React.FC = () => (

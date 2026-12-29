@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Item } from "../src/lib/types";
-import { copione, copioneStasera, copioneVoglie, leggiOrari, normTitolo, FINALI_STASERA, GANCI_STASERA, giornoSettimana, scegliFilm, scegliFrase } from "../video/scegli";
+import { leggiOrari } from "../video/orari";
+import { copione, copioneStasera, copioneVoglie, normTitolo, FINALI_STASERA, GANCI_STASERA, giornoSettimana, scegliFilm, scegliFrase } from "../video/scegli";
 
 const film = (t: string, time: string, p: Partial<Item> = {}): Item =>
   ({ t, ty: "film", s: "iris", time, m: [], w: ["solo", "coppia"], g: "Drammatico", gs: [18], v: 7.5, vc: 2000, pop: 10, dur: 120, e: "🎬", c: ["#111111", "#222222"], ...p });
