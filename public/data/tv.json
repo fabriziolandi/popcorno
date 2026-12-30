@@ -134,7 +134,7 @@
 ],
 "v": 7.0,
 "vc": 3726,
-"pop": 6,
+"pop": 5,
 "l": "en",
 "gs": [
 18
@@ -213,39 +213,6 @@
 "d": "Dietro la sorprendente bellezza di Anna Poljatova si nasconde un'incredibile forza e sorprendenti abilità. Tali caratteristiche faranno di lei la più temuta killer…"
 },
 {
-"t": "Il quadro rubato",
-"ty": "film",
-"s": "rai3",
-"time": "23:15",
-"dur": 110,
-"m": [
-"emozione"
-],
-"g": "Drammatico",
-"e": "🎭",
-"c": [
-"#41295a",
-"#2f0743"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 6.1,
-"vc": 149,
-"pop": 1,
-"l": "fr",
-"gs": [
-18,
-35
-],
-"y": "2024",
-"p": "/5a0Ei6CGNpXxgGalg8OhZElHOak.jpg",
-"tmdb": "movie/1076555",
-"d": "André Masson, specialista in arte moderna, riceve una lettera secondo la quale a Mulhouse sarebbe stato scoperto un dipinto di Egon Schiele. Scopre che l'opera è…"
-},
-{
 "t": "Gulltransporten",
 "ty": "film",
 "s": "r4",
@@ -300,7 +267,7 @@
 "coppia"
 ],
 "v": 6.4,
-"vc": 1117,
+"vc": 1118,
 "pop": 3,
 "l": "en",
 "gs": [
@@ -506,6 +473,41 @@
 "d": "Documentario in prima serata su La7."
 },
 {
+"t": "Fuga dal Natale",
+"ty": "film",
+"s": "la7",
+"time": "00:10",
+"dur": 110,
+"m": [
+"risate",
+"relax"
+],
+"g": "Commedia",
+"e": "😂",
+"c": [
+"#f7971e",
+"#ffd200"
+],
+"kids": 1,
+"w": [
+"famiglia",
+"coppia",
+"amici"
+],
+"v": 6.2,
+"vc": 1404,
+"pop": 9,
+"l": "en",
+"gs": [
+35,
+10751
+],
+"y": "2004",
+"p": "/6m0YVOselh8J0wpaTM7wryw1o20.jpg",
+"tmdb": "movie/13673",
+"d": "I coniugi Krank, Luther e Nora, quest'anno vogliono evitare festoni e alberi di Natale per emigrare verso i caldi lidi caraibici. Non hanno però fatto i conti con i…"
+},
+{
 "t": "Foodish",
 "ty": "show",
 "s": "tv8",
@@ -549,7 +551,7 @@
 "amici"
 ],
 "v": 6.7,
-"vc": 1741,
+"vc": 1742,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -663,7 +665,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 13109,
+"vc": 13111,
 "pop": 54,
 "l": "en",
 "gs": [
@@ -695,7 +697,7 @@
 "amici"
 ],
 "v": 8.5,
-"vc": 37831,
+"vc": 37834,
 "pop": 60,
 "l": "en",
 "gs": [
@@ -873,6 +875,39 @@
 "d": "Recentemente separata dal marito e con un figlio adolescente vittima di bullismo, l'insegnante Claire Peterson (Jennifer Lopez) sta tentando di dare un nuovo senso alla…"
 },
 {
+"t": "Psyco",
+"ty": "film",
+"s": "iris",
+"time": "23:00",
+"dur": 110,
+"m": [
+"tensione"
+],
+"g": "Horror",
+"e": "👻",
+"c": [
+"#1a0000",
+"#7a0000"
+],
+"w": [
+"solo",
+"coppia"
+],
+"v": 8.4,
+"vc": 11605,
+"pop": 19,
+"l": "en",
+"gs": [
+27,
+53,
+9648
+],
+"y": "1960",
+"p": "/tdqX0MWaFHuGwUygYn7j6eluOdP.jpg",
+"tmdb": "movie/539",
+"d": "Marion Crane, impiegata in una società immobiliare, scappa con 40.000$ rubati dalle casse della ditta. Durante la fuga verso casa del fidanzato però, decide di fermarsi…"
+},
+{
 "t": "Overland",
 "ty": "show",
 "s": "rai5",
@@ -957,32 +992,32 @@
 "time": "23:00",
 "dur": 110,
 "m": [
-"risate",
+"emozione",
 "relax"
 ],
-"g": "Commedia",
-"e": "😂",
+"g": "Romantico",
+"e": "💕",
 "c": [
-"#f7971e",
-"#ffd200"
+"#a8577e",
+"#f1a7a1"
 ],
 "w": [
 "solo",
 "coppia",
 "amici"
 ],
-"v": 6.9,
-"vc": 193,
+"v": 5.4,
+"vc": 124,
 "pop": 3,
-"l": "en",
+"l": "pl",
 "gs": [
-35,
-10749
+10749,
+35
 ],
-"y": "1967",
-"p": "/ttEyV5jDPIi6iH3ux8AxARW9KPe.jpg",
-"tmdb": "movie/25560",
-"d": "Italia, XVI secolo. Petruchio, un povero proprietario terriero di Verona, arrabbiato e bugiardo, arriva a Padova in cerca di fortuna e di una moglie, mentre Baptista, un…"
+"y": "2022",
+"p": "/qGFJDqPYzBLl9MGJ9OugfNd88xh.jpg",
+"tmdb": "movie/953233",
+"d": "Una scienziata deve incassare una profonda delusione sentimentale. Così, decide di tornare, almeno per qualche tempo, nei suoi luoghi d’origine, immersi nella natura. La…"
 },
 {
 "t": "Il commissario Rex",
@@ -1071,7 +1106,7 @@
 "amici"
 ],
 "v": 8.4,
-"vc": 9750,
+"vc": 9753,
 "pop": 139,
 "l": "en",
 "gs": [
@@ -1620,7 +1655,7 @@
 "famiglia"
 ],
 "v": 8.0,
-"vc": 109,
+"vc": 110,
 "pop": 28,
 "l": "en",
 "gs": [
@@ -2028,7 +2063,7 @@
 "amici"
 ],
 "v": 8.2,
-"vc": 13688,
+"vc": 13689,
 "pop": 17,
 "l": "en",
 "gs": [
@@ -2064,7 +2099,7 @@
 "amici"
 ],
 "v": 8.1,
-"vc": 4112,
+"vc": 4113,
 "pop": 28,
 "l": "en",
 "gs": [
@@ -2099,7 +2134,7 @@
 "amici"
 ],
 "v": 6.2,
-"vc": 9575,
+"vc": 9576,
 "pop": 11,
 "l": "en",
 "gs": [
@@ -2133,7 +2168,7 @@
 "amici"
 ],
 "v": 7.4,
-"vc": 6024,
+"vc": 6025,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -2268,7 +2303,7 @@
 "amici"
 ],
 "v": 8.5,
-"vc": 4991,
+"vc": 4994,
 "pop": 49,
 "l": "en",
 "gs": [
@@ -2403,7 +2438,7 @@
 ],
 "v": 6.3,
 "vc": 3416,
-"pop": 13,
+"pop": 12,
 "l": "en",
 "gs": [
 36,
@@ -2435,7 +2470,7 @@
 "coppia"
 ],
 "v": 6.8,
-"vc": 12086,
+"vc": 12089,
 "pop": 11,
 "l": "en",
 "gs": [
@@ -2534,7 +2569,7 @@
 "amici"
 ],
 "v": 8.6,
-"vc": 8171,
+"vc": 8174,
 "pop": 146,
 "l": "en",
 "gs": [
@@ -2999,10 +3034,10 @@
 ]
 },
 {
-"t": "Malaga - Obradoiro",
+"t": "Sporting - Benfica",
 "ty": "sport",
 "s": "dazn",
-"time": "21:00",
+"time": "20:30",
 "dur": 110,
 "m": [
 "sport"
@@ -3020,34 +3055,8 @@
 ],
 "d": "In diretta su DAZN.",
 "teams": [
-"Malaga",
-"Obradoiro"
-]
-},
-{
-"t": "UCAM Murcia - Joventut",
-"ty": "sport",
-"s": "dazn",
-"time": "21:00",
-"dur": 110,
-"m": [
-"sport"
-],
-"w": [
-"amici",
-"solo",
-"coppia"
-],
-"g": "Sport",
-"e": "🏟️",
-"c": [
-"#0b8793",
-"#360033"
-],
-"d": "In diretta su DAZN.",
-"teams": [
-"UCAM Murcia",
-"Joventut"
+"Sporting",
+"Benfica"
 ]
 }
 ]
