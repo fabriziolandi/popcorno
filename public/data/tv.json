@@ -1,28 +1,5 @@
 [
 {
-"t": "Affari tuoi",
-"ty": "show",
-"s": "rai1",
-"time": "20:30",
-"dur": 60,
-"m": [
-"relax",
-"risate"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Intrattenimento",
-"e": "🎤",
-"c": [
-"#c31432",
-"#240b36"
-],
-"d": "Intrattenimento in prima serata su Rai 1."
-},
-{
 "t": "Poveri noi",
 "ty": "film",
 "s": "rai1",
@@ -99,7 +76,7 @@
 "amici"
 ],
 "v": 6.6,
-"vc": 15335,
+"vc": 15337,
 "pop": 15,
 "l": "en",
 "gs": [
@@ -133,7 +110,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 3726,
+"vc": 3727,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -143,40 +120,6 @@
 "p": "/203HAjJcLMl7xThcTqZx4zmEGcV.jpg",
 "tmdb": "movie/87093",
 "d": "la vera storia di Margaret Keane (Amy Adams) e di suo marito Walter (Christoph Waltz), i cui dipinti dei bambini dai grandi occhi divennero un vero e proprio fenomeno…"
-},
-{
-"t": "Un posto al sole",
-"ty": "serie",
-"s": "rai3",
-"time": "20:45",
-"dur": 30,
-"m": [
-"emozione",
-"relax"
-],
-"g": "Soap",
-"e": "💌",
-"c": [
-"#ee9ca7",
-"#ffdde1"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 0,
-"vc": 4,
-"pop": 4,
-"l": "it",
-"gs": [
-10766,
-18
-],
-"y": "1996",
-"p": "/usqmtjFRjn5WJ6Vh2Ce8bzUfF1a.jpg",
-"tmdb": "tv/105845",
-"d": "Le vite degli inquilini di Palazzo Palladini si intrecciano come quelle di una grande famiglia. In questo vero e proprio condominio vecchio stile non si è solo vicini di…"
 },
 {
 "t": "Anna",
@@ -281,29 +224,6 @@
 "d": "Un tranquilla base militare della Georgia viene sconvolta dalla morte di un'affascinante ufficiale, figlia del generale a comando della base. Tocca all'ufficiale e…"
 },
 {
-"t": "La ruota della fortuna",
-"ty": "show",
-"s": "c5",
-"time": "20:39",
-"dur": 41,
-"m": [
-"relax",
-"risate"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Intrattenimento",
-"e": "🎤",
-"c": [
-"#c31432",
-"#240b36"
-],
-"d": "Intrattenimento in prima serata su Canale 5."
-},
-{
 "t": "Panariello sotto l'albero - il meglio di",
 "ty": "show",
 "s": "c5",
@@ -325,39 +245,6 @@
 "#240b36"
 ],
 "d": "Intrattenimento in prima serata su Canale 5."
-},
-{
-"t": "NCIS - Unità anticrimine",
-"ty": "serie",
-"s": "i1",
-"time": "20:35",
-"dur": 49,
-"m": [
-"tensione"
-],
-"g": "Crime",
-"e": "🕵️",
-"c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 7.6,
-"vc": 2649,
-"pop": 250,
-"l": "en",
-"gs": [
-80,
-18,
-10759
-],
-"y": "2003",
-"p": "/mCA9VTvNNMalJ0WBoUcjxMh4UJV.jpg",
-"tmdb": "tv/4614",
-"d": "L'NCIS (Naval Criminal Investigative Service) è un nucleo di agenti investigativi speciali incaricati di indagare su crimini che coinvolgono personale della Marina…"
 },
 {
 "t": "Insieme per forza",
@@ -429,28 +316,6 @@
 "d": "Fine del XIX^ secolo. Joseph e Shannon, due giovani irlandesi appartenenti a differenti classi sociali, sono accomunati dagli stessi sogni. Decidono così di partire per…"
 },
 {
-"t": "In onda",
-"ty": "show",
-"s": "la7",
-"time": "20:35",
-"dur": 40,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su La7."
-},
-{
 "t": "2026 - Racconto di un anno",
 "ty": "show",
 "s": "la7",
@@ -506,28 +371,6 @@
 "p": "/6m0YVOselh8J0wpaTM7wryw1o20.jpg",
 "tmdb": "movie/13673",
 "d": "I coniugi Krank, Luther e Nora, quest'anno vogliono evitare festoni e alberi di Natale per emigrare verso i caldi lidi caraibici. Non hanno però fatto i conti con i…"
-},
-{
-"t": "Foodish",
-"ty": "show",
-"s": "tv8",
-"time": "20:30",
-"dur": 70,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Lifestyle",
-"e": "🍝",
-"c": [
-"#ff9a9e",
-"#f6416c"
-],
-"d": "Lifestyle in prima serata su TV8."
 },
 {
 "t": "Un'ottima annata - A Good Year",
@@ -598,29 +441,6 @@
 "d": "Reduce della seconda guerra mondiale, Paul Sutton cerca di ricucire il rapporto con la moglie, abbandonata cinque anni prima. Tuttavia, durante le sue trasferte di…"
 },
 {
-"t": "Cash or Trash - Il Natale dei tesori",
-"ty": "show",
-"s": "nove",
-"time": "20:35",
-"dur": 55,
-"m": [
-"relax",
-"risate"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Reality",
-"e": "🏠",
-"c": [
-"#ff512f",
-"#dd2476"
-],
-"d": "Reality in prima serata su Nove."
-},
-{
 "t": "Teresa Mannino - Sono nata il ventitre'",
 "ty": "show",
 "s": "nove",
@@ -644,39 +464,6 @@
 "d": "Intrattenimento in prima serata su Nove."
 },
 {
-"t": "The Big Bang Theory",
-"ty": "serie",
-"s": "venti",
-"time": "20:39",
-"dur": 28,
-"m": [
-"risate",
-"relax"
-],
-"g": "Commedia",
-"e": "😂",
-"c": [
-"#f7971e",
-"#ffd200"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 7.9,
-"vc": 13111,
-"pop": 54,
-"l": "en",
-"gs": [
-35
-],
-"y": "2007",
-"p": "/euKFiO5M125rpngFRBbSW83beeI.jpg",
-"tmdb": "tv/1418",
-"d": "Pasadena, California. Quattro giovani scienziati di diversi campi – il fisico sperimentale Leonard Hofstadter, il fisico teorico Sheldon Cooper, l'astrofisico Rajesh…"
-},
-{
 "t": "Il cavaliere oscuro",
 "ty": "film",
 "s": "venti",
@@ -697,7 +484,7 @@
 "amici"
 ],
 "v": 8.5,
-"vc": 37834,
+"vc": 37839,
 "pop": 60,
 "l": "en",
 "gs": [
@@ -731,7 +518,7 @@
 "amici"
 ],
 "v": 7.8,
-"vc": 25601,
+"vc": 25606,
 "pop": 36,
 "l": "en",
 "gs": [
@@ -743,39 +530,6 @@
 "p": "/p2JzxFRAlbxS4EvWMo4yiYZXu1W.jpg",
 "tmdb": "movie/49026",
 "d": "Sono passati otto anni da quando Batman è svanito nella notte, trasformandosi in un istante da eroe a fuggitivo. Prendendosi la colpa della morte del procuratore Harvey…"
-},
-{
-"t": "Hawaii Five-0",
-"ty": "serie",
-"s": "rai4",
-"time": "20:34",
-"dur": 45,
-"m": [
-"tensione"
-],
-"g": "Crime",
-"e": "🕵️",
-"c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 7.7,
-"vc": 1939,
-"pop": 100,
-"l": "en",
-"gs": [
-80,
-18,
-10759
-],
-"y": "2010",
-"p": "/sIdCKlmM2nU4akIvFQaAIiU8YES.jpg",
-"tmdb": "tv/32798",
-"d": "Crime poliziesco, remake della famosa serie anni '70 che segue le vicende di un gruppo d'élite della polizia Hawaiana che segue soltanto i crimini più sensazionali e…"
 },
 {
 "t": "Sting",
@@ -830,7 +584,7 @@
 "amici"
 ],
 "v": 6.5,
-"vc": 5344,
+"vc": 5345,
 "pop": 7,
 "l": "en",
 "gs": [
@@ -908,28 +662,6 @@
 "d": "Marion Crane, impiegata in una società immobiliare, scappa con 40.000$ rubati dalle casse della ditta. Durante la fuga verso casa del fidanzato però, decide di fermarsi…"
 },
 {
-"t": "Overland",
-"ty": "show",
-"s": "rai5",
-"time": "20:30",
-"dur": 53,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Rai 5."
-},
-{
 "t": "Sapiens Un solo pianeta",
 "ty": "show",
 "s": "rai5",
@@ -973,7 +705,7 @@
 "amici"
 ],
 "v": 7.0,
-"vc": 1057,
+"vc": 1058,
 "pop": 4,
 "l": "en",
 "gs": [
@@ -1020,39 +752,6 @@
 "d": "Una scienziata deve incassare una profonda delusione sentimentale. Così, decide di tornare, almeno per qualche tempo, nei suoi luoghi d’origine, immersi nella natura. La…"
 },
 {
-"t": "Il commissario Rex",
-"ty": "serie",
-"s": "raipremium",
-"time": "20:30",
-"dur": 50,
-"m": [
-"tensione"
-],
-"g": "Crime",
-"e": "🕵️",
-"c": [
-"#232526",
-"#414345"
-],
-"w": [
-"solo",
-"coppia"
-],
-"v": 7.2,
-"vc": 309,
-"pop": 33,
-"l": "de",
-"gs": [
-80,
-9648,
-18
-],
-"y": "1994",
-"p": "/rPBqVt6mFU0X5oBEMYPlfG568yN.jpg",
-"tmdb": "tv/994",
-"d": "Il commissario Rex (Kommissar Rex) è una serie televisiva poliziesca di produzione austriaca e tedesca.  La serie è incentrata sulle indagini svolte da una \"squadra…"
-},
-{
 "t": "Atelier Fontana - Le sorelle della moda",
 "ty": "serie",
 "s": "raipremium",
@@ -1083,39 +782,6 @@
 "p": "/5i01e2a0N98vkh2PqakxAyQSdCl.jpg",
 "tmdb": "tv/77970",
 "d": "Serie in prima serata su Rai Premium."
-},
-{
-"t": "Friends",
-"ty": "serie",
-"s": "cielo",
-"time": "20:50",
-"dur": 25,
-"m": [
-"risate",
-"relax"
-],
-"g": "Commedia",
-"e": "😂",
-"c": [
-"#f7971e",
-"#ffd200"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 8.4,
-"vc": 9753,
-"pop": 139,
-"l": "en",
-"gs": [
-35
-],
-"y": "1994",
-"p": "/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg",
-"tmdb": "tv/1668",
-"d": "Una delle commedie televisive più amate di sempre su un gruppo di sei amici trentenni, la trama si svolge prevalentemente in due appartamenti e un Coffee-Bar: Monica,…"
 },
 {
 "t": "The Debt Collector - Il ritorno",
@@ -1258,28 +924,6 @@
 "d": "Jack è un musicista che trascura la famiglia. Un giorno muore in un incidente stradale e il figlio ne soffre molto. Quando arriva Natale il bambino costruisce un pupazzo…"
 },
 {
-"t": "Casa a prima vista",
-"ty": "show",
-"s": "realtime",
-"time": "20:35",
-"dur": 65,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Real Time."
-},
-{
 "t": "Open House - La casa piu' bella",
 "ty": "show",
 "s": "realtime",
@@ -1335,28 +979,6 @@
 "p": "/7CdJeP8UG8IkMoTCl2IsvfJzjeI.jpg",
 "tmdb": "tv/131725",
 "d": "Stagione 1 - Ep. 1. Giovanni e Chiara stanno insieme da anni. Il loro rapporto è ormai logoro ma sembra che solo lei se ne accorga. Chiara vuole altro e ha deciso di lasciare il marito con…"
-},
-{
-"t": "Storie segrete",
-"ty": "show",
-"s": "focus",
-"time": "20:30",
-"dur": 50,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Focus."
 },
 {
 "t": "Animali a caccia: Trappole e imboscate",
@@ -1513,39 +1135,6 @@
 "d": "Il giovane eroe Finn e il suo migliore amico Jake, un cane magico, si lanciano in avventure attraverso la fantastica terra di Ooo, festeggiando con il popolo delle…"
 },
 {
-"t": "Cercami a Parigi",
-"ty": "serie",
-"s": "raigulp",
-"time": "20:50",
-"dur": 25,
-"m": [
-"emozione"
-],
-"g": "Drammatico",
-"e": "🎭",
-"c": [
-"#41295a",
-"#2f0743"
-],
-"kids": 1,
-"w": [
-"famiglia"
-],
-"v": 8.0,
-"vc": 138,
-"pop": 12,
-"l": "fr",
-"gs": [
-18,
-10765,
-35
-],
-"y": "2018",
-"p": "/ngCjcKEcMSDncJDX7wT3y63WYhx.jpg",
-"tmdb": "tv/82199",
-"d": "Lena Grisky è una principessa russa che studia alla scuola di danza dell’Opéra di Parigi e accidentalmente viaggia nel tempo fino ai giorni nostri. Ma per mantenere il…"
-},
-{
 "t": "Goldrake U",
 "ty": "serie",
 "s": "raigulp",
@@ -1635,40 +1224,6 @@
 "d": "Serie in prima serata su Rai Yoyo."
 },
 {
-"t": "La casa delle bambole di Gabby",
-"ty": "serie",
-"s": "cartoonito",
-"time": "20:50",
-"dur": 45,
-"m": [
-"risate",
-"relax"
-],
-"g": "Per bambini",
-"e": "🧸",
-"c": [
-"#56ccf2",
-"#2f80ed"
-],
-"kids": 1,
-"w": [
-"famiglia"
-],
-"v": 8.0,
-"vc": 110,
-"pop": 28,
-"l": "en",
-"gs": [
-10762,
-35,
-16
-],
-"y": "2021",
-"p": "/i9BtALR0NHy6nQVM9kdaGPxwTfs.jpg",
-"tmdb": "tv/111474",
-"d": "Gatti adorabili, abilità bizzarre e magie divertenti! Parti per una serie di avventure animate insieme alla simpatica Gabby e al suo amico Pandy Panda."
-},
-{
 "t": "Simone",
 "ty": "serie",
 "s": "cartoonito",
@@ -1701,40 +1256,6 @@
 "p": "/wcoDTpylduKBQMkwCUwybXUyILc.jpg",
 "tmdb": "tv/79888",
 "d": "Serie in prima serata su Cartoonito."
-},
-{
-"t": "I Simpson",
-"ty": "serie",
-"s": "italia2",
-"time": "20:47",
-"dur": 23,
-"m": [
-"risate",
-"emozione"
-],
-"g": "Animazione",
-"e": "🎨",
-"c": [
-"#56ccf2",
-"#2f80ed"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 8.0,
-"vc": 11296,
-"pop": 229,
-"l": "en",
-"gs": [
-16,
-35
-],
-"y": "1989",
-"p": "/fxLooktejTUqCvZl9ARhKMFNpbf.jpg",
-"tmdb": "tv/456",
-"d": "I Simpson (The Simpsons) è una popolare sitcom animata creata dal fumettista statunitense Matt Groening alla fine degli anni ottanta per la Fox Broadcasting Company. È…"
 },
 {
 "t": "La notte del giudizio per sempre",
@@ -1792,7 +1313,7 @@
 "amici"
 ],
 "v": 6.5,
-"vc": 11819,
+"vc": 11821,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -1825,28 +1346,6 @@
 "#dd2476"
 ],
 "d": "Reality in prima serata su DMAX."
-},
-{
-"t": "Passato e Presente",
-"ty": "show",
-"s": "raistoria",
-"time": "20:35",
-"dur": 40,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Rai Storia."
 },
 {
 "t": "Patrimonio Immateriale UNESCO",
@@ -1891,7 +1390,7 @@
 "amici"
 ],
 "v": 7.5,
-"vc": 1264,
+"vc": 1267,
 "pop": 40,
 "l": "en",
 "gs": [
@@ -1961,7 +1460,7 @@
 "amici"
 ],
 "v": 7.3,
-"vc": 3977,
+"vc": 3979,
 "pop": 9,
 "l": "en",
 "gs": [
@@ -2063,7 +1562,7 @@
 "amici"
 ],
 "v": 8.2,
-"vc": 13689,
+"vc": 13690,
 "pop": 17,
 "l": "en",
 "gs": [
@@ -2134,7 +1633,7 @@
 "amici"
 ],
 "v": 6.2,
-"vc": 9576,
+"vc": 9577,
 "pop": 11,
 "l": "en",
 "gs": [
@@ -2168,7 +1667,7 @@
 "amici"
 ],
 "v": 7.4,
-"vc": 6025,
+"vc": 6026,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -2202,7 +1701,7 @@
 "amici"
 ],
 "v": 8.6,
-"vc": 14833,
+"vc": 14835,
 "pop": 32,
 "l": "en",
 "gs": [
@@ -2235,7 +1734,7 @@
 "amici"
 ],
 "v": 7.1,
-"vc": 1328,
+"vc": 1329,
 "pop": 5,
 "l": "en",
 "gs": [
@@ -2269,7 +1768,7 @@
 "amici"
 ],
 "v": 7.2,
-"vc": 656,
+"vc": 657,
 "pop": 4,
 "l": "en",
 "gs": [
@@ -2549,38 +2048,6 @@
 "d": "Serie in prima serata su Sky Atlantic."
 },
 {
-"t": "Dr. House - Medical Division",
-"ty": "serie",
-"s": "skyserie",
-"time": "20:25",
-"dur": 50,
-"m": [
-"emozione"
-],
-"g": "Drammatico",
-"e": "🎭",
-"c": [
-"#41295a",
-"#2f0743"
-],
-"w": [
-"solo",
-"coppia",
-"amici"
-],
-"v": 8.6,
-"vc": 8174,
-"pop": 146,
-"l": "en",
-"gs": [
-18
-],
-"y": "2004",
-"p": "/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg",
-"tmdb": "tv/1408",
-"d": "Gregory House è un medico burbero, di un'onestà quasi brutale, scorbutico nei confronti dei pazienti con i quali, se potesse, eviterebbe persino di parlare. Afflitto da…"
-},
-{
 "t": "Chicago Med",
 "ty": "serie",
 "s": "skyserie",
@@ -2702,28 +2169,6 @@
 "d": "Cronaca in prima serata su Sky Crime."
 },
 {
-"t": "Affari di famiglia",
-"ty": "show",
-"s": "history",
-"time": "20:25",
-"dur": 45,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su History."
-},
-{
 "t": "I segreti del Terzo Reich",
 "ty": "show",
 "s": "history",
@@ -2766,28 +2211,6 @@
 "#a8e063"
 ],
 "d": "Documentario in prima serata su Sky Documentaries."
-},
-{
-"t": "Predators",
-"ty": "show",
-"s": "skynature",
-"time": "20:30",
-"dur": 45,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Sky Nature."
 },
 {
 "t": "Io e i lupi delle nevi",
