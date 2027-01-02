@@ -4,7 +4,7 @@
 "ty": "show",
 "s": "rai1",
 "time": "20:35",
-"dur": 55,
+"dur": 70,
 "m": [
 "relax",
 "risate"
@@ -21,49 +21,6 @@
 "#240b36"
 ],
 "d": "Intrattenimento in prima serata su Rai 1."
-},
-{
-"t": "Festival del Circo di Montecarlo",
-"ty": "show",
-"s": "rai1",
-"time": "21:30",
-"dur": 165,
-"m": [
-"relax"
-],
-"w": [
-"famiglia",
-"coppia",
-"solo"
-],
-"g": "Documentario",
-"e": "🌍",
-"c": [
-"#56ab2f",
-"#a8e063"
-],
-"d": "Documentario in prima serata su Rai 1."
-},
-{
-"t": "Paperino sonnambulo",
-"ty": "serie",
-"s": "rai2",
-"time": "21:10",
-"dur": 20,
-"m": [
-"emozione"
-],
-"g": "Cartoni",
-"e": "📺",
-"c": [
-"#614385",
-"#516395"
-],
-"kids": 1,
-"w": [
-"famiglia"
-],
-"d": "Serie in prima serata su Rai 2."
 },
 {
 "t": "Ratatouille",
@@ -88,7 +45,7 @@
 "amici"
 ],
 "v": 7.9,
-"vc": 19469,
+"vc": 19472,
 "pop": 28,
 "l": "en",
 "gs": [
@@ -147,7 +104,7 @@
 "d": "Documentario in prima serata su Rai 3."
 },
 {
-"t": "Suspicious Minds",
+"t": "Anne",
 "ty": "film",
 "s": "rai3",
 "time": "00:15",
@@ -155,26 +112,26 @@
 "m": [
 "tensione"
 ],
-"g": "Thriller",
-"e": "😬",
+"g": "Horror",
+"e": "👻",
 "c": [
-"#232526",
-"#5b5e49"
+"#1a0000",
+"#7a0000"
 ],
 "w": [
 "solo",
 "coppia"
 ],
-"v": 0,
-"vc": 7,
-"pop": 2,
+"v": 3.6,
+"vc": 18,
+"pop": 1,
 "l": "en",
 "gs": [
-53
+27
 ],
-"y": "1997",
-"p": "/kCJv5sJkslsvMW9KwLWyvZlrqUt.jpg",
-"tmdb": "movie/185392",
+"y": "2018",
+"p": "/mD1agXv4utF5yZcf0pn78gwlHol.jpg",
+"tmdb": "movie/512064",
 "d": "Film in prima serata su Rai 3."
 },
 {
@@ -199,7 +156,7 @@
 ],
 "v": 8.6,
 "vc": 152,
-"pop": 26,
+"pop": 28,
 "l": "es",
 "gs": [
 18,
@@ -233,7 +190,7 @@
 "amici"
 ],
 "v": 7.1,
-"vc": 7903,
+"vc": 7904,
 "pop": 33,
 "l": "en",
 "gs": [
@@ -635,7 +592,7 @@
 "amici"
 ],
 "v": 7.1,
-"vc": 7294,
+"vc": 7295,
 "pop": 10,
 "l": "en",
 "gs": [
@@ -819,7 +776,7 @@
 "t": "Overland",
 "ty": "show",
 "s": "rai5",
-"time": "20:30",
+"time": "20:29",
 "dur": 53,
 "m": [
 "relax"
@@ -1109,7 +1066,7 @@
 ],
 "v": 0,
 "vc": 9,
-"pop": 0,
+"pop": 1,
 "l": "it",
 "gs": [
 35
@@ -1564,7 +1521,7 @@
 "amici"
 ],
 "v": 8.0,
-"vc": 11306,
+"vc": 11307,
 "pop": 188,
 "l": "en",
 "gs": [
@@ -1776,7 +1733,7 @@
 ],
 "v": 6.9,
 "vc": 3379,
-"pop": 26,
+"pop": 25,
 "l": "en",
 "gs": [
 28,
@@ -2010,7 +1967,7 @@
 ],
 "v": 6.7,
 "vc": 17012,
-"pop": 20,
+"pop": 21,
 "l": "en",
 "gs": [
 28,
@@ -2043,8 +2000,8 @@
 "amici"
 ],
 "v": 6.4,
-"vc": 6954,
-"pop": 8,
+"vc": 6956,
+"pop": 10,
 "l": "en",
 "gs": [
 28,
@@ -2314,8 +2271,8 @@
 "amici"
 ],
 "v": 0,
-"vc": 3,
-"pop": 1,
+"vc": 4,
+"pop": 3,
 "l": "it",
 "gs": [
 35
@@ -2646,7 +2603,7 @@
 "t": "Premier League · Arsenal - Ipswich Town",
 "ty": "sport",
 "s": "now",
-"time": "20:20",
+"time": "20:30",
 "dur": 110,
 "m": [
 "sport"
